@@ -41,17 +41,14 @@ mvn clean install -P guicedee
 # Build Guiced services
 mvn clean install -P services
 
-# Build JWebMP modules
+# Build JWebMP modules and plugins in the current reactor
 mvn clean install -P jwebmp
-
-# Build JWebMP plugins
-mvn clean install -P jwebmp-plugins
 
 # Build ActivityMaster modules
 mvn clean install -P activitymaster
 
-# Build all modules
-mvn clean install -P guicedee,services,jwebmp,jwebmp-plugins,activitymaster
+# Build all development stacks
+mvn clean install -P guicedee-boms,jwebmp-boms,guicedee,services,entityassist,jwebmp,activity-master
 ```
 
 ## ✨ Features
@@ -224,7 +221,7 @@ mvn clean install
 mvn clean install -P guicedee
 
 # JWebMP with plugins
-mvn clean install -P jwebmp,jwebmp-plugins
+mvn clean install -P jwebmp
 
 # ActivityMaster platform
 mvn clean install -P activitymaster
@@ -259,15 +256,11 @@ Third-party library integrations and service wrappers including Apache Commons, 
 
 ### JWebMP Profile (`-P jwebmp`)
 
-Java Web Markup Pages core modules for server-side Angular rendering, TypeScript client generation, and reactive frontend integration.
+The `jwebmp` profile in the root [`pom.xml`](pom.xml) defines the current JWebMP reactor. It lists the core, client, test library, Vert.x and RabbitMQ modules, and the plugins included in the current build. The separate `jwebmp-boms` profile lists the JWebMP parent and BOM.
 
-**Key Modules**: `bom`, `parent`, `client`, `core`, `testlib`, `vertx`, `rabbitcomms`
+The [`JWebMP/`](JWebMP/) tree holds the complete checked-in source inventory. Its [plugin directory](JWebMP/plugins/) includes both the in-tree Angular Maven plugin and standalone plugin submodules. Plugins outside the `jwebmp` profile still need a Vert.x port or compatibility verification before they enter the reactor.
 
-### JWebMP Plugins Profile (`-P jwebmp-plugins`)
-
-UI component libraries and integrations including Angular, AG Grid, AG Charts, FullCalendar, Font Awesome, Web Awesome, and custom TypeScript components.
-
-**Key Plugins**: `angular`, `tsclient`, `aggrid`, `aggrid-enterprise`, `agcharts`, `agcharts-enterprise`, `fullcalendar`, `fullcalendar-pro`, `fontawesome`, `fontawesome-pro`, `webawesome`, `webawesome-pro`, `chartjs`, `easing`
+See the [plugin source pins](docs/jwebmp-plugin-pins.md) and the [JWebMP Plugin Porting to Vert.x project](https://github.com/orgs/GuicedEE/projects/12).
 
 ### ActivityMaster Profile (`-P activitymaster`)
 

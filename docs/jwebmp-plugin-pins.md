@@ -1,5 +1,7 @@
 # JWebMP plugin source pins
 
+The [`jwebmp` profile in the DevelopmentSuite POM](../pom.xml) defines the current build. The directories and submodules under [`JWebMP/`](../JWebMP/) are the complete checked-in source inventory. A plugin can be present in the tree while its Vert.x port or compatibility verification is still pending. Track those plugins in [JWebMP Plugin Porting to Vert.x](https://github.com/orgs/GuicedEE/projects/12).
+
 This change adds 82 standalone source pins to DevelopmentSuite baseline `2317dbce2bcdaad9372b15ecad7720e6d3e28894`. The commit provides each immutable gitlink. Sources are the JWebMP organization, the official Plugins catalogue, and Marc’s public plugin repositories. Existing gitlinks were preserved. The Angular Maven plugin is already tracked as ordinary source under `JWebMP/plugins/angular-maven-plugin`. Source availability is not build or test evidence. No new modules were added to the release reactor or BOM here.
 
 [Inventory](https://github.com/GuicedEE/DevelopmentSuite/issues/66) · [Acceptance matrix](https://github.com/GuicedEE/DevelopmentSuite/issues/67)
