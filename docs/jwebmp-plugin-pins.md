@@ -34,7 +34,6 @@ The original source inventory added 82 standalone source pins to DevelopmentSuit
 | `JWebMP/plugins/angular-slim-scroll` | [`GedMarc/JWebMP-Angular-SlimScroll`](https://github.com/GedMarc/JWebMP-Angular-SlimScroll) | `03feaa37a8d620a03327e53439c01413c740d2bc` |
 | `JWebMP/plugins/angular-track-width` | [`GedMarc/JWebMP-Angular-Track-Width`](https://github.com/GedMarc/JWebMP-Angular-Track-Width) | `d6dff80660614910a0bba56a40a456b52041b4ec` |
 | `JWebMP/plugins/angular-zoom-in-animation` | [`GedMarc/JWebMP-Angular-Zoom-In-Animation`](https://github.com/GedMarc/JWebMP-Angular-Zoom-In-Animation) | `c3c2acf46729c2b5a191480de54809004dc9833c` |
-| `JWebMP/plugins/bit6-platform` | [`GedMarc/JWebMP-Bit6Platform`](https://github.com/GedMarc/JWebMP-Bit6Platform) | `0d9fdb9829f70d724ccd204b371746a10e7ad760` |
 | `JWebMP/plugins/block-ui` | [`GedMarc/JWebMP-BlockUI`](https://github.com/GedMarc/JWebMP-BlockUI) | `1684eb3dd2e0a672b5ab635245297873f658f9a8` |
 | `JWebMP/plugins/blur-admin-theme` | [`GedMarc/JWebMP-BlurAdminTheme`](https://github.com/GedMarc/JWebMP-BlurAdminTheme) | `af0ae8b68c1104a84e69fbaa9f3f3b98b0f6c0aa` |
 | `JWebMP/plugins/bootstrap-dialog` | [`GedMarc/JWebMP-BootstrapDialog`](https://github.com/GedMarc/JWebMP-BootstrapDialog) | `dcd5bd14dd77bffe898c53809ebe40066c9dcdac` |
@@ -49,14 +48,12 @@ The original source inventory added 82 standalone source pins to DevelopmentSuit
 | `JWebMP/plugins/bsnya-select` | [`GedMarc/JWebMP-BSNyaSelect`](https://github.com/GedMarc/JWebMP-BSNyaSelect) | `29d2720c1b35292165d05489e62de1db67b7dacc` |
 | `JWebMP/plugins/bsquick-forms` | [`GedMarc/JWebMP-BSQuickForms`](https://github.com/GedMarc/JWebMP-BSQuickForms) | `0de8ba46d3d7806e76760dc5d3c683247a693fea` |
 | `JWebMP/plugins/bsquick-forms4` | [`GedMarc/JWebMP-BSQuickForms4`](https://github.com/GedMarc/JWebMP-BSQuickForms4) | `9ee45707b0227b541f1ae5adadaca2b96fa8703c` |
-| `JWebMP/plugins/cordovify` | [`GedMarc/JWebMP-Cordovify`](https://github.com/GedMarc/JWebMP-Cordovify) | `27166284154810a11c4642a077dace22062054a6` |
 | `JWebMP/plugins/counter-up` | [`GedMarc/JWebMP-CounterUp`](https://github.com/GedMarc/JWebMP-CounterUp) | `7a37f19d0fa3906d1cdb158a2d5db530285145c0` |
 | `JWebMP/plugins/d3-reingold-telford-tree` | [`GedMarc/JWebMP-D3ReingoldTelfordTree`](https://github.com/GedMarc/JWebMP-D3ReingoldTelfordTree) | `1bccc6287971aa3dc15725b1af44c5cfe0fb17ec` |
 | `JWebMP/plugins/data-tables-bootstrap` | [`JWebMP/DataTables-Bootstrap`](https://github.com/JWebMP/DataTables-Bootstrap) | `3877b022e78d83ab73c1a923bb5121d25b2deb33` |
 | `JWebMP/plugins/data-tables-default-theme` | [`JWebMP/DataTables-DefaultTheme`](https://github.com/JWebMP/DataTables-DefaultTheme) | `0043b547fe7c054a7dac5ec5b2b238898c3e73a5` |
 | `JWebMP/plugins/dynamic-source-code-viewer-plugin` | [`GedMarc/JWebMP-DynamicSourceCodeViewerPlugin`](https://github.com/GedMarc/JWebMP-DynamicSourceCodeViewerPlugin) | `da31061107cd57f90e01baf8f86b91e30e0b5b9b` |
 | `JWebMP/plugins/fastclick` | [`GedMarc/JWebMP-Fastclick`](https://github.com/GedMarc/JWebMP-Fastclick) | `0e9a1334c4d03ea019a922de50ea30c3bdddfcb4` |
-| `JWebMP/plugins/font-awesome-plugin` | [`GedMarc/JWebMP-FontAwesomePlugin`](https://github.com/GedMarc/JWebMP-FontAwesomePlugin) | `339596a77a04f3bbe0df6888c0f71de094e74000` |
 | `JWebMP/plugins/ion-range-slider` | [`GedMarc/JWebMP-Ion-Range-Slider`](https://github.com/GedMarc/JWebMP-Ion-Range-Slider) | `edc35a70c149fd83f7ffaa8b87cc43bd010206e5` |
 | `JWebMP/plugins/ionicons-plugin` | [`GedMarc/JWebMP-IoniconsPlugin`](https://github.com/GedMarc/JWebMP-IoniconsPlugin) | `267a573c193950491c6a55d650b78b6bea556342` |
 | `JWebMP/plugins/ipgeography` | [`GedMarc/JWebMP-IPGeography`](https://github.com/GedMarc/JWebMP-IPGeography) | `68645563c7a0fd975b7c7c424941708efc06aa69` |
@@ -81,7 +78,6 @@ The original source inventory added 82 standalone source pins to DevelopmentSuit
 | `JWebMP/plugins/ngx-color-picker` | [`GedMarc/JWebMP-NgxColorPicker`](https://github.com/GedMarc/JWebMP-NgxColorPicker) | `c3ac4738bd14b385cfbae0a8e649ee7f59345beb` |
 | `JWebMP/plugins/pace-plugin` | [`GedMarc/JWebMP-PacePlugin`](https://github.com/GedMarc/JWebMP-PacePlugin) | `06846f5a1184119122375d2487e8f0b5b5b45981` |
 | `JWebMP/plugins/particles-js` | [`GedMarc/JWebMP-ParticlesJS`](https://github.com/GedMarc/JWebMP-ParticlesJS) | `68019a277d43e7bb5967f7a478afa90af4d80d22` |
-| `JWebMP/plugins/pintura` | [`GedMarc/JWebMP-Pintura`](https://github.com/GedMarc/JWebMP-Pintura) | `f7577227521576f567dfc824852c2deddcac0048` |
 | `JWebMP/plugins/quick-forms` | [`GedMarc/JWebMP-QuickForms`](https://github.com/GedMarc/JWebMP-QuickForms) | `def048908c22c129af8598b246a5ebfc4b1c03d3` |
 | `JWebMP/plugins/quick-forms-annotations` | [`GedMarc/JWebMP-QuickFormsAnnotations`](https://github.com/GedMarc/JWebMP-QuickFormsAnnotations) | `d9871da47c204ec4ab496c79fbf4415e081628b5` |
 | `JWebMP/plugins/radial-slider-gem-plugin` | [`GedMarc/JWebMP-RadialSliderGemPlugin`](https://github.com/GedMarc/JWebMP-RadialSliderGemPlugin) | `a117e09aa7e243679aae52ac5d49ab1295e28fed` |
@@ -113,3 +109,7 @@ These repositories are not part of the supported plugin set and are not checked 
 | `JWebMP/plugins/gallery` | [`JWebMP/Gallery`](https://github.com/JWebMP/Gallery) | `8ac371311fb411237c2ad1494bc6f7a3736aa488` | Blueimp Gallery is owner-retired. |
 | `JWebMP/plugins/ng-slim-scroll` | [`GedMarc/JWebMP-NgSlimScroll`](https://github.com/GedMarc/JWebMP-NgSlimScroll) | `6bb0efc719f2b0f1a66ffec0e8ad4ae74604c949` | Bundles the AngularJS ngSlimScroll directive. |
 | `JWebMP/plugins/servlets` | [`JWebMP/Servlets`](https://github.com/JWebMP/Servlets) (archived) | `238e863126166765ed62f99833c245a6eec5490c` | Previously owner-excluded; the supported connector is JWebMP Vert.x. |
+| `JWebMP/plugins/bit6-platform` | [`GedMarc/JWebMP-Bit6Platform`](https://github.com/GedMarc/JWebMP-Bit6Platform) | `0d9fdb9829f70d724ccd204b371746a10e7ad760` | Owner-retired Bit6 integration. |
+| `JWebMP/plugins/cordovify` | [`GedMarc/JWebMP-Cordovify`](https://github.com/GedMarc/JWebMP-Cordovify) | `27166284154810a11c4642a077dace22062054a6` | Owner-retired Cordovify integration. |
+| `JWebMP/plugins/font-awesome-plugin` | [`GedMarc/JWebMP-FontAwesomePlugin`](https://github.com/GedMarc/JWebMP-FontAwesomePlugin) | `339596a77a04f3bbe0df6888c0f71de094e74000` | Superseded by the maintained [FontAwesome](https://github.com/JWebMP/FontAwesome) and [FontAwesomePro](https://github.com/JWebMP/FontAwesomePro) modules. |
+| `JWebMP/plugins/pintura` | [`GedMarc/JWebMP-Pintura`](https://github.com/GedMarc/JWebMP-Pintura) | `f7577227521576f567dfc824852c2deddcac0048` | Owner-retired JWebMP Pintura wrapper. |

@@ -543,10 +543,6 @@
 	path = JWebMP/plugins/angular-zoom-in-animation
 	url = https://github.com/GedMarc/JWebMP-Angular-Zoom-In-Animation.git
 
-[submodule "JWebMP/plugins/bit6-platform"]
-	path = JWebMP/plugins/bit6-platform
-	url = https://github.com/GedMarc/JWebMP-Bit6Platform.git
-
 [submodule "JWebMP/plugins/block-ui"]
 	path = JWebMP/plugins/block-ui
 	url = https://github.com/GedMarc/JWebMP-BlockUI.git
@@ -603,10 +599,6 @@
 	path = JWebMP/plugins/bsquick-forms4
 	url = https://github.com/GedMarc/JWebMP-BSQuickForms4.git
 
-[submodule "JWebMP/plugins/cordovify"]
-	path = JWebMP/plugins/cordovify
-	url = https://github.com/GedMarc/JWebMP-Cordovify.git
-
 [submodule "JWebMP/plugins/counter-up"]
 	path = JWebMP/plugins/counter-up
 	url = https://github.com/GedMarc/JWebMP-CounterUp.git
@@ -630,10 +622,6 @@
 [submodule "JWebMP/plugins/fastclick"]
 	path = JWebMP/plugins/fastclick
 	url = https://github.com/GedMarc/JWebMP-Fastclick.git
-
-[submodule "JWebMP/plugins/font-awesome-plugin"]
-	path = JWebMP/plugins/font-awesome-plugin
-	url = https://github.com/GedMarc/JWebMP-FontAwesomePlugin.git
 
 [submodule "JWebMP/plugins/ion-range-slider"]
 	path = JWebMP/plugins/ion-range-slider
@@ -730,10 +718,6 @@
 [submodule "JWebMP/plugins/particles-js"]
 	path = JWebMP/plugins/particles-js
 	url = https://github.com/GedMarc/JWebMP-ParticlesJS.git
-
-[submodule "JWebMP/plugins/pintura"]
-	path = JWebMP/plugins/pintura
-	url = https://github.com/GedMarc/JWebMP-Pintura.git
 
 [submodule "JWebMP/plugins/quick-forms"]
 	path = JWebMP/plugins/quick-forms
