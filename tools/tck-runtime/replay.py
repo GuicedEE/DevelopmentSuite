@@ -10,6 +10,8 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
+from core_profile_signatures import verify_signatures
+
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = Path(__file__).resolve().parent / "target"
@@ -61,14 +63,14 @@ def checkout_sources():
     return commits
 
 
-def run(evidence, name, command, *, cwd=ROOT, env=None, timeout=None):
+def run(evidence, name, command, *, cwd=ROOT, env=None, timeout=None, expected_exit=0):
     print(f"{name}: {subprocess.list2cmdline([str(arg) for arg in command])}", flush=True)
     log = evidence / f"{name}.log"
     with log.open("wb") as output:
         result = subprocess.run(command, cwd=cwd, env=env, stdout=output, stderr=subprocess.STDOUT, timeout=timeout)
-    if result.returncode:
+    if result.returncode != expected_exit:
         print(log.read_text(encoding="utf-8", errors="replace")[-12000:], flush=True)
-        result.check_returncode()
+        raise RuntimeError(f"{name} exited with {result.returncode}, expected {expected_exit}")
 
 
 def write_json(path, content):
@@ -140,18 +142,9 @@ def verify_core_profile(maven, repository, evidence, env):
          "--add-modules", "ALL-MODULE-PATH", "--show-module-resolution",
          "-m", "guiced.core.profile.probe/probe.CoreProfile10"], cwd=workspace, env=env, timeout=90)
 
-    annotations, = (jar for jar in jars if jar.name.startswith("jakarta.annotation-api-"))
-    signature = (TCK / "target/core-profile/core-profile-tck-10.0.1/artifacts/"
-                 "common-annotations-10.0.1-sigtest-jdk11.sig")
-    report = evidence / "TEST-core-profile-10-annotations-signature.xml"
-    maven("core-profile-10-annotations-signature", *maven_options, "org.netbeans.tools:sigtest-maven-plugin:1.4:check",
-          f"-Dcore.profile.annotation.jar={annotations}", f"-Dcore.profile.annotation.signature={signature}",
-          f"-Dcore.profile.annotation.report={report}")
-    signature_result = ET.parse(report).getroot()
-    if int(signature_result.attrib["tests"]) != 1 or any(
-            int(signature_result.attrib[field]) for field in ("errors", "failures")):
-        raise RuntimeError("Core Profile 10 Annotations signature report did not pass")
-    return len(jars)
+    signatures = verify_signatures(jars, repository, TCK / "target/core-profile/distribution.zip",
+                                   CORE_PROFILE, maven, run, evidence, env)
+    return len(jars), signatures
 
 
 def main():
@@ -175,8 +168,8 @@ def main():
     build = ["-Dmaven.test.skip=true", "-Dmaven.javadoc.skip=true", "-Dgpg.skip=true", "-Dspotless.skip=true",
              "-Dmaven.consumer.pom=false", f"-Dproject.build.outputTimestamp={timestamp}"]
 
-    def maven(name, *args, cwd=ROOT):
-        run(evidence, name, [str(cwd / WRAPPER), *options, *args], cwd=cwd, env=env)
+    def maven(name, *args, cwd=ROOT, expected_exit=0):
+        run(evidence, name, [str(cwd / WRAPPER), *options, *args], cwd=cwd, env=env, expected_exit=expected_exit)
 
     def tck_script(name, script, *args, maven_dir=TCK):
         # The existing TCK scripts use the wrapper, including from the Core extraction directory.
@@ -195,7 +188,7 @@ def main():
 
     maven("tck-clean", "clean", cwd=TCK)
     tck_script("prepare-core", "scripts/prepare_core.py", maven_dir=TCK / "target/core-profile")
-    core_profile_modules = verify_core_profile(maven, repository.resolve(), evidence, env)
+    core_profile_modules, core_signatures = verify_core_profile(maven, repository.resolve(), evidence, env)
     maven("harness", "-pl", "harness", "-am", "install", cwd=TCK)
     checks = {"harness": record_reports(evidence, "harness", "TEST-*.xml")}
     maven("tck-test-compile", "-fae", "test-compile", cwd=TCK)
@@ -225,7 +218,7 @@ def main():
     record_artifacts(repository, evidence)
     summary = {"suitesTestCompiled": len(projects) - 2, "jpmsLanesValidated": list(JPMS_LANES),
                "focusedTestsPassed": checks, "coreProfile10RuntimeJars": core_profile_modules,
-               "coreProfile10AnnotationsSignature": "passed"}
+               "coreProfile10AnnotationsSignature": "passed", "coreProfile10Signatures": core_signatures}
     write_json(evidence / "summary.json", summary)
     print(json.dumps(summary), flush=True)
 

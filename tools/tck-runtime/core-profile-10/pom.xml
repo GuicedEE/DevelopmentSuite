@@ -150,21 +150,4 @@
         </dependency>
     </dependencies>
 
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.netbeans.tools</groupId>
-                <artifactId>sigtest-maven-plugin</artifactId>
-                <version>1.4</version>
-                <configuration>
-                    <classes>${core.profile.annotation.jar}</classes>
-                    <sigfile>${core.profile.annotation.signature}</sigfile>
-                    <report>${core.profile.annotation.report}</report>
-                    <packages>jakarta.annotation</packages>
-                    <release>11</release>
-                    <failOnError>true</failOnError>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
 </project>
