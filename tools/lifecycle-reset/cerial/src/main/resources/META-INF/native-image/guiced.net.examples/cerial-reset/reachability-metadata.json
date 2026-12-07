@@ -1,0 +1,17 @@
+{
+  "jni": [
+    {
+      "type": "com.fazecast.jSerialComm.SerialPort",
+      "allDeclaredConstructors": true,
+      "allDeclaredMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "com.fazecast.jSerialComm.SerialPortInvalidPortException",
+      "allDeclaredConstructors": true
+    }
+  ],
+  "resources": [
+    { "module": "com.fazecast.jSerialComm", "glob": "Linux/x86_64/libjSerialComm.so" }
+  ]
+}

@@ -1,0 +1,88 @@
+name: Packaged GuicedEE lifecycle reset
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/lifecycle-reset.yml'
+      - 'tools/lifecycle-reset/**'
+      - 'tools/native-toolchain/**'
+      - 'GuicedEE/**'
+      - 'pom.xml'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  reset:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - packaging: jpms
+            mode: scan
+          - packaging: jpms
+            mode: spi
+          - packaging: native
+            mode: spi
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          submodules: recursive
+          token: ${{ secrets.BUILD_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Set up the pinned Java toolchain
+        run: |
+          if [[ "${{ matrix.packaging }}" == native ]] && ! dpkg -s zlib1g-dev >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install --yes --no-install-recommends zlib1g-dev
+          fi
+          tools/native-toolchain/install-graal.sh "$RUNNER_TEMP/graal"
+          echo "JAVA_HOME=$RUNNER_TEMP/graal" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/graal/bin" >> "$GITHUB_PATH"
+
+      - name: Build the pinned runtime artifacts
+        run: |
+          mkdir -p lifecycle-evidence
+          {
+            git rev-parse HEAD
+            git submodule status --recursive
+            java -version
+            ./mvnw --version
+            if [[ "${{ matrix.packaging }}" == native ]]; then native-image --version; fi
+          } > lifecycle-evidence/inputs.log 2>&1
+          settings=tools/native-toolchain/central-settings.xml
+          maven=(./mvnw -B -ntp -s "$settings" -is "$settings" "-Dmaven.repo.local=$RUNNER_TEMP/maven-repository")
+          build=(-Dmaven.test.skip=true -Dmaven.javadoc.skip=true -Dgpg.skip=true)
+          set -x
+          {
+            "${maven[@]}" "${build[@]}" -f GuicedEE/services/Maven/flatten-maven-plugin/pom.xml clean install
+            "${maven[@]}" "${build[@]}" -Pguicedee-boms install
+            "${maven[@]}" "${build[@]}" '-P?guicedee-boms,?guicedee,?services' -pl GuicedEE/native-image,GuicedEE/inject -am clean install
+          } 2>&1 | tee lifecycle-evidence/build.log
+
+      - name: Package and exercise the same-process probe
+        run: |
+          settings=tools/native-toolchain/central-settings.xml
+          maven=(./mvnw -B -ntp -s "$settings" -is "$settings" "-Dmaven.repo.local=$RUNNER_TEMP/maven-repository")
+          profiles=()
+          if [[ "${{ matrix.packaging }}" == native ]]; then profiles=(-Pnative); fi
+          set -x
+          "${maven[@]}" -f tools/lifecycle-reset/pom.xml "${profiles[@]}" clean package 2>&1 | tee lifecycle-evidence/package.log
+          bash tools/lifecycle-reset/run.sh "${{ matrix.packaging }}" "${{ matrix.mode }}" lifecycle-evidence
+
+      - name: Upload logs and artifact hashes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lifecycle-reset-${{ matrix.packaging }}-${{ matrix.mode }}
+          path: lifecycle-evidence/
+          if-no-files-found: warn
