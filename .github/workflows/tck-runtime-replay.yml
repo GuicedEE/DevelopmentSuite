@@ -1,0 +1,40 @@
+name: Guiced TCK runtime replay
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/tck-runtime-replay.yml'
+      - 'tools/tck-runtime/**'
+      - 'tools/native-toolchain/central-settings.xml'
+      - 'pom.xml'
+      - 'GuicedEE/microprofile-tck'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '25.0.5+2'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - name: Rebuild and verify from an empty Maven repository
+        run: python tools/tck-runtime/replay.py
+      - name: Upload build, resolution and fixture evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tck-runtime-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: tools/tck-runtime/target/tck-runtime-*/evidence/
+          if-no-files-found: error
