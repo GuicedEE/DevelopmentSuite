@@ -92,10 +92,27 @@ def verify_turn(trace, workspace):
     if len(threads) != 1 or len(turns) != 1:
         raise RuntimeError("Expected one App Server session and one completed turn.")
     session, turn = threads[0], turns[0]
+    if turn["turn"]["status"] != "completed":
+        errors = [msg["params"].get("error", {}) for msg in messages if msg.get("method") == "error"]
+        errors.append(turn["turn"].get("error") or {})
+        details = json.dumps(errors).casefold()
+        categories = []
+        for diagnostic, pattern in (
+            ("authentication rejected", r"\b401\b|invalid_api_key|missing bearer|not logged in"),
+            ("access denied", r"\b403\b|permission_denied|insufficient permissions"),
+            ("model unavailable", r"model_not_found|does not exist|\b404\b|not supported"),
+            ("rate or quota limit", r"\b429\b|rate.limit|quota"),
+            ("tool sandbox failure", r"bubblewrap|\bbwrap\b|sandbox|command execution"),
+            ("upstream connection failure", r"\b50[0234]\b|stream disconnected|connection failed|timed out"),
+        ):
+            if re.search(pattern, details):
+                categories.append(diagnostic)
+        reason = ", ".join(categories) if categories else "no recognized failure category"
+        raise RuntimeError(f"The Codex turn failed ({reason}).")
     if (
         session["model"] != "gpt-6.2-sol" or session["reasoningEffort"] != "medium"
         or Path(session["thread"]["cwd"]).resolve() != workspace
-        or turn["threadId"] != session["thread"]["id"] or turn["turn"]["status"] != "completed"
+        or turn["threadId"] != session["thread"]["id"]
     ):
         raise RuntimeError("The turn did not complete with the approved model and workspace.")
 

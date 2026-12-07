@@ -10,6 +10,8 @@ tracker:
   terminal_states: [Done]
 polling:
   interval_ms: 15000
+observability:
+  dashboard_enabled: false
 workspace:
   root: $SYMPHONY_PILOT_WORKSPACES
 hooks:

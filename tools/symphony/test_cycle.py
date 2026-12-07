@@ -74,6 +74,12 @@ class CycleTest(unittest.TestCase):
             cycle.verify_turn(trace, workspace)
             with self.assertRaises(RuntimeError):
                 cycle.verify_turn(trace, workspace / "other")
+            completed["turn"] = {"status": "failed", "error": {"message": "HTTP 401: private response data"}}
+            trace.write_text(json.dumps({"result": session}) + "\n"
+                             + json.dumps({"method": "turn/completed", "params": completed}) + "\n",
+                             encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"^The Codex turn failed \(authentication rejected\)\.$"):
+                cycle.verify_turn(trace, workspace)
 
 
 if __name__ == "__main__":
