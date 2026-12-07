@@ -1,5 +1,7 @@
 # JWebMP archived plugin source ownership
 
+> Historical evidence: the archived Bootstrap Angular Forms wrapper is superseded by the maintained Bootstrap and Angular Forms modules and is no longer a DevelopmentSuite pin. See [the retirement decision](https://github.com/GuicedEE/DevelopmentSuite/issues/103) and [supported Bootstrap qualification](https://github.com/GuicedEE/DevelopmentSuite/issues/177).
+
 This review covers Bootstrap Angular Forms, AG Charts Community and AG Charts Enterprise. Bootstrap Angular Forms remains in scope at its archived organization repository. The two archived personal AG Charts repositories each correspond to the same edition at the current organization pin, based on matching Maven coordinates, JPMS module names and shared Java paths. [DevelopmentSuite #69](https://github.com/GuicedEE/DevelopmentSuite/issues/69) · [Baseline `.gitmodules`](https://github.com/GuicedEE/DevelopmentSuite/blob/8232fc302163509a1108da91d8cfca14fe4728c2/.gitmodules) · [Historical catalogue](https://github.com/JWebMP/Plugins/blob/5256fd4ff2387c93659540bd52b4aa33a0b5b248/.gitmodules)
 
 | Product | Canonical DevelopmentSuite gitlink | Maven coordinates and source POM version | Archived repository evidence | Open qualification |
