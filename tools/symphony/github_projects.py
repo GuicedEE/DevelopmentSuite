@@ -69,7 +69,7 @@ def in_scope(item, project):
     )
 
 
-def read_items(client, project, mode, values, only_item=None):
+def read_items(client, project, mode, values, only_item=None, *, owned_item=None, actions_client=None):
     if mode == "ids":
         ids = [value for value in dict.fromkeys(values) if pickup.ITEM_PATTERN.fullmatch(value)]
         if only_item:
@@ -93,12 +93,37 @@ def read_items(client, project, mode, values, only_item=None):
 
     # Reuse the hosted dispatcher's author, status, label, dependency, open-PR,
     # claim, active-worker and remaining-capacity gates.
-    eligible = [item for item in items if pickup.matches(item, projects=(project,))]
+    eligibility_items = items
+    if owned_item:
+        eligibility_items = [
+            with_owned_claim(item)
+            for item in items
+            if item["id"] == only_item == owned_item
+            and {"kind: implementation", pickup.READY_LABEL, pickup.CLAIM_LABEL}
+            <= pickup.labels(item["content"])
+            and item["fieldValueByName"]["name"] == "Ready"
+        ]
+    eligible = [item for item in eligibility_items if pickup.matches(item, projects=(project,))]
     selected = {
         item["id"]
-        for item in pickup.ready_items(eligible, pickup.active_runs(client), projects=(project,))
+        for item in pickup.ready_items(eligible, pickup.active_runs(actions_client or client), projects=(project,))
     } if eligible else set()
     return [normalize(item, item["id"] in selected) for item in items]
+
+
+def with_owned_claim(item):
+    issue = item["content"]
+    labels = issue["labels"]
+    return {
+        **item,
+        "content": {
+            **issue,
+            "labels": {
+                **labels,
+                "nodes": [label for label in labels["nodes"] if label["name"].casefold() != pickup.CLAIM_LABEL],
+            },
+        },
+    }
 
 
 def main():
@@ -119,7 +144,12 @@ def main():
     client = pickup.GitHub(token)
     client.api = "https://api.github.com"
     try:
-        items = read_items(client, args.project, args.mode, values, args.only_item)
+        actions_token = os.environ.get("SYMPHONY_ACTIONS_TOKEN")
+        items = read_items(
+            client, args.project, args.mode, values, args.only_item,
+            owned_item=os.environ.get("SYMPHONY_CYCLE_OWNED_ITEM"),
+            actions_client=pickup.GitHub(actions_token) if actions_token else None,
+        )
     except pickup.ApiError as error:
         print(json.dumps({"error": "github_http", "status": error.status}))
     except (URLError, TimeoutError):
