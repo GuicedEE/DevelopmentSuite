@@ -21,6 +21,17 @@ PUBLISH_WORKFLOW = "maven-publish.yml"
 WORKFLOW_BLOB = "7a67605664bc3ff322d53030b4bafb05bb68aa15"
 BRANCH = re.compile(r"symphony/developmentsuite-([1-9][0-9]*)-([0-9a-f]{12})")
 MARKER = re.compile(r"<!-- symphony-markdown-pr:([0-9]+):([0-9]+):([0-9a-f]{40}):([0-9a-f]{40}) -->")
+MERGE_COMMIT = """
+query($id: ID!) {
+  node(id: $id) {
+    ... on PullRequest {
+      merged
+      headRefOid
+      mergeCommit { oid tree { oid } }
+    }
+  }
+}
+"""
 
 
 def check_target(source):
@@ -158,7 +169,7 @@ def reconcile(source, tracker):
         receipt = reconciliable(pr)
         if receipt is None:
             continue
-        number, run_id, _, tree = receipt
+        number, run_id, head, tree = receipt
         path = f"{TRACKER}/issues/{number}"
         if tracker.request(path)["state"] != "open":
             continue
@@ -171,9 +182,13 @@ def reconcile(source, tracker):
         verification = f"<!-- symphony-markdown-quality:{run_id} -->"
         if not any(comment["user"]["id"] == BOT_ID and verification in comment["body"] for comment in comments):
             continue
-        sha = pr["merge_commit_sha"]
-        merged = source.request(f"{SOURCE}/git/commits/{sha}")
-        if merged["tree"]["sha"] != tree:
+        merge = source.graphql(MERGE_COMMIT, id=pr["node_id"])["node"]
+        if not merge or not merge["merged"] or merge["headRefOid"] != head or not merge["mergeCommit"]:
+            print(f"PR #{pr['number']} has no confirmed merge commit for the tested head.")
+            continue
+        merged = merge["mergeCommit"]
+        sha = merged["oid"]
+        if merged["tree"]["oid"] != tree:
             print(f"PR #{pr['number']} merged a different tree. Awaiting independently verified evidence.")
             continue
         runs = public_runs(sha)
@@ -188,6 +203,7 @@ def reconcile(source, tracker):
                         f"[Post-merge CI]({current['html_url']})",
             })
         tracker.request(path, {"state": "closed", "state_reason": "completed"}, method="PATCH")
+        print(f"Closed DevelopmentSuite #{number} after verified Markdown PR #{pr['number']} and post-merge CI.")
 
 
 if __name__ == "__main__":

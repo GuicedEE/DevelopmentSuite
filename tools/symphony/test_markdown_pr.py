@@ -10,7 +10,7 @@ class MarkdownPullRequestTest(unittest.TestCase):
         self.pr = {
             "number": 8, "user": {"id": markdown_pr.BOT_ID},
             "head": {"ref": f"symphony/developmentsuite-315-{self.tree[:12]}", "sha": self.head},
-            "base": {"ref": "master"}, "merged_at": "2026-12-07T10:00:00Z", "merge_commit_sha": self.merge,
+            "base": {"ref": "master"}, "merged_at": "2026-12-07T10:00:00Z", "node_id": "PR_example",
             "body": f"<!-- symphony-markdown-pr:315:987:{self.head}:{self.tree} -->",
             "html_url": "https://github.com/JWebMP/Markdown/pull/8",
         }
@@ -21,12 +21,19 @@ class MarkdownPullRequestTest(unittest.TestCase):
             self.assertIsNone(markdown_pr.reconciliable({**self.pr, **override}))
 
     def test_closeout_requires_post_merge_ci_for_the_exact_tested_tree(self):
-        for merged_tree, ci, closed in (
-            (self.tree, "success", True), (self.tree, "failure", False), ("e" * 40, "success", False),
+        for merged_tree, ci, merged, closed in (
+            (self.tree, "success", True, True),
+            (self.tree, "failure", True, False),
+            ("e" * 40, "success", True, False),
+            (self.tree, "success", False, False),
         ):
-            with self.subTest(merged_tree=merged_tree, ci=ci):
+            with self.subTest(merged_tree=merged_tree, ci=ci, merged=merged):
                 source, tracker = Mock(), Mock()
-                source.request.side_effect = [[self.pr], self.pr, {"tree": {"sha": merged_tree}}]
+                source.request.side_effect = [[self.pr], self.pr]
+                source.graphql.return_value = {"node": {
+                    "merged": merged, "headRefOid": self.head,
+                    "mergeCommit": {"oid": self.merge, "tree": {"oid": merged_tree}},
+                }}
                 tracker.request.side_effect = [
                     {"state": "open"},
                     [{"user": {"id": markdown_pr.BOT_ID}, "body": "<!-- symphony-markdown-quality:987 -->"}],
@@ -37,6 +44,7 @@ class MarkdownPullRequestTest(unittest.TestCase):
                     markdown_pr, "public_runs", return_value=[ci_run],
                 ):
                     markdown_pr.reconcile(source, tracker)
+                source.graphql.assert_called_once_with(markdown_pr.MERGE_COMMIT, id=self.pr["node_id"])
                 self.assertEqual(any(call.kwargs.get("method") == "PATCH" for call in tracker.request.call_args_list), closed)
 
 
