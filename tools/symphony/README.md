@@ -108,8 +108,28 @@ Before dispatch, the job checks the runner sandbox and applies the
 `agent-started` claim. Once a cycle has claimed an item, a maintainer can
 remove the claim to deliberately requeue it after investigating the run.
 Successful candidate runs retain a patch and provenance in Actions for 14
-days. Independent verification, PR publication, and issue closure follow the
-repository's normal review and acceptance process.
+days. The Markdown verifier runs in a fresh job with the repository's Java 25
+and Maven 4 toolchain. In the Markdown card's scope, list the Java production
+paths and `src/test/java/com/jwebmp/plugins/markdown/MarkdownTest.java` in
+backticks. Under `## Acceptance criteria`, add
+`- Verification profile: \`markdown-jvm-renderer\`` and name two new `MarkdownTest`
+methods using `- Regression test: \`methodName\`` and
+`- Boundary test: \`otherMethodName\`` lines. Describe which public behavior
+each test exercises and give the deterministic fixture.
+
+The verifier runs the untouched baseline, expects the named regression to fail
+by assertion with the tests-only patch, and requires the complete candidate to
+pass without skips. It records the source commit, candidate tree and patch
+digest, Java and Maven versions, commands, and counts. It attaches the
+successful result to the claimed issue. Use the manual `replay_markdown_quality`
+input to exercise the verifier with the published #312 patch. Replay produces
+evidence without opening or modifying a card.
+
+The Markdown profile qualifies the scoped JVM renderer change. Browser,
+transport, packaging and licensed variants need their own approved fixtures
+and evidence where the card requires them. PR publication in JWebMP requires
+scoped repository access and a CI path that can validate a candidate branch
+without publishing packages. Issue closure follows accepted publication.
 
 ## Adapter profile
 
