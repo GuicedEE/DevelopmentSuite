@@ -116,12 +116,12 @@ class GitHub:
         return result["data"]
 
 
-def matches(item):
+def matches(item, *, projects=PROJECTS):
     """A missing fetch or unresolved dependency never admits work."""
     if not item or item["isArchived"]:
         return False
     project = item["project"]
-    if project["owner"].get("login", "").casefold() != OWNER.casefold() or project["number"] not in PROJECTS:
+    if project["owner"].get("login", "").casefold() != OWNER.casefold() or project["number"] not in projects:
         return False
     issue = item["content"]
     if not issue or issue.get("state") != "OPEN":
@@ -155,8 +155,8 @@ def labels(issue):
     return {label["name"].casefold() for label in issue["labels"]["nodes"]}
 
 
-def all_items(client):
-    for project in PROJECTS:
+def all_items(client, *, projects=PROJECTS):
+    for project in projects:
         cursor = None
         while True:
             board = client.graphql(LIST, project=project, cursor=cursor)["organization"]["projectV2"]
@@ -176,7 +176,7 @@ def worker_title(number):
     return f"Guiced agent work #{number}"
 
 
-def ready_items(items, active_workers):
+def ready_items(items, active_workers, *, projects=PROJECTS):
     active_titles = set(active_workers.values())
 
     def sort_key(item):
@@ -187,7 +187,7 @@ def ready_items(items, active_workers):
 
     candidates = {}
     for item in items:
-        if matches(item):
+        if matches(item, projects=projects):
             number = item["content"]["number"]
             if worker_title(number).casefold() not in active_titles:
                 if number not in candidates or sort_key(item) < sort_key(candidates[number]):
