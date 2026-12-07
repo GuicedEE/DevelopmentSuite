@@ -128,7 +128,7 @@ def publish(source, tracker, root):
             raise RuntimeError("An existing pull request conflicts with the verified handoff.")
     else:
         pr = source.request(f"{SOURCE}/pulls", {
-            "title": f"[Symphony] {card['title']}"[:230], "head": branch, "base": BASE, "draft": True,
+            "title": f"[Symphony] {card['title']}"[:230], "head": branch, "base": BASE, "draft": False,
             "body": (
                 f"{marker}\nRefs {REPO}#{number}.\n\n"
                 f"Independently tested tree `{tree}` from `{revision}`. "
@@ -137,7 +137,7 @@ def publish(source, tracker, root):
                 f"[Candidate and quality evidence](https://github.com/{REPO}/actions/runs/{run_id})"
             ),
         })
-    print(f"Draft pull request: {pr['html_url']}")
+    print(f"Pull request: {pr['html_url']}")
 
 
 def reconciliable(pr):

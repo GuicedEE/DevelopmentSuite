@@ -17,7 +17,8 @@ PROFILE = Path(__file__).resolve().parent
 REPO = pickup.REPOSITORY
 SHA = re.compile(r"[0-9a-f]{40}")
 SOURCE_SCOPE = re.compile(r"(?m)^Use `([^\r\n`]+)` at `([0-9a-f]{40})`\.")
-SOURCE_REPOS = {REPO, "JWebMP/Markdown"}
+MARKDOWN = "JWebMP/Markdown"
+SOURCE_REPOS = {REPO, MARKDOWN, "JWebMP/Prism"}
 MEMBERSHIP = """
 query($id: ID!) {
   node(id: $id) {
@@ -34,12 +35,21 @@ query($id: ID!) {
 
 
 def approved_items(project, actions, only_item=None):
-    items = []
+    items, claimed_repos = [], set()
     for item in pickup.all_items(project, projects=(PROJECT,)):
+        if not in_scope(item, PROJECT):
+            continue
+        issue = item["content"]
+        labels = pickup.labels(issue)
+        if issue["state"] == "OPEN" and pickup.CLAIM_LABEL in labels and "kind: implementation" in labels:
+            source = scoped_source(project, item["id"])
+            if source is not None:
+                claimed_repos.add(source[0])
+            continue
         if (
-            not in_scope(item, PROJECT) or (only_item is not None and item["id"] != only_item)
+            (only_item is not None and item["id"] != only_item)
             or item["fieldValueByName"]["name"] != "Ready"
-            or not {"kind: implementation", pickup.READY_LABEL} <= pickup.labels(item["content"])
+            or not {"kind: implementation", pickup.READY_LABEL} <= labels
             or not pickup.matches(item, projects=(PROJECT,)) or not exclusive_membership(project, item["id"])
         ):
             continue
@@ -50,7 +60,25 @@ def approved_items(project, actions, only_item=None):
             print(f"DevelopmentSuite #{item['content']['number']} needs a refreshed source pin.")
             continue
         items.append({**item, "symphony_source": source})
-    return pickup.ready_items(items, pickup.active_runs(actions), projects=(PROJECT,)) if items else []
+    if not items:
+        return []
+    active = pickup.active_runs(actions)
+    first_by_repository = []
+    for repository in sorted({item["symphony_source"][0] for item in items} - claimed_repos):
+        candidates = [item for item in items if item["symphony_source"][0] == repository]
+        first_by_repository.extend(pickup.ready_items(candidates, active, projects=(PROJECT,))[:1])
+    return pickup.ready_items(first_by_repository, active, projects=(PROJECT,))
+
+
+def batch_matrix(items, markdown_maintenance):
+    lanes = [
+        {"item": item["id"], "issue": str(item["content"]["number"]),
+         "repository": item["symphony_source"][0], "revision": item["symphony_source"][1]}
+        for item in items
+    ]
+    if markdown_maintenance and not any(lane["repository"] == MARKDOWN for lane in lanes):
+        lanes.append({"item": "", "issue": "", "repository": MARKDOWN, "revision": ""})
+    return {"include": lanes}
 
 
 def exclusive_membership(project, item_id):
@@ -182,6 +210,16 @@ def main():
     operation = sys.argv[1]
     project = pickup.GitHub(os.environ["SYMPHONY_PROJECT_TOKEN"])
     actions = pickup.GitHub(os.environ["SYMPHONY_ACTIONS_TOKEN"])
+    if operation == "select-batch":
+        items = approved_items(project, actions) if os.environ["SYMPHONY_PICKUP_READY"] == "true" else []
+        matrix = batch_matrix(items, os.environ["SYMPHONY_MARKDOWN_MAINTENANCE"] == "true")
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+            print(f"matrix={json.dumps(matrix)}\ncount={len(matrix['include'])}", file=output)
+        print(f"Selected {len(items)} project #11 work items.")
+        for lane in matrix["include"]:
+            if lane["issue"]:
+                print(f"DevelopmentSuite #{lane['issue']} → {lane['repository']}.")
+        return
     if operation == "select":
         for item in approved_items(project, actions):
             repository, revision = item["symphony_source"]

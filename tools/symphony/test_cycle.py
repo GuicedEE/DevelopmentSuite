@@ -16,6 +16,38 @@ def membership(*ids, has_next=False):
 
 
 class CycleTest(unittest.TestCase):
+    def test_batch_uses_distinct_repositories_and_respects_a_claimed_lane(self):
+        markdown_first = item(number=316, project=11)
+        markdown_second = item(number=317, project=11)
+        prism = item(number=319, project=11)
+        cards = [markdown_second, prism, markdown_first]
+        pins = {
+            markdown_first["id"]: (cycle.MARKDOWN, "4" * 40),
+            markdown_second["id"]: (cycle.MARKDOWN, "4" * 40),
+            prism["id"]: ("JWebMP/Prism", "5" * 40),
+        }
+        for card in cards:
+            card["content"]["labels"]["nodes"].append({"name": "kind: implementation"})
+
+        with (
+            patch.object(cycle.pickup, "all_items", return_value=cards),
+            patch.object(cycle.pickup, "active_runs", return_value={}) as active,
+            patch.object(cycle, "exclusive_membership", return_value=True),
+            patch.object(cycle, "scoped_source", side_effect=lambda _, item_id: pins[item_id]),
+            patch.object(cycle, "current_source", return_value=True),
+        ):
+            batch = cycle.approved_items(Mock(), Mock())
+            self.assertEqual([row["content"]["number"] for row in batch], [316, 319])
+            matrix = cycle.batch_matrix(batch, markdown_maintenance=True)
+            self.assertEqual([lane["repository"] for lane in matrix["include"]], [cycle.MARKDOWN, "JWebMP/Prism"])
+
+            active.return_value = {1: "guiced agent work #24"}
+            self.assertEqual([row["content"]["number"] for row in cycle.approved_items(Mock(), Mock())], [316])
+            markdown_first["content"]["labels"]["nodes"].append({"name": cycle.pickup.CLAIM_LABEL})
+            batch = cycle.approved_items(Mock(), Mock())
+            self.assertEqual([row["content"]["number"] for row in batch], [319])
+            self.assertEqual(cycle.batch_matrix(batch, markdown_maintenance=True)["include"][-1]["item"], "")
+
     def test_selection_requires_implementation_label_and_exclusive_membership(self):
         approved = item(number=312, project=11)
         approved["content"]["labels"]["nodes"].append({"name": "kind: implementation"})

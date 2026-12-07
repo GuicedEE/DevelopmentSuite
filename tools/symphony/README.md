@@ -52,6 +52,34 @@ card after the completion marker appears, including after a failed attempt.
 Check the scheduler log and the App Server transcript for a completed turn
 before moving the card to its handoff status.
 
+## Scheduled Test Quality work
+
+The [project #11 workflow](../../.github/workflows/symphony-jwebmp-cycle.yml)
+selects up to two eligible issues across distinct source repositories per cycle.
+Each selected repository gets its own isolated Actions job with GPT-6.2 Sol on
+medium and the frozen Guiced APM skills. An open claimed issue holds its
+source repository's slot until completed or deliberately released.
+
+The supported source repositories are `GuicedEE/DevelopmentSuite`,
+`JWebMP/Markdown`, and `JWebMP/Prism`. Queue an approved DevelopmentSuite
+tracking issue on project #11 with Status Ready and the `agent-ready` and
+`kind: implementation` labels. Under `## Implementation scope`, include
+`Use \`JWebMP/Markdown\` at \`<40-character commit>\`.` with the approved repo,
+current default-branch revision and allowed file paths. Define observable
+acceptance criteria and applicable boundary cases under `## Acceptance criteria`.
+
+Markdown cards with the `markdown-jvm-renderer` profile must provide separate
+`Regression test` and `Boundary test` method names from `MarkdownTest`. The
+independent verifier requires the named regression to fail on the original code
+and the complete candidate to pass without skips. The App opens a PR ready for
+review once those checks pass. Other enabled repositories retain candidates
+for separate verification and publication.
+
+The schedule is enabled by `SYMPHONY_JWEBMP_ENABLED`. A maintainer can use
+`execute` to start a cycle on demand or `reconcile_markdown` to close approved
+tracking issues after the exact tested Markdown tree merges and post-merge CI
+passes.
+
 ## Adapter profile
 
 Use `tracker.kind: github_projects`, an integer `provider.project_number`,
