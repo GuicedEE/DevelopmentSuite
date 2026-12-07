@@ -64,6 +64,7 @@ def in_scope(item, project):
     return (
         board["number"] == project
         and (board["owner"] or {}).get("login", "").casefold() == pickup.OWNER.casefold()
+        and pickup.authored_by_maintainer(issue)
         and repository.get("nameWithOwner", "").casefold() == pickup.REPOSITORY.casefold()
         and bool((item["fieldValueByName"] or {}).get("name"))
     )

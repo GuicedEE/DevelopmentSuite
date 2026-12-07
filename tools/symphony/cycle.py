@@ -1,5 +1,6 @@
 """Run one explicitly approved DevelopmentSuite item from JWebMP Test Quality."""
 
+from functools import cache
 import hashlib
 import json
 import os
@@ -18,7 +19,8 @@ REPO = pickup.REPOSITORY
 SHA = re.compile(r"[0-9a-f]{40}")
 SOURCE_SCOPE = re.compile(r"(?m)^Use `([^\r\n`]+)` at `([0-9a-f]{40})`\.")
 MARKDOWN = "JWebMP/Markdown"
-SOURCE_REPOS = {REPO, MARKDOWN, "JWebMP/Prism"}
+PLUGIN_PATH = "JWebMP/plugins/"
+PLUGIN_REMOTE = re.compile(r"https://github\.com/([a-z0-9-]+/[a-z0-9_.-]+?)(?:\.git)?", re.IGNORECASE)
 MEMBERSHIP = """
 query($id: ID!) {
   node(id: $id) {
@@ -91,26 +93,58 @@ def exclusive_membership(project, item_id):
 
 def scoped_source(project, item_id):
     node = project.graphql(pickup.GET, id=item_id)["node"]
-    body = ((node or {}).get("issue") or {}).get("body") or ""
+    if not in_scope(node, PROJECT) or node["id"] != item_id:
+        return None
+    body = (node.get("issue") or {}).get("body") or ""
     _, heading, scope = ("\n" + body).partition("\n## Implementation scope\n")
     scope, acceptance, checks = scope.partition("\n## Acceptance criteria\n")
     pins = SOURCE_SCOPE.findall(scope)
-    if heading and acceptance and checks.strip() and len(pins) == 1 and pins[0][0] in SOURCE_REPOS:
-        return pins[0]
+    if heading and acceptance and checks.strip() and len(pins) == 1:
+        name, revision = pins[0]
+        repository = source_repositories().get(name.casefold())
+        if repository:
+            return repository, revision
     return None
 
 
 def git(source, *args):
+    env = {key: os.environ[key] for key in ("PATH", "SystemRoot") if key in os.environ}
+    env["GIT_TERMINAL_PROMPT"] = "0"
     return subprocess.check_output(
         ["git", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", "-C", str(source), *args],
-        env={"PATH": os.environ["PATH"]}, timeout=30,
+        env=env, timeout=30,
     )
 
 
+@cache
+def source_repositories():
+    entries = {}
+    definitions = git(PROFILE, "config", "--blob=HEAD:.gitmodules", "--null", "--get-regexp",
+                      r"^submodule\..*\.(path|url)$")
+    for entry in definitions.decode().rstrip("\0").split("\0"):
+        key, value = entry.split("\n", 1)
+        name, field = key.rsplit(".", 1)
+        entries.setdefault(name, {})[field] = value
+
+    tree = git(PROFILE, "ls-tree", "-r", "--full-tree", "-z", "HEAD", "--", PLUGIN_PATH)
+    gitlinks = {entry.split("\t", 1)[1] for entry in tree.decode().split("\0")
+                if entry.startswith("160000 commit ")}
+    repositories = {REPO.casefold(): REPO}
+    for module in entries.values():
+        if module.get("path") in gitlinks:
+            remote = PLUGIN_REMOTE.fullmatch(module.get("url", ""))
+            if remote:
+                repository = remote[1]
+                repositories[repository.casefold()] = repository
+    return repositories
+
+
 def current_source(repository, revision):
-    ref = git(PROFILE, "ls-remote", "--exit-code", f"https://github.com/{repository}.git",
-              f"refs/heads/{pickup.BASE}")
-    return ref.decode().split()[0] == revision
+    try:
+        refs = git(PROFILE, "ls-remote", "--exit-code", f"https://github.com/{repository}.git", "HEAD")
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        return False
+    return f"{revision}\tHEAD" in refs.decode().splitlines()
 
 
 def verify_turn(trace, workspace):
@@ -233,11 +267,11 @@ def main():
 
     item_id = os.environ["SYMPHONY_ITEM"]
     number = int(os.environ["SYMPHONY_ISSUE"])
-    repository = os.environ["SYMPHONY_SOURCE_REPO"]
+    repository = source_repositories().get(os.environ["SYMPHONY_SOURCE_REPO"].casefold())
     revision = os.environ["SYMPHONY_SOURCE_REVISION"]
     if (
         operation not in {"claim", "run"} or not pickup.ITEM_PATTERN.fullmatch(item_id)
-        or repository not in SOURCE_REPOS or not SHA.fullmatch(revision)
+        or not repository or not SHA.fullmatch(revision)
     ):
         raise RuntimeError("Invalid Symphony cycle inputs.")
     if operation == "claim":

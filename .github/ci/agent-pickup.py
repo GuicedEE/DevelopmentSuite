@@ -116,6 +116,10 @@ class GitHub:
         return result["data"]
 
 
+def authored_by_maintainer(issue):
+    return (issue.get("author") or {}).get("databaseId") == ISSUE_AUTHOR_ID
+
+
 def matches(item, *, projects=PROJECTS):
     """A missing fetch or unresolved dependency never admits work."""
     if not item or item["isArchived"]:
@@ -126,7 +130,7 @@ def matches(item, *, projects=PROJECTS):
     issue = item["content"]
     if not issue or issue.get("state") != "OPEN":
         return False
-    if (issue.get("author") or {}).get("databaseId") != ISSUE_AUTHOR_ID:
+    if not authored_by_maintainer(issue):
         return False
     repo = issue["repository"]
     if (repo["isArchived"] or repo["nameWithOwner"].casefold() != REPOSITORY.casefold()

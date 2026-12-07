@@ -67,6 +67,17 @@ class ProjectAdapterTest(unittest.TestCase):
             self.assertTrue(owned[0]["dispatchable"])
             self.assertIn(pickup.CLAIM_LABEL, owned[0]["labels"])
 
+    def test_another_authors_issue_is_excluded_even_with_the_exact_claim(self):
+        pilot_id = self.card["id"]
+        self.card["content"]["author"] = {"databaseId": pickup.ISSUE_AUTHOR_ID + 1}
+        self.card["content"]["labels"]["nodes"].extend([
+            {"name": "kind: implementation"}, {"name": pickup.CLAIM_LABEL},
+        ])
+        self.client.graphql.return_value = {"nodes": [self.card]}
+        with patch.object(pickup, "active_runs") as active:
+            self.assertEqual(read_items(self.client, 11, "ids", [pilot_id], pilot_id, owned_item=pilot_id), [])
+        active.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -60,10 +60,16 @@ Each selected repository gets its own isolated Actions job with GPT-6.2 Sol on
 medium and the frozen Guiced APM skills. An open claimed issue holds its
 source repository's slot until completed or deliberately released.
 
-The supported source repositories are `GuicedEE/DevelopmentSuite`,
-`JWebMP/Markdown`, and `JWebMP/Prism`. Queue an approved DevelopmentSuite
-tracking issue on project #11 with Status Ready and the `agent-ready` and
-`kind: implementation` labels. Under `## Implementation scope`, include
+The source inventory comes from the checked-in `.gitmodules` entries and
+Git links under `JWebMP/plugins/`. This includes plugin repositories owned
+by JWebMP and GedMarc. Use `GuicedEE/DevelopmentSuite` for in-tree plugin
+work, such as the Angular Maven plugin.
+
+Symphony accepts DevelopmentSuite tracking issues originally authored by
+GedMarc (GitHub account ID `5367513`). The author ID is checked during
+selection, claim and tracker refresh. Queue the issue on project #11 with
+Status Ready and the `agent-ready` and `kind: implementation` labels. Under
+`## Implementation scope`, include
 `Use \`JWebMP/Markdown\` at \`<40-character commit>\`.` with the approved repo,
 current default-branch revision and allowed file paths. Define observable
 acceptance criteria and applicable boundary cases under `## Acceptance criteria`.

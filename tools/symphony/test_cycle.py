@@ -16,6 +16,19 @@ def membership(*ids, has_next=False):
 
 
 class CycleTest(unittest.TestCase):
+    def test_other_authors_cannot_enter_the_batch_or_hold_a_repository_slot(self):
+        project, actions = Mock(), Mock()
+        foreign = item(number=316, project=11)
+        foreign["content"]["author"] = {"databaseId": cycle.pickup.ISSUE_AUTHOR_ID + 1}
+        foreign["content"]["labels"]["nodes"].append({"name": "kind: implementation"})
+        with patch.object(cycle.pickup, "all_items", return_value=[foreign]):
+            self.assertEqual(cycle.approved_items(project, actions), [])
+            self.assertEqual(cycle.approved_items(project, actions, only_item=foreign["id"]), [])
+            foreign["content"]["labels"]["nodes"].append({"name": cycle.pickup.CLAIM_LABEL})
+            self.assertEqual(cycle.approved_items(project, actions), [])
+        project.graphql.assert_not_called()
+        actions.request.assert_not_called()
+
     def test_batch_uses_distinct_repositories_and_respects_a_claimed_lane(self):
         markdown_first = item(number=316, project=11)
         markdown_second = item(number=317, project=11)
@@ -80,16 +93,41 @@ class CycleTest(unittest.TestCase):
 
     def test_scope_requires_an_exact_revision_in_an_enabled_repository(self):
         project = Mock()
+        card = item(number=312, project=11)
         revision = "4" * 40
         body = (
             "## Implementation scope\n"
             f"Use `JWebMP/Markdown` at `{revision}`. Edit the Markdown source and tests.\n\n"
             "## Acceptance criteria\nRun the focused Markdown regression.\n"
         )
-        project.graphql.return_value = {"node": {"issue": {"body": body}}}
-        self.assertEqual(cycle.scoped_source(project, "PVTI_only"), ("JWebMP/Markdown", revision))
-        project.graphql.return_value["node"]["issue"]["body"] = body.replace("JWebMP/Markdown", "other/Markdown")
-        self.assertIsNone(cycle.scoped_source(project, "PVTI_only"))
+        card["issue"] = {"body": body}
+        project.graphql.return_value = {"node": card}
+        self.assertEqual(cycle.scoped_source(project, card["id"]), ("JWebMP/Markdown", revision))
+        card["issue"]["body"] = body.replace("JWebMP/Markdown", "jwebmp/aggrid")
+        self.assertEqual(cycle.scoped_source(project, card["id"]), ("JWebMP/AgGrid", revision))
+        card["issue"]["body"] = body.replace("JWebMP/Markdown", "other/Markdown")
+        self.assertIsNone(cycle.scoped_source(project, card["id"]))
+        card["issue"]["body"] = body
+        card["content"]["author"] = None
+        self.assertIsNone(cycle.scoped_source(project, card["id"]))
+
+    def test_plugin_inventory_comes_from_tracked_plugin_gitlinks(self):
+        repositories = cycle.source_repositories()
+        self.assertEqual(repositories["jwebmp/prism"], "JWebMP/Prism")
+        self.assertEqual(repositories["gedmarc/angularfileupload"], "GedMarc/AngularFileUpload")
+        self.assertEqual(repositories["guicedee/developmentsuite"], "GuicedEE/DevelopmentSuite")
+        self.assertNotIn("jwebmp/core", repositories)
+        self.assertNotIn("entity-assist/entityassistreactive", repositories)
+
+    def test_source_pin_must_match_the_remote_default_head(self):
+        revision = "4" * 40
+        with patch.object(cycle, "git", return_value=f"{revision}\tHEAD\n".encode()) as git:
+            self.assertTrue(cycle.current_source("GedMarc/AngularFileUpload", revision))
+            self.assertFalse(cycle.current_source("GedMarc/AngularFileUpload", "5" * 40))
+        git.assert_called_with(cycle.PROFILE, "ls-remote", "--exit-code",
+                               "https://github.com/GedMarc/AngularFileUpload.git", "HEAD")
+        with patch.object(cycle, "git", return_value=f"{revision}\trefs/heads/master\n".encode()):
+            self.assertFalse(cycle.current_source("GedMarc/AngularFileUpload", revision))
 
     def test_turn_evidence_requires_expected_workspace_model_and_completion(self):
         with TemporaryDirectory() as directory:

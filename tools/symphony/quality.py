@@ -224,7 +224,10 @@ def handoff(root):
     client = pickup.GitHub(os.environ["GH_TOKEN"])
     path = f"/repos/{REPO}/issues/{number}"
     card = client.request(path)
-    if card["state"] != "open" or pickup.CLAIM_LABEL not in {label["name"] for label in card["labels"]}:
+    if (
+        card["state"] != "open" or (card.get("user") or {}).get("id") != pickup.ISSUE_AUTHOR_ID
+        or pickup.CLAIM_LABEL not in {label["name"] for label in card["labels"]}
+    ):
         raise RuntimeError("The issue is no longer claimed.")
     key = f"<!-- symphony-markdown-quality:{run_id} -->"
     if any(key in comment["body"] for comment in client.request(f"{path}/comments?per_page=100")):
