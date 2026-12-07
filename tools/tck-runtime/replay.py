@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = Path(__file__).resolve().parent / "target"
 TCK = ROOT / "GuicedEE/microprofile-tck"
 SETTINGS = ROOT / "tools/native-toolchain/central-settings.xml"
+CORE_PROFILE = Path(__file__).resolve().parent / "core-profile-10"
 WRAPPER = "mvnw.cmd" if os.name == "nt" else "mvnw"
 NESTED_SOURCES = {"GuicedEE/services": ("Google/guice-core",),
                   "GuicedEE/representations": ("json", "xml")}
@@ -60,11 +61,11 @@ def checkout_sources():
     return commits
 
 
-def run(evidence, name, command, *, cwd=ROOT, env=None):
+def run(evidence, name, command, *, cwd=ROOT, env=None, timeout=None):
     print(f"{name}: {subprocess.list2cmdline([str(arg) for arg in command])}", flush=True)
     log = evidence / f"{name}.log"
     with log.open("wb") as output:
-        result = subprocess.run(command, cwd=cwd, env=env, stdout=output, stderr=subprocess.STDOUT)
+        result = subprocess.run(command, cwd=cwd, env=env, stdout=output, stderr=subprocess.STDOUT, timeout=timeout)
     if result.returncode:
         print(log.read_text(encoding="utf-8", errors="replace")[-12000:], flush=True)
         result.check_returncode()
@@ -108,6 +109,51 @@ def record_reports(evidence, module, pattern):
     return cases
 
 
+def verify_core_profile(maven, repository, evidence, env):
+    pom = CORE_PROFILE / "pom.xml"
+    workspace = evidence.parent
+    classpath = workspace / "core-profile-10-modulepath.txt"
+    maven_options = ("-f", str(pom), f"-Dmaven.reactor.outputRepository={workspace / 'core-profile-reactor'}")
+    maven("core-profile-10-resolution", *maven_options,
+          "org.apache.maven.plugins:maven-help-plugin:3.5.2:effective-pom",
+          "org.apache.maven.plugins:maven-dependency-plugin:3.11.0:tree",
+          "org.apache.maven.plugins:maven-dependency-plugin:3.11.0:build-classpath",
+          f"-Doutput={evidence / 'core-profile-10-effective-pom.xml'}",
+          f"-DoutputFile={evidence / 'core-profile-10-dependencies.json'}",
+          f"-Dmdep.outputFile={classpath}", "-DoutputType=json", "-Dscope=runtime", "-Dmdep.includeScope=runtime")
+    jars = [Path(item).resolve() for item in classpath.read_text(encoding="utf-8").strip().split(os.pathsep)]
+    if not all(jar.is_relative_to(repository) and jar.is_file() for jar in jars):
+        raise RuntimeError("Core Profile 10 module path must come from the replay repository")
+    write_json(evidence / "core-profile-10-modulepath.json",
+               [{"path": jar.relative_to(repository).as_posix(), "sha256": checksum(jar)} for jar in jars])
+    module_path = os.pathsep.join(str(jar) for jar in jars)
+    run(evidence, "core-profile-10-validate", ["java", "--validate-modules", "--module-path", module_path], env=env)
+
+    # The application module is the only addition to the resolved product path.
+    probe = workspace / "core-profile-probe"
+    run(evidence, "core-profile-10-compile-probe",
+        ["javac", "--module-path", module_path, "-d", str(probe),
+         str(CORE_PROFILE / "src/module-info.java"), str(CORE_PROFILE / "src/probe/CoreProfile10.java")], env=env)
+    run(evidence, "core-profile-10-launch",
+        ["java", "-DHTTP_HOST=127.0.0.1", "-DHTTP_PORT=41462", "-DHTTPS_ENABLED=false",
+         "-DTELEMETRY_USE_IN_MEMORY=true", "--module-path", module_path + os.pathsep + str(probe),
+         "--add-modules", "ALL-MODULE-PATH", "--show-module-resolution",
+         "-m", "guiced.core.profile.probe/probe.CoreProfile10"], cwd=workspace, env=env, timeout=90)
+
+    annotations, = (jar for jar in jars if jar.name.startswith("jakarta.annotation-api-"))
+    signature = (TCK / "target/core-profile/core-profile-tck-10.0.1/artifacts/"
+                 "common-annotations-10.0.1-sigtest-jdk11.sig")
+    report = evidence / "TEST-core-profile-10-annotations-signature.xml"
+    maven("core-profile-10-annotations-signature", *maven_options, "org.netbeans.tools:sigtest-maven-plugin:1.4:check",
+          f"-Dcore.profile.annotation.jar={annotations}", f"-Dcore.profile.annotation.signature={signature}",
+          f"-Dcore.profile.annotation.report={report}")
+    signature_result = ET.parse(report).getroot()
+    if int(signature_result.attrib["tests"]) != 1 or any(
+            int(signature_result.attrib[field]) for field in ("errors", "failures")):
+        raise RuntimeError("Core Profile 10 Annotations signature report did not pass")
+    return len(jars)
+
+
 def main():
     OUTPUT.mkdir(exist_ok=True)
     workspace = Path(tempfile.mkdtemp(prefix="tck-runtime-", dir=OUTPUT))
@@ -149,6 +195,7 @@ def main():
 
     maven("tck-clean", "clean", cwd=TCK)
     tck_script("prepare-core", "scripts/prepare_core.py", maven_dir=TCK / "target/core-profile")
+    core_profile_modules = verify_core_profile(maven, repository.resolve(), evidence, env)
     maven("harness", "-pl", "harness", "-am", "install", cwd=TCK)
     checks = {"harness": record_reports(evidence, "harness", "TEST-*.xml")}
     maven("tck-test-compile", "-fae", "test-compile", cwd=TCK)
@@ -177,7 +224,8 @@ def main():
 
     record_artifacts(repository, evidence)
     summary = {"suitesTestCompiled": len(projects) - 2, "jpmsLanesValidated": list(JPMS_LANES),
-               "focusedTestsPassed": checks}
+               "focusedTestsPassed": checks, "coreProfile10RuntimeJars": core_profile_modules,
+               "coreProfile10AnnotationsSignature": "passed"}
     write_json(evidence / "summary.json", summary)
     print(json.dumps(summary), flush=True)
 

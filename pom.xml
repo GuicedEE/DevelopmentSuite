@@ -31,6 +31,7 @@
                 <subproject>GuicedEE/bom/SwaggerBOM</subproject>
                 <subproject>GuicedEE/bom/JBossBOM</subproject>
                 <subproject>GuicedEE/bom/JakartaBOM</subproject>
+                <subproject>GuicedEE/bom/CoreProfile10BOM</subproject>
                 <subproject>GuicedEE/bom/HibernateBOM</subproject>
                 <subproject>GuicedEE/bom/GoogleBOM</subproject>
                 <subproject>GuicedEE/bom/FasterXMLBOM</subproject>

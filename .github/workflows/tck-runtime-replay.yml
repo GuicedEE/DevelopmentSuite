@@ -9,6 +9,7 @@ on:
       - 'tools/tck-runtime/**'
       - 'tools/native-toolchain/central-settings.xml'
       - 'pom.xml'
+      - 'GuicedEE/bom'
       - 'GuicedEE/microprofile-tck'
 
 permissions:
