@@ -29,6 +29,8 @@ ANNOTATIONS_3 = ("jakarta/annotation/jakarta.annotation-api/3.0.0/jakarta.annota
                  "b01f55552284cfb149411e64eabca75e942d26d2e1786b32914250e4330afaa2")
 CDI_INPUTS = ("jakarta.annotation-api", "jakarta.el-api", "jakarta.interceptor-api", "jakarta.inject-api",
               "jakarta.enterprise.lang-model", "jakarta.enterprise.cdi-api")
+CDI_PACKAGES = ("jakarta.decorator", "jakarta.enterprise", "jakarta.interceptor")
+CDI_CONTROL = "jakarta.enterprise.inject.spi.BeanContainer"
 JUNIT_CASES = {
     "jsonp": ("jsonp-tck/artifacts/jakarta.json-tck-tests-2.1.1.jar",
               "ee.jakarta.tck.jsonp.signaturetest.jsonp.JSONPSigTest", "jakarta.json.sig_2.1.0",
@@ -83,6 +85,19 @@ def copy_cdi_classes(jars, output):
                     path.write_bytes(source.read(entry))
 
 
+def cdi_signature_packages(reference):
+    classes = set()
+    prefixes = tuple(package + "." for package in CDI_PACKAGES)
+    for line in reference.read_text(encoding="utf-8").splitlines():
+        if line.startswith("CLSS "):
+            name = line.partition("<")[0].split()[-1]
+            if name.startswith(prefixes):
+                classes.add(name)
+    if any(not any(name.startswith(prefix) for name in classes) for prefix in prefixes):
+        raise RuntimeError(f"Incomplete CDI and Interceptors signature map: {reference}")
+    return sorted({name.rsplit(".", 1)[0] for name in classes}), len(classes)
+
+
 def verify_signatures(jars, repository, core_archive, profile, maven, run, evidence, env):
     workspace = evidence.parent / "signature-inputs"
     workspace.mkdir()
@@ -99,18 +114,26 @@ def verify_signatures(jars, repository, core_archive, profile, maven, run, evide
     cdi_jars = [apis[name] for name in CDI_INPUTS]
     cdi_classes = workspace / "cdi-classes"
     copy_cdi_classes(cdi_jars, cdi_classes)
+    cdi_packages, cdi_class_count = cdi_signature_packages(cdi_reference)
+    cdi_scope = ",".join(cdi_packages)
+    cdi_control_classes = workspace / "cdi-control-classes"
+    shutil.copytree(cdi_classes, cdi_control_classes)
+    (cdi_control_classes / (CDI_CONTROL.replace(".", "/") + ".class")).unlink()
     inputs = {"coreDistribution": describe(core_archive),
               "componentDistributions": {name: describe(file) for name, file in distributions.items()},
               "junitConsole": describe(console), "checks": {}}
 
-    for name, tool, tested, classes, reference, scope, failures in (
+    for name, tool, tested, classes, reference, scope, removed_type in (
         ("annotations", "1.6", [apis["jakarta.annotation-api"]], apis["jakarta.annotation-api"],
-         annotations_reference, "jakarta.annotation", 0),
+         annotations_reference, "jakarta.annotation", None),
         ("cdi-interceptors", "1.5", cdi_jars, cdi_classes, cdi_reference,
-         "jakarta.decorator,jakarta.enterprise,jakarta.interceptor", 0),
+         cdi_scope, None),
+        ("cdi-subpackage-control", "1.5", cdi_jars, cdi_control_classes, cdi_reference,
+         cdi_scope, CDI_CONTROL),
         ("annotations-3.0-control", "1.6", [negative_api], negative_api,
-         annotations_reference, "jakarta.annotation", 1),
+         annotations_reference, "jakarta.annotation", "jakarta.annotation.ManagedBean"),
     ):
+        failures = int(removed_type is not None)
         report = reports / f"TEST-{name}.xml"
         maven(f"core-profile-10-{name}-signature", "-f", str(profile / "signature-pom.xml"),
               f"-Dmaven.reactor.outputRepository={workspace / 'reactor'}",
@@ -118,12 +141,18 @@ def verify_signatures(jars, repository, core_archive, profile, maven, run, evide
               f"-Dcore.signature.reference={reference}", f"-Dcore.signature.packages={scope}",
               f"-Dcore.signature.report={report}", expected_exit=failures)
         result = check_report(report, failures)
-        if failures and not ("jakarta.annotation.ManagedBean" in (result.findtext("system-err") or "")
-                             and "API type removed" in (result.findtext("system-err") or "")):
-            raise RuntimeError("The Annotations 3.0 control did not detect the removed ManagedBean")
+        if removed_type:
+            details = result.findtext("system-err") or ""
+            if f"Class {removed_type}" not in details or "API type removed" not in details:
+                raise RuntimeError(f"{name} did not detect the removed API type {removed_type}")
         tool_jar = repository / f"org/netbeans/tools/sigtest-maven-plugin/{tool}/sigtest-maven-plugin-{tool}.jar"
-        inputs["checks"][name] = {"reference": describe(reference), "sigtest": describe(tool_jar),
-                                  "testedJars": [describe(jar) for jar in tested]}
+        check = {"reference": describe(reference), "sigtest": describe(tool_jar),
+                 "testedJars": [describe(jar) for jar in tested], "packages": scope.split(",")}
+        if reference == cdi_reference:
+            check["referenceClasses"] = cdi_class_count
+        if removed_type:
+            check["expectedRemovedType"] = removed_type
+        inputs["checks"][name] = check
 
     run(reports, "java-properties", ["java", "-XshowSettings:properties", "-version"], env=env)
     java_home = Path(next(line.split("=", 1)[1].strip()
@@ -177,4 +206,6 @@ def verify_signatures(jars, repository, core_archive, profile, maven, run, evide
                                   "passedPackageModes": sorted(passed)}
     (reports / "inputs.json").write_text(json.dumps(inputs, indent=2) + "\n", encoding="utf-8")
     return {"passed": 5, "componentPackageModeChecks": package_totals,
+            "cdiSignaturePackages": len(cdi_packages), "cdiSignatureClasses": cdi_class_count,
+            "cdiSubpackageNegativeControl": f"{CDI_CONTROL} removal detected",
             "annotations30NegativeControl": "ManagedBean removal detected"}
