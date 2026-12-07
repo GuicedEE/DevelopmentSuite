@@ -126,10 +126,13 @@ input to exercise the verifier with the published #312 patch. Replay produces
 evidence without opening or modifying a card.
 
 The Markdown profile qualifies the scoped JVM renderer change. Browser,
-transport, packaging and licensed variants need their own approved fixtures
-and evidence where the card requires them. PR publication in JWebMP requires
-scoped repository access and a CI path that can validate a candidate branch
-without publishing packages. Issue closure follows accepted publication.
+transport, and licensed variants need their own approved fixtures and evidence
+where the card requires them. The app opens a draft PR from the exact tested
+tree on a `symphony/` branch, which Markdown's package workflow excludes.
+The maintainer handles PR review and merge. The hourly reconciliation closes
+the scoped tracking issue when the same tested tree is merged and Markdown's
+default-branch CI succeeds for the merge commit. Use `verify_markdown_access`
+to verify the app and candidate-branch policy without publishing a PR.
 
 ## Adapter profile
 

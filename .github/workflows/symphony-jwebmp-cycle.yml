@@ -16,6 +16,10 @@ on:
         description: Check the Markdown verifier against the published #312 pilot
         type: boolean
         default: false
+      verify_markdown_access:
+        description: Check the scoped Markdown installation and release-branch isolation
+        type: boolean
+        default: false
 
 permissions: {}
 concurrency:
@@ -221,3 +225,90 @@ jobs:
           SYMPHONY_ISSUE: ${{ needs.cycle.outputs.issue }}
           SYMPHONY_SOURCE_REVISION: ${{ needs.cycle.outputs.revision }}
         run: python3 -B tools/symphony/quality.py handoff
+
+  markdown-pr:
+    needs: [cycle, markdown-quality, markdown-handoff]
+    if: >-
+      !inputs.replay_markdown_quality && needs.markdown-quality.outputs.evidence != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/ci
+            tools/symphony
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.cycle.outputs.candidate }}
+          path: ${{ runner.temp }}/symphony-quality/candidate
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.markdown-quality.outputs.evidence }}
+          path: ${{ runner.temp }}/symphony-quality/evidence
+      - name: Mint Markdown branch and pull-request credentials
+        id: markdown-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.GUICED_AGENT_APP_ID }}
+          private-key: ${{ secrets.GUICED_AGENT_APP_PRIVATE_KEY }}
+          owner: JWebMP
+          repositories: Markdown
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Open the draft PR for the independently tested tree
+        env:
+          MARKDOWN_TOKEN: ${{ steps.markdown-token.outputs.token }}
+          TRACKER_TOKEN: ${{ github.token }}
+          SYMPHONY_ISSUE: ${{ needs.cycle.outputs.issue }}
+          SYMPHONY_SOURCE_REVISION: ${{ needs.cycle.outputs.revision }}
+        run: python3 -B tools/symphony/markdown_pr.py publish
+
+  markdown-reconcile:
+    needs: cycle
+    if: github.event_name == 'schedule' || inputs.verify_markdown_access
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/ci
+            tools/symphony
+      - name: Mint credentials for the Markdown installation and publication policy
+        id: markdown-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.GUICED_AGENT_APP_ID }}
+          private-key: ${{ secrets.GUICED_AGENT_APP_PRIVATE_KEY }}
+          owner: JWebMP
+          repositories: Markdown
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Verify the scoped Markdown installation
+        env:
+          MARKDOWN_TOKEN: ${{ steps.markdown-token.outputs.token }}
+        run: python3 -B tools/symphony/markdown_pr.py check
+      - name: Mint issue closeout credentials
+        if: github.event_name == 'schedule'
+        id: tracker-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.GUICED_AGENT_APP_ID }}
+          private-key: ${{ secrets.GUICED_AGENT_APP_PRIVATE_KEY }}
+          owner: GuicedEE
+          repositories: DevelopmentSuite
+          permission-issues: write
+      - name: Close completed issues after exact-tree merge and CI
+        if: github.event_name == 'schedule'
+        env:
+          MARKDOWN_TOKEN: ${{ steps.markdown-token.outputs.token }}
+          TRACKER_TOKEN: ${{ steps.tracker-token.outputs.token }}
+        run: python3 -B tools/symphony/markdown_pr.py reconcile
