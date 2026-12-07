@@ -1,0 +1,24 @@
+<project xmlns="http://maven.apache.org/POM/4.1.0">
+    <modelVersion>4.1.0</modelVersion>
+    <groupId>guiced.net.tck</groupId>
+    <artifactId>jakarta-core-profile-10-signatures</artifactId>
+    <version>1</version>
+    <packaging>pom</packaging>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.netbeans.tools</groupId>
+                <artifactId>sigtest-maven-plugin</artifactId>
+                <configuration>
+                    <classes>${core.signature.classes}</classes>
+                    <sigfile>${core.signature.reference}</sigfile>
+                    <packages>${core.signature.packages}</packages>
+                    <report>${core.signature.report}</report>
+                    <release>11</release>
+                    <failOnError>true</failOnError>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

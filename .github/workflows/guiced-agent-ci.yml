@@ -25,6 +25,11 @@ jobs:
           persist-credentials: false
       - name: Verify pickup and merge policy
         run: python3 -B -m unittest discover -s .github/ci -p 'test_agent_*.py'
+      - name: Verify Symphony cycle policy
+        run: |
+          python3 -B -m unittest discover -s tools/symphony
+          bash -n tools/symphony/install-cycle-runtime.sh
+          sh -n tools/symphony/prepare-workspace.sh
       - name: Verify Native Image metadata inventory
         run: python3 -B -m unittest discover -s tools/native-verification -p 'test_*.py'
       - name: Select Docker fixture checks

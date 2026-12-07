@@ -31,6 +31,7 @@
                 <subproject>GuicedEE/bom/SwaggerBOM</subproject>
                 <subproject>GuicedEE/bom/JBossBOM</subproject>
                 <subproject>GuicedEE/bom/JakartaBOM</subproject>
+                <subproject>GuicedEE/bom/CoreProfile10BOM</subproject>
                 <subproject>GuicedEE/bom/HibernateBOM</subproject>
                 <subproject>GuicedEE/bom/GoogleBOM</subproject>
                 <subproject>GuicedEE/bom/FasterXMLBOM</subproject>
@@ -39,6 +40,46 @@
                 <subproject>GuicedEE/bom/SmallRyeBOM</subproject>
                 <subproject>GuicedEE/bom/VertxBOM</subproject>
                 <subproject>GuicedEE/parent</subproject>
+            </subprojects>
+        </profile>
+        <profile>
+            <id>tck-runtime</id>
+            <subprojects>
+                <subproject>GuicedEE/services/Google/aop</subproject>
+                <subproject>GuicedEE/services/Google/guice-core</subproject>
+                <subproject>GuicedEE/services/JNI/jna-platform</subproject>
+                <subproject>GuicedEE/services/Libraries/javassist</subproject>
+                <subproject>GuicedEE/services/Libraries/reactive-streams</subproject>
+                <subproject>GuicedEE/services/Libraries/java-dataloader</subproject>
+                <subproject>GuicedEE/services/Libraries/graphql-java</subproject>
+                <subproject>GuicedEE/services/Libraries/swagger</subproject>
+                <subproject>GuicedEE/services/Libraries/testcontainers</subproject>
+                <subproject>GuicedEE/services/MicroProfile/config-core</subproject>
+                <subproject>GuicedEE/services/MicroProfile/fault-tolerance-core</subproject>
+                <subproject>GuicedEE/services/MicroProfile/health-core</subproject>
+                <subproject>GuicedEE/services/MicroProfile/jwt-auth-api</subproject>
+                <subproject>GuicedEE/services/MicroProfile/metrics-core</subproject>
+                <subproject>GuicedEE/services/MicroProfile/telemetry-core</subproject>
+                <subproject>GuicedEE/client</subproject>
+                <subproject>GuicedEE/vertx</subproject>
+                <subproject>GuicedEE/inject</subproject>
+                <subproject>GuicedEE/cdi</subproject>
+                <subproject>GuicedEE/representations/json</subproject>
+                <subproject>GuicedEE/representations/xml</subproject>
+                <subproject>GuicedEE/web</subproject>
+                <subproject>GuicedEE/rest</subproject>
+                <subproject>GuicedEE/rest-client</subproject>
+                <subproject>GuicedEE/config</subproject>
+                <subproject>GuicedEE/health</subproject>
+                <subproject>GuicedEE/jwt</subproject>
+                <subproject>GuicedEE/fault-tolerance</subproject>
+                <subproject>GuicedEE/openapi</subproject>
+                <subproject>GuicedEE/telemetry</subproject>
+                <subproject>GuicedEE/graphql</subproject>
+                <subproject>GuicedEE/metrics</subproject>
+                <subproject>GuicedEE/runtime-autoconfigure</subproject>
+                <subproject>GuicedEE/service-discovery</subproject>
+                <subproject>GuicedEE/service-registry</subproject>
             </subprojects>
         </profile>
         <profile>
