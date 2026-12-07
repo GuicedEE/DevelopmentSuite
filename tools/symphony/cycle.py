@@ -34,13 +34,22 @@ query($id: ID!) {
 
 
 def approved_items(project, actions, only_item=None):
-    items = [
-        item for item in pickup.all_items(project, projects=(PROJECT,))
-        if in_scope(item, PROJECT) and (only_item is None or item["id"] == only_item)
-        and item["fieldValueByName"]["name"] == "Ready"
-        and {"kind: implementation", pickup.READY_LABEL} <= pickup.labels(item["content"])
-        and pickup.matches(item, projects=(PROJECT,)) and exclusive_membership(project, item["id"])
-    ]
+    items = []
+    for item in pickup.all_items(project, projects=(PROJECT,)):
+        if (
+            not in_scope(item, PROJECT) or (only_item is not None and item["id"] != only_item)
+            or item["fieldValueByName"]["name"] != "Ready"
+            or not {"kind: implementation", pickup.READY_LABEL} <= pickup.labels(item["content"])
+            or not pickup.matches(item, projects=(PROJECT,)) or not exclusive_membership(project, item["id"])
+        ):
+            continue
+        source = scoped_source(project, item["id"])
+        if source is None:
+            continue
+        if not current_source(*source):
+            print(f"DevelopmentSuite #{item['content']['number']} needs a refreshed source pin.")
+            continue
+        items.append({**item, "symphony_source": source})
     return pickup.ready_items(items, pickup.active_runs(actions), projects=(PROJECT,)) if items else []
 
 
@@ -158,15 +167,10 @@ def main():
     actions = pickup.GitHub(os.environ["SYMPHONY_ACTIONS_TOKEN"])
     if operation == "select":
         for item in approved_items(project, actions):
-            source = scoped_source(project, item["id"])
-            if source is None:
-                continue
-            if not current_source(*source):
-                print(f"DevelopmentSuite #{item['content']['number']} needs a refreshed source pin.")
-                continue
+            repository, revision = item["symphony_source"]
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
                 print(f"item={item['id']}\nissue={item['content']['number']}\n"
-                      f"repository={source[0]}\nrevision={source[1]}", file=output)
+                      f"repository={repository}\nrevision={revision}", file=output)
             print(f"Selected project #11 item for DevelopmentSuite #{item['content']['number']}.")
             return
         print("No explicitly approved DevelopmentSuite work is eligible on project #11.")
@@ -186,10 +190,8 @@ def main():
         if branch["object"]["sha"] != os.environ["GITHUB_SHA"]:
             raise RuntimeError("The tested default branch changed during runtime setup.")
         item = next(iter(approved_items(project, actions, only_item=item_id)), None)
-        if not item or item["content"]["number"] != number or scoped_source(project, item_id) != (repository, revision):
+        if not item or item["content"]["number"] != number or item["symphony_source"] != (repository, revision):
             raise RuntimeError("The selected item is no longer exclusively approved on project #11.")
-        if not current_source(repository, revision):
-            raise RuntimeError("The approved source pin no longer matches the source repository's default branch.")
         pickup.add_label(pickup.GitHub(os.environ["SYMPHONY_CLAIM_TOKEN"]), number, pickup.CLAIM_LABEL, "8250df",
                          "Agent pickup started. Remove to requeue intentionally.")
     else:

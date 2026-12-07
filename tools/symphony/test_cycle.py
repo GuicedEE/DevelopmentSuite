@@ -22,17 +22,24 @@ class CycleTest(unittest.TestCase):
         overlapping = item(number=313, project=11)
         overlapping["content"]["labels"]["nodes"].append({"name": "kind: implementation"})
         no_scope = item(number=314, project=11)
+        stale = item(number=315, project=11)
+        stale["content"]["labels"]["nodes"].append({"name": "kind: implementation"})
         project, actions = Mock(), Mock()
-        project.graphql.side_effect = [membership(approved["id"]), membership(overlapping["id"], "PVTI_other")]
+        project.graphql.side_effect = [
+            membership(stale["id"]), membership(approved["id"]), membership(overlapping["id"], "PVTI_other"),
+        ]
+        source = ("JWebMP/Markdown", "4" * 40)
 
         with (
-            patch.object(cycle.pickup, "all_items", return_value=[approved, overlapping, no_scope]),
+            patch.object(cycle.pickup, "all_items", return_value=[stale, approved, overlapping, no_scope]),
             patch.object(cycle.pickup, "active_runs", return_value={}) as active_runs,
+            patch.object(cycle, "scoped_source", return_value=source),
+            patch.object(cycle, "current_source", side_effect=[False, True]),
         ):
-            self.assertEqual(cycle.approved_items(project, actions), [approved])
+            self.assertEqual(cycle.approved_items(project, actions), [{**approved, "symphony_source": source}])
 
         active_runs.assert_called_once_with(actions)
-        self.assertEqual(project.graphql.call_count, 2)
+        self.assertEqual(project.graphql.call_count, 3)
 
     def test_paginated_membership_cannot_establish_exclusivity(self):
         project = Mock()
