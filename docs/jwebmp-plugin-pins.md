@@ -2,7 +2,7 @@
 
 The [`jwebmp` profile in the DevelopmentSuite POM](../pom.xml) defines the current build. The directories and submodules under [`JWebMP/`](../JWebMP/) are the complete checked-in source inventory. A plugin can be present in the tree while its Vert.x port or compatibility verification is still pending. Track those plugins in [JWebMP Plugin Porting to Vert.x](https://github.com/orgs/GuicedEE/projects/12).
 
-This change adds 82 standalone source pins to DevelopmentSuite baseline `2317dbce2bcdaad9372b15ecad7720e6d3e28894`. The commit provides each immutable gitlink. Sources are the JWebMP organization, the official Plugins catalogue, and Marc’s public plugin repositories. Existing gitlinks were preserved. The Angular Maven plugin is already tracked as ordinary source under `JWebMP/plugins/angular-maven-plugin`. Source availability is not build or test evidence. No new modules were added to the release reactor or BOM here.
+The original source inventory added 82 standalone source pins to DevelopmentSuite baseline `2317dbce2bcdaad9372b15ecad7720e6d3e28894`. The original commit provides the historical gitlinks. Sources are the JWebMP organization, the official Plugins catalogue, and Marc’s public plugin repositories. The table below lists the original additions still pinned in the checkout. The Angular Maven plugin is already tracked as ordinary source under `JWebMP/plugins/angular-maven-plugin`. Source availability is not build or test evidence. No new modules were added to the release reactor or BOM here.
 
 [Inventory](https://github.com/GuicedEE/DevelopmentSuite/issues/66) · [Acceptance matrix](https://github.com/GuicedEE/DevelopmentSuite/issues/67)
 
@@ -16,35 +16,28 @@ This change adds 82 standalone source pins to DevelopmentSuite baseline `2317dbc
 - [`GedMarc/JWebMP-GoogleMaps`](https://github.com/GedMarc/JWebMP-GoogleMaps): No default-branch Maven source revision; source pin pending.
 - [`GedMarc/JWebMP-TextAngular`](https://github.com/GedMarc/JWebMP-TextAngular): AngularJS-only, confirmed by Maven dependency or upstream README; excluded.
 - The JWebMP organization AG Charts pins cover the product lines in the archived GedMarc repositories. [Archived plugin ownership evidence](jwebmp-archived-plugin-ownership.md)
-- Archive status alone is not an exclusion. Compatibility is tracked separately.
+- Only maintained plugins qualify for the supported set. Require a canonical JWebMP owner, a supported upstream/runtime where applicable, and concrete maintenance evidence. An old timestamp alone is not a retirement reason. Track unverified candidates separately; archived, superseded and end-of-life plugins do not enter the reactor, BOM or supported catalogue.
 - QuickForms is source input for optional object-to-form work, not a release blocker.
 - Parent POMs, package indexes, catalogues, examples, and templates are not plugin source pins.
 
-## Added pins
+## Currently pinned additions
 
 | Checkout | Upstream | Commit |
 | --- | --- | --- |
-| `JWebMP/plugins/angular-animate` | [`GedMarc/JWebMP-Angular-Animate`](https://github.com/GedMarc/JWebMP-Angular-Animate) | `0d67326a846ef34c433bcc1f7842d215f1d35af6` |
 | `JWebMP/plugins/angular-animated-change` | [`GedMarc/JWebMP-Angular-Animated-Change`](https://github.com/GedMarc/JWebMP-Angular-Animated-Change) | `02052f952a696339e55cec5c9316a66f51f9d025` |
 | `JWebMP/plugins/angular-auto-focus` | [`GedMarc/JWebMP-Angular-Auto-Focus`](https://github.com/GedMarc/JWebMP-Angular-Auto-Focus) | `ecea8bd0a3810a7048725e313075af22d1bee9b0` |
 | `JWebMP/plugins/angular-file-upload` | [`GedMarc/AngularFileUpload`](https://github.com/GedMarc/AngularFileUpload) | `f35c1450e860ac284572d50ff8d44d87dd018b21` |
-| `JWebMP/plugins/angular-file-upload-jwebmp` | [`GedMarc/JWebMP-AngularFileUpload`](https://github.com/GedMarc/JWebMP-AngularFileUpload) | `62dacd5fc88af2330852f1de73a2e0fbe1e6aa5d` |
 | `JWebMP/plugins/angular-ion-slider` | [`GedMarc/JWebMP-Angular-Ion-Slider`](https://github.com/GedMarc/JWebMP-Angular-Ion-Slider) | `75060ea6d733ae9288717b4b8c4faf03981c2383` |
 | `JWebMP/plugins/angular-pretty-checkboxes` | [`GedMarc/JWebMP-AngularPrettyCheckboxes`](https://github.com/GedMarc/JWebMP-AngularPrettyCheckboxes) | `5b1bd92348d789e6626e116eab277254ac604fa6` |
 | `JWebMP/plugins/angular-progress-button-styles` | [`GedMarc/JWebMP-Angular-Progress-Button-Styles`](https://github.com/GedMarc/JWebMP-Angular-Progress-Button-Styles) | `1c05fb16693290160f3a42c61592981373912ff7` |
-| `JWebMP/plugins/angular-route` | [`GedMarc/JWebMP-Angular-Route`](https://github.com/GedMarc/JWebMP-Angular-Route) | `f86622e08b635422b23af025c16e704bf247e5d4` |
-| `JWebMP/plugins/angular-sanitize` | [`GedMarc/JWebMP-Angular-Sanitize`](https://github.com/GedMarc/JWebMP-Angular-Sanitize) | `3eab1eedd29b9f9d15ac75f737af9ff465733f54` |
 | `JWebMP/plugins/angular-scroll-position` | [`GedMarc/JWebMP-Angular-Scroll-Position`](https://github.com/GedMarc/JWebMP-Angular-Scroll-Position) | `01b5b4c0c6729cbfe32dd1b448b745cc08c54138` |
 | `JWebMP/plugins/angular-slim-scroll` | [`GedMarc/JWebMP-Angular-SlimScroll`](https://github.com/GedMarc/JWebMP-Angular-SlimScroll) | `03feaa37a8d620a03327e53439c01413c740d2bc` |
-| `JWebMP/plugins/angular-touch` | [`GedMarc/JWebMP-Angular-Touch`](https://github.com/GedMarc/JWebMP-Angular-Touch) | `bccc2589d2a1cd574563207d585bbcdfd0230de6` |
 | `JWebMP/plugins/angular-track-width` | [`GedMarc/JWebMP-Angular-Track-Width`](https://github.com/GedMarc/JWebMP-Angular-Track-Width) | `d6dff80660614910a0bba56a40a456b52041b4ec` |
 | `JWebMP/plugins/angular-zoom-in-animation` | [`GedMarc/JWebMP-Angular-Zoom-In-Animation`](https://github.com/GedMarc/JWebMP-Angular-Zoom-In-Animation) | `c3c2acf46729c2b5a191480de54809004dc9833c` |
 | `JWebMP/plugins/bit6-platform` | [`GedMarc/JWebMP-Bit6Platform`](https://github.com/GedMarc/JWebMP-Bit6Platform) | `0d9fdb9829f70d724ccd204b371746a10e7ad760` |
 | `JWebMP/plugins/block-ui` | [`GedMarc/JWebMP-BlockUI`](https://github.com/GedMarc/JWebMP-BlockUI) | `1684eb3dd2e0a672b5ab635245297873f658f9a8` |
 | `JWebMP/plugins/blur-admin-theme` | [`GedMarc/JWebMP-BlurAdminTheme`](https://github.com/GedMarc/JWebMP-BlurAdminTheme) | `af0ae8b68c1104a84e69fbaa9f3f3b98b0f6c0aa` |
-| `JWebMP/plugins/bootstrap-angular` | [`JWebMP/BootstrapAngular`](https://github.com/JWebMP/BootstrapAngular) (archived) | `eea0a13a2cebcc04258fce85383eda3780b200f4` |
 | `JWebMP/plugins/bootstrap-dialog` | [`GedMarc/JWebMP-BootstrapDialog`](https://github.com/GedMarc/JWebMP-BootstrapDialog) | `dcd5bd14dd77bffe898c53809ebe40066c9dcdac` |
-| `JWebMP/plugins/bootstrap-plugin` | [`GedMarc/JWebMP-BootstrapPlugin`](https://github.com/GedMarc/JWebMP-BootstrapPlugin) (archived) | `3d4ed0c6b72aa92b8c704c1039c4b8d7a30b78c6` |
 | `JWebMP/plugins/bootstrap-pro-sidebar` | [`GedMarc/JWebMP-BootstrapProSidebar`](https://github.com/GedMarc/JWebMP-BootstrapProSidebar) | `50cef31a9a50dbdfb5f41b91996b0d592308b103` |
 | `JWebMP/plugins/bootstrap-select` | [`GedMarc/JWebMP-Bootstrap-Select`](https://github.com/GedMarc/JWebMP-Bootstrap-Select) | `0fc3f62324825c21f894ccc69d1e84b677f94279` |
 | `JWebMP/plugins/bootstrap-switch` | [`GedMarc/JWebMP-Bootstrap-Switch`](https://github.com/GedMarc/JWebMP-Bootstrap-Switch) | `4cde2e48c6b26abf5a107eb02e1de875a7e0dd5f` |
@@ -63,9 +56,7 @@ This change adds 82 standalone source pins to DevelopmentSuite baseline `2317dbc
 | `JWebMP/plugins/data-tables-default-theme` | [`JWebMP/DataTables-DefaultTheme`](https://github.com/JWebMP/DataTables-DefaultTheme) | `0043b547fe7c054a7dac5ec5b2b238898c3e73a5` |
 | `JWebMP/plugins/dynamic-source-code-viewer-plugin` | [`GedMarc/JWebMP-DynamicSourceCodeViewerPlugin`](https://github.com/GedMarc/JWebMP-DynamicSourceCodeViewerPlugin) | `da31061107cd57f90e01baf8f86b91e30e0b5b9b` |
 | `JWebMP/plugins/fastclick` | [`GedMarc/JWebMP-Fastclick`](https://github.com/GedMarc/JWebMP-Fastclick) | `0e9a1334c4d03ea019a922de50ea30c3bdddfcb4` |
-| `JWebMP/plugins/file-upload-jquery` | [`JWebMP/FileUpload-JQuery`](https://github.com/JWebMP/FileUpload-JQuery) | `37c135f88b8f99860f6cd2ec48eb0d432c864830` |
 | `JWebMP/plugins/font-awesome-plugin` | [`GedMarc/JWebMP-FontAwesomePlugin`](https://github.com/GedMarc/JWebMP-FontAwesomePlugin) | `339596a77a04f3bbe0df6888c0f71de094e74000` |
-| `JWebMP/plugins/gallery` | [`JWebMP/Gallery`](https://github.com/JWebMP/Gallery) | `8ac371311fb411237c2ad1494bc6f7a3736aa488` |
 | `JWebMP/plugins/ion-range-slider` | [`GedMarc/JWebMP-Ion-Range-Slider`](https://github.com/GedMarc/JWebMP-Ion-Range-Slider) | `edc35a70c149fd83f7ffaa8b87cc43bd010206e5` |
 | `JWebMP/plugins/ionicons-plugin` | [`GedMarc/JWebMP-IoniconsPlugin`](https://github.com/GedMarc/JWebMP-IoniconsPlugin) | `267a573c193950491c6a55d650b78b6bea556342` |
 | `JWebMP/plugins/ipgeography` | [`GedMarc/JWebMP-IPGeography`](https://github.com/GedMarc/JWebMP-IPGeography) | `68645563c7a0fd975b7c7c424941708efc06aa69` |
@@ -87,7 +78,6 @@ This change adds 82 standalone source pins to DevelopmentSuite baseline `2317dbc
 | `JWebMP/plugins/modernizr` | [`JWebMP/Modernizr`](https://github.com/JWebMP/Modernizr) | `76f19b35b38e430878276b1aa45139509759024c` |
 | `JWebMP/plugins/moment` | [`JWebMP/Moment`](https://github.com/JWebMP/Moment) | `136ba2bc946faa5d61f8c7107105b63460e1bb90` |
 | `JWebMP/plugins/ng-select` | [`GedMarc/JWebMP-NgSelect`](https://github.com/GedMarc/JWebMP-NgSelect) | `3db19a43b44cc7b568e048491aad7688f5bced1a` |
-| `JWebMP/plugins/ng-slim-scroll` | [`GedMarc/JWebMP-NgSlimScroll`](https://github.com/GedMarc/JWebMP-NgSlimScroll) | `6bb0efc719f2b0f1a66ffec0e8ad4ae74604c949` |
 | `JWebMP/plugins/ngx-color-picker` | [`GedMarc/JWebMP-NgxColorPicker`](https://github.com/GedMarc/JWebMP-NgxColorPicker) | `c3ac4738bd14b385cfbae0a8e649ee7f59345beb` |
 | `JWebMP/plugins/pace-plugin` | [`GedMarc/JWebMP-PacePlugin`](https://github.com/GedMarc/JWebMP-PacePlugin) | `06846f5a1184119122375d2487e8f0b5b5b45981` |
 | `JWebMP/plugins/particles-js` | [`GedMarc/JWebMP-ParticlesJS`](https://github.com/GedMarc/JWebMP-ParticlesJS) | `68019a277d43e7bb5967f7a478afa90af4d80d22` |
@@ -96,7 +86,6 @@ This change adds 82 standalone source pins to DevelopmentSuite baseline `2317dbc
 | `JWebMP/plugins/quick-forms-annotations` | [`GedMarc/JWebMP-QuickFormsAnnotations`](https://github.com/GedMarc/JWebMP-QuickFormsAnnotations) | `d9871da47c204ec4ab496c79fbf4415e081628b5` |
 | `JWebMP/plugins/radial-slider-gem-plugin` | [`GedMarc/JWebMP-RadialSliderGemPlugin`](https://github.com/GedMarc/JWebMP-RadialSliderGemPlugin) | `a117e09aa7e243679aae52ac5d49ab1295e28fed` |
 | `JWebMP/plugins/sb2-admin-theme` | [`GedMarc/JWebMP-SB2AdminTheme`](https://github.com/GedMarc/JWebMP-SB2AdminTheme) | `ffb24acaafb60e4ae6f7dcae748b2ef466785b02` |
-| `JWebMP/plugins/servlets` | [`JWebMP/Servlets`](https://github.com/JWebMP/Servlets) (archived) | `238e863126166765ed62f99833c245a6eec5490c` |
 | `JWebMP/plugins/simple-bar` | [`GedMarc/JWebMP-SimpleBar`](https://github.com/GedMarc/JWebMP-SimpleBar) | `ce88abaca3b35090276fd994608e18cec4337eba` |
 | `JWebMP/plugins/smart-wizard` | [`GedMarc/JWebMP-SmartWizard`](https://github.com/GedMarc/JWebMP-SmartWizard) | `561be71d74a9477f3aff5af950bf2ed1a4074374` |
 | `JWebMP/plugins/soft-history-change` | [`GedMarc/JWebMP-SoftHistoryChange`](https://github.com/GedMarc/JWebMP-SoftHistoryChange) | `ca420f3901ec4760517a5fd473eb7ff06c985a7d` |
@@ -106,3 +95,21 @@ This change adds 82 standalone source pins to DevelopmentSuite baseline `2317dbc
 | `JWebMP/plugins/vue` | [`GedMarc/JWebMP-Vue`](https://github.com/GedMarc/JWebMP-Vue) | `f9cd37742822a23a95cfc1fa0e18c614fcb106e7` |
 | `JWebMP/plugins/web-log-appender` | [`GedMarc/JWebMP-WebLogAppender`](https://github.com/GedMarc/JWebMP-WebLogAppender) | `d8f14f2adb825cda1f1d23a5b5119898acd71eba` |
 | `JWebMP/plugins/xeditable` | [`GedMarc/JWebMP-XEditable`](https://github.com/GedMarc/JWebMP-XEditable) | `3d6155bdc879c61c4913872a42e443f5f330e2f2` |
+
+## Retired pins (history only)
+
+These repositories are not part of the supported plugin set and are not checked out as submodules. The listed commit IDs are retained only to reproduce earlier DevelopmentSuite revisions.
+
+| Former checkout | Historical upstream | Last pin | Disposition |
+| --- | --- | --- | --- |
+| `JWebMP/plugins/angular-animate` | [`GedMarc/JWebMP-Angular-Animate`](https://github.com/GedMarc/JWebMP-Angular-Animate) | `0d67326a846ef34c433bcc1f7842d215f1d35af6` | AngularJS ngAnimate only. |
+| `JWebMP/plugins/angular-file-upload-jwebmp` | [`GedMarc/JWebMP-AngularFileUpload`](https://github.com/GedMarc/JWebMP-AngularFileUpload) | `62dacd5fc88af2330852f1de73a2e0fbe1e6aa5d` | Uses the AngularJS ng-file-model and ng-files-model directives. |
+| `JWebMP/plugins/angular-route` | [`GedMarc/JWebMP-Angular-Route`](https://github.com/GedMarc/JWebMP-Angular-Route) | `f86622e08b635422b23af025c16e704bf247e5d4` | AngularJS ngRoute only. |
+| `JWebMP/plugins/angular-sanitize` | [`GedMarc/JWebMP-Angular-Sanitize`](https://github.com/GedMarc/JWebMP-Angular-Sanitize) | `3eab1eedd29b9f9d15ac75f737af9ff465733f54` | AngularJS ngSanitize only. |
+| `JWebMP/plugins/angular-touch` | [`GedMarc/JWebMP-Angular-Touch`](https://github.com/GedMarc/JWebMP-Angular-Touch) | `bccc2589d2a1cd574563207d585bbcdfd0230de6` | AngularJS ngTouch only. |
+| `JWebMP/plugins/bootstrap-angular` | [`JWebMP/BootstrapAngular`](https://github.com/JWebMP/BootstrapAngular) (archived) | `eea0a13a2cebcc04258fce85383eda3780b200f4` | Previously superseded by maintained Bootstrap and Angular Forms. |
+| `JWebMP/plugins/bootstrap-plugin` | [`GedMarc/JWebMP-BootstrapPlugin`](https://github.com/GedMarc/JWebMP-BootstrapPlugin) (archived) | `3d4ed0c6b72aa92b8c704c1039c4b8d7a30b78c6` | Previously superseded by maintained Bootstrap. |
+| `JWebMP/plugins/file-upload-jquery` | [`JWebMP/FileUpload-JQuery`](https://github.com/JWebMP/FileUpload-JQuery) | `37c135f88b8f99860f6cd2ec48eb0d432c864830` | Blueimp jQuery File Upload is archived upstream. |
+| `JWebMP/plugins/gallery` | [`JWebMP/Gallery`](https://github.com/JWebMP/Gallery) | `8ac371311fb411237c2ad1494bc6f7a3736aa488` | Blueimp Gallery is owner-retired. |
+| `JWebMP/plugins/ng-slim-scroll` | [`GedMarc/JWebMP-NgSlimScroll`](https://github.com/GedMarc/JWebMP-NgSlimScroll) | `6bb0efc719f2b0f1a66ffec0e8ad4ae74604c949` | Bundles the AngularJS ngSlimScroll directive. |
+| `JWebMP/plugins/servlets` | [`JWebMP/Servlets`](https://github.com/JWebMP/Servlets) (archived) | `238e863126166765ed62f99833c245a6eec5490c` | Previously owner-excluded; the supported connector is JWebMP Vert.x. |

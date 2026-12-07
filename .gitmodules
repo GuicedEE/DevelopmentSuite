@@ -503,10 +503,6 @@
 	url = https://github.com/JWebMP/Examples.git
 	branch = master
 
-[submodule "JWebMP/plugins/angular-animate"]
-	path = JWebMP/plugins/angular-animate
-	url = https://github.com/GedMarc/JWebMP-Angular-Animate.git
-
 [submodule "JWebMP/plugins/angular-animated-change"]
 	path = JWebMP/plugins/angular-animated-change
 	url = https://github.com/GedMarc/JWebMP-Angular-Animated-Change.git
@@ -518,10 +514,6 @@
 [submodule "JWebMP/plugins/angular-file-upload"]
 	path = JWebMP/plugins/angular-file-upload
 	url = https://github.com/GedMarc/AngularFileUpload.git
-
-[submodule "JWebMP/plugins/angular-file-upload-jwebmp"]
-	path = JWebMP/plugins/angular-file-upload-jwebmp
-	url = https://github.com/GedMarc/JWebMP-AngularFileUpload.git
 
 [submodule "JWebMP/plugins/angular-ion-slider"]
 	path = JWebMP/plugins/angular-ion-slider
@@ -535,14 +527,6 @@
 	path = JWebMP/plugins/angular-progress-button-styles
 	url = https://github.com/GedMarc/JWebMP-Angular-Progress-Button-Styles.git
 
-[submodule "JWebMP/plugins/angular-route"]
-	path = JWebMP/plugins/angular-route
-	url = https://github.com/GedMarc/JWebMP-Angular-Route.git
-
-[submodule "JWebMP/plugins/angular-sanitize"]
-	path = JWebMP/plugins/angular-sanitize
-	url = https://github.com/GedMarc/JWebMP-Angular-Sanitize.git
-
 [submodule "JWebMP/plugins/angular-scroll-position"]
 	path = JWebMP/plugins/angular-scroll-position
 	url = https://github.com/GedMarc/JWebMP-Angular-Scroll-Position.git
@@ -550,10 +534,6 @@
 [submodule "JWebMP/plugins/angular-slim-scroll"]
 	path = JWebMP/plugins/angular-slim-scroll
 	url = https://github.com/GedMarc/JWebMP-Angular-SlimScroll.git
-
-[submodule "JWebMP/plugins/angular-touch"]
-	path = JWebMP/plugins/angular-touch
-	url = https://github.com/GedMarc/JWebMP-Angular-Touch.git
 
 [submodule "JWebMP/plugins/angular-track-width"]
 	path = JWebMP/plugins/angular-track-width
@@ -575,17 +555,9 @@
 	path = JWebMP/plugins/blur-admin-theme
 	url = https://github.com/GedMarc/JWebMP-BlurAdminTheme.git
 
-[submodule "JWebMP/plugins/bootstrap-angular"]
-	path = JWebMP/plugins/bootstrap-angular
-	url = https://github.com/JWebMP/BootstrapAngular.git
-
 [submodule "JWebMP/plugins/bootstrap-dialog"]
 	path = JWebMP/plugins/bootstrap-dialog
 	url = https://github.com/GedMarc/JWebMP-BootstrapDialog.git
-
-[submodule "JWebMP/plugins/bootstrap-plugin"]
-	path = JWebMP/plugins/bootstrap-plugin
-	url = https://github.com/GedMarc/JWebMP-BootstrapPlugin.git
 
 [submodule "JWebMP/plugins/bootstrap-pro-sidebar"]
 	path = JWebMP/plugins/bootstrap-pro-sidebar
@@ -659,17 +631,9 @@
 	path = JWebMP/plugins/fastclick
 	url = https://github.com/GedMarc/JWebMP-Fastclick.git
 
-[submodule "JWebMP/plugins/file-upload-jquery"]
-	path = JWebMP/plugins/file-upload-jquery
-	url = https://github.com/JWebMP/FileUpload-JQuery.git
-
 [submodule "JWebMP/plugins/font-awesome-plugin"]
 	path = JWebMP/plugins/font-awesome-plugin
 	url = https://github.com/GedMarc/JWebMP-FontAwesomePlugin.git
-
-[submodule "JWebMP/plugins/gallery"]
-	path = JWebMP/plugins/gallery
-	url = https://github.com/JWebMP/Gallery.git
 
 [submodule "JWebMP/plugins/ion-range-slider"]
 	path = JWebMP/plugins/ion-range-slider
@@ -755,10 +719,6 @@
 	path = JWebMP/plugins/ng-select
 	url = https://github.com/GedMarc/JWebMP-NgSelect.git
 
-[submodule "JWebMP/plugins/ng-slim-scroll"]
-	path = JWebMP/plugins/ng-slim-scroll
-	url = https://github.com/GedMarc/JWebMP-NgSlimScroll.git
-
 [submodule "JWebMP/plugins/ngx-color-picker"]
 	path = JWebMP/plugins/ngx-color-picker
 	url = https://github.com/GedMarc/JWebMP-NgxColorPicker.git
@@ -790,10 +750,6 @@
 [submodule "JWebMP/plugins/sb2-admin-theme"]
 	path = JWebMP/plugins/sb2-admin-theme
 	url = https://github.com/GedMarc/JWebMP-SB2AdminTheme.git
-
-[submodule "JWebMP/plugins/servlets"]
-	path = JWebMP/plugins/servlets
-	url = https://github.com/JWebMP/Servlets.git
 
 [submodule "JWebMP/plugins/simple-bar"]
 	path = JWebMP/plugins/simple-bar
