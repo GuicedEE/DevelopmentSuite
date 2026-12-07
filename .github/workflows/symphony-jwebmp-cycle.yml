@@ -20,6 +20,10 @@ on:
         description: Check the scoped Markdown installation and release-branch isolation
         type: boolean
         default: false
+      reconcile_markdown:
+        description: Close eligible tracking issues after verified Markdown merge and CI
+        type: boolean
+        default: false
 
 permissions: {}
 concurrency:
@@ -270,7 +274,7 @@ jobs:
 
   markdown-reconcile:
     needs: cycle
-    if: github.event_name == 'schedule' || inputs.verify_markdown_access
+    if: github.event_name == 'schedule' || inputs.reconcile_markdown || inputs.verify_markdown_access
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     permissions:
@@ -297,7 +301,7 @@ jobs:
           MARKDOWN_TOKEN: ${{ steps.markdown-token.outputs.token }}
         run: python3 -B tools/symphony/markdown_pr.py check
       - name: Mint issue closeout credentials
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.reconcile_markdown
         id: tracker-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
@@ -307,7 +311,7 @@ jobs:
           repositories: DevelopmentSuite
           permission-issues: write
       - name: Close completed issues after exact-tree merge and CI
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.reconcile_markdown
         env:
           MARKDOWN_TOKEN: ${{ steps.markdown-token.outputs.token }}
           TRACKER_TOKEN: ${{ steps.tracker-token.outputs.token }}

@@ -133,6 +133,7 @@ The maintainer handles PR review and merge. The hourly reconciliation closes
 the scoped tracking issue when the same tested tree is merged and Markdown's
 default-branch CI succeeds for the merge commit. Use `verify_markdown_access`
 to verify the app and candidate-branch policy without publishing a PR.
+Use `reconcile_markdown` to run the closeout checks on demand.
 
 ## Adapter profile
 
