@@ -13,19 +13,19 @@ polling:
 workspace:
   root: $SYMPHONY_PILOT_WORKSPACES
 hooks:
-  before_run: 'mkdir -- "${SYMPHONY_PILOT_CLAIM:?}"'
+  timeout_ms: 120000
+  before_run: 'mkdir -- "${SYMPHONY_PILOT_CLAIM:?}" && sh "${SYMPHONY_APM_BOOTSTRAP:?}"'
   after_run: 'touch -- "${SYMPHONY_PILOT_COMPLETED:?}"'
 agent:
   max_concurrent_agents: 1
   max_turns: 1
 codex:
-  command: >-
-    bash -o pipefail -c 'codex app-server -c model=\"gpt-6.2-sol\"
-    -c model_reasoning_effort=\"medium\" | tee "${SYMPHONY_PILOT_TRANSCRIPT:?}"'
+  command: 'python3 -B "${SYMPHONY_APM_APP_SERVER:?}"'
   approval_policy: never
   thread_sandbox: read-only
   turn_sandbox_policy:
     type: readOnly
+  read_timeout_ms: 20000
   turn_timeout_ms: 120000
 ---
 

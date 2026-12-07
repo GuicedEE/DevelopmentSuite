@@ -8,7 +8,10 @@ The pilot workflow watches one designated card on the
 
 ## Build
 
-Use Linux with Elixir 1.19.5, Erlang/OTP 28, Python 3 and an authenticated Codex CLI.
+Use Linux with Elixir 1.19.5, Erlang/OTP 28, Git, Python 3, APM 0.39.4 and an
+authenticated Codex CLI. The implementation profile requires a working Codex
+workspace-write sandbox and the complete Codex platform distribution, including
+the Code Mode host and exec server shipped with the CLI.
 Keep the Symphony checkout and the agent workspace outside the DevelopmentSuite
 checkout. From the DevelopmentSuite root, set
 `SYMPHONY_SOURCE` to the absolute path of a checkout of
@@ -35,6 +38,8 @@ transcript.
 
 ```sh
 export SYMPHONY_PROJECTS_BRIDGE="$repo/tools/symphony/github_projects.py"
+export SYMPHONY_APM_BOOTSTRAP="$repo/tools/symphony/prepare-workspace.sh"
+export SYMPHONY_APM_APP_SERVER="$repo/tools/symphony/apm-app-server.py"
 export SYMPHONY_PILOT_ITEM='PVTI_REPLACE_WITH_THE_PILOT_ITEM'
 pilot=$(mktemp -d)
 export SYMPHONY_PILOT_WORKSPACES="$pilot/workspaces"
@@ -46,11 +51,37 @@ export SYMPHONY_PILOT_TRANSCRIPT="$pilot/turn.jsonl"
   --logs-root "$pilot/logs" "$repo/tools/symphony/WORKFLOW.md"
 ```
 
-The pilot config uses one read-only Codex turn with `gpt-6.2-sol` and medium
-reasoning effort. An atomic claim limits it to one attempt. Symphony skips the
-card after the completion marker appears, including after a failed attempt.
-Check the scheduler log and the App Server transcript for a completed turn
-before moving the card to its handoff status.
+The receipt workflow uses one read-only Codex turn with `gpt-6.2-sol` and
+medium reasoning effort. Both workflows install the checked-in Guiced APM
+manifest and lock with `--frozen` inside the worker workspace. App Server
+discovers and invokes the canonical workspace copies of `guicedee-inject` and
+`jwebmp-core`. The launcher requires both repository-scoped skills before
+forwarding the first turn. [GuicedEE marketplace](https://github.com/GuicedEE/ai-rules)
+
+An atomic claim limits the pilot to one attempt. Symphony skips the card after
+the attempt marker appears, including after a failed attempt. Check the scheduler
+log and App Server transcript for a completed turn before handing off a result.
+
+## Bounded implementation
+
+Use the same exact-item configuration and a fresh pilot directory. The approved
+issue supplies the owning repository, allowed source paths, observable
+acceptance criteria and regression test. Set the matching public GitHub URL and
+exact 40-character source revision below. The worker creates a detached checkout
+in `source/` inside its workspace. APM-managed files stay at the workspace root.
+
+```sh
+export SYMPHONY_PILOT_SOURCE_URL='https://github.com/JWebMP/Markdown.git'
+export SYMPHONY_PILOT_SOURCE_REVISION='<approved-commit>'
+"$SYMPHONY_SOURCE/elixir/bin/symphony" \
+  --i-understand-that-this-will-be-running-without-the-usual-guardrails \
+  --logs-root "$pilot/logs" "$repo/tools/symphony/WORKFLOW.implementation.md"
+```
+
+Review the patch with `git -C "$SYMPHONY_PILOT_WORKSPACES/DevelopmentSuite-<issue>/source" diff`.
+Run the issue's acceptance checks on the candidate before deciding how to
+publish it. The implementation workflow leaves commits and issue transitions
+to the operator.
 
 ## Adapter profile
 
