@@ -45,6 +45,10 @@
         <profile>
             <id>tck-runtime</id>
             <subprojects>
+                <subproject>GuicedEE/services/Apache/httpcore</subproject>
+                <subproject>GuicedEE/services/Apache/httpclient</subproject>
+                <subproject>GuicedEE/services/Libraries/jandex</subproject>
+                <subproject>GuicedEE/services/Libraries/resteasy-core</subproject>
                 <subproject>GuicedEE/services/Google/aop</subproject>
                 <subproject>GuicedEE/services/Google/guice-core</subproject>
                 <subproject>GuicedEE/services/JNI/jna-platform</subproject>
@@ -180,7 +184,10 @@
                 <subproject>GuicedEE/services/JNI/nrjavaserial</subproject>
                 <subproject>GuicedEE/services/Libraries/jandex</subproject>
                 <subproject>GuicedEE/services/Libraries/cloudevents</subproject>
+                <subproject>GuicedEE/services/Libraries/resteasy-core</subproject>
                 <subproject>GuicedEE/services/Libraries/javassist</subproject>
+                <subproject>GuicedEE/services/Apache/httpcore</subproject>
+                <subproject>GuicedEE/services/Apache/httpclient</subproject>
                 <subproject>GuicedEE/services/Libraries/json</subproject>
                 <subproject>GuicedEE/services/Libraries/firebase-admin</subproject>
                 <subproject>GuicedEE/services/Libraries/okio</subproject>
