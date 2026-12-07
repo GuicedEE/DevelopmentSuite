@@ -10,6 +10,15 @@ spec.loader.exec_module(app_server)
 
 
 class WorkspaceSkillTest(unittest.TestCase):
+    def test_hosted_provider_uses_key_environment_without_changing_local_login(self):
+        local = app_server.server_command(False)
+        hosted = app_server.server_command(True)
+        self.assertNotIn('model_provider="symphony_api"', local)
+        self.assertIn('model_providers.symphony_api.env_key="OPENAI_API_KEY"', hosted)
+        self.assertIn('model_providers.symphony_api.base_url="https://api.openai.com/v1"', hosted)
+        self.assertIn('shell_environment_policy.exclude=["OPENAI_API_KEY","CODEX_API_KEY","SYMPHONY_ACTIONS_TOKEN"]',
+                      hosted)
+
     def test_uses_canonical_paths_when_apm_exposes_duplicate_names(self):
         with tempfile.TemporaryDirectory() as directory:
             workspace = Path(directory).resolve()

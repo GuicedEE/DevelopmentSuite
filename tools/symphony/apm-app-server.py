@@ -54,12 +54,26 @@ def skill_inputs(workspace, response):
     return inputs
 
 
-def main():
-    workspace = Path.cwd().resolve()
+def server_command(hosted):
     command = [
         "codex", "app-server", "-c", 'model="gpt-6.2-sol"', "-c", 'model_reasoning_effort="medium"',
         "-c", 'shell_environment_policy.exclude=["OPENAI_API_KEY","CODEX_API_KEY","SYMPHONY_ACTIONS_TOKEN"]',
     ]
+    if hosted:
+        command.extend([
+            "-c", 'model_provider="symphony_api"',
+            "-c", 'model_providers.symphony_api.name="OpenAI"',
+            "-c", 'model_providers.symphony_api.base_url="https://api.openai.com/v1"',
+            "-c", 'model_providers.symphony_api.env_key="OPENAI_API_KEY"',
+            "-c", 'model_providers.symphony_api.wire_api="responses"',
+            "-c", 'model_providers.symphony_api.requires_openai_auth=false',
+        ])
+    return command
+
+
+def main():
+    workspace = Path.cwd().resolve()
+    command = server_command(bool(os.environ.get("SYMPHONY_CYCLE_OWNED_ITEM")))
     discovery = {}
     ready = Event()
     inputs = None
