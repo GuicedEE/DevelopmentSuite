@@ -1,0 +1,403 @@
+lockfile_version: '4'
+apm_version: 0.39.4
+manifest_targets: []
+dependencies:
+- repo_url: guicedee/ai-rules
+  materialization_repo_url: GuicedEE/ai-rules
+  name: guicedee-inject
+  host: github.com
+  resolved_commit: cb92b041980a3007b5310a28bd6f6646b5a903b5
+  resolved_ref: cb92b041980a3007b5310a28bd6f6646b5a903b5
+  version: 2.4.0
+  virtual_path: skills/.system/guicedee-inject
+  is_virtual: true
+  package_type: marketplace_plugin
+  deployed_files:
+  - .agents/skills/d53a50692d9e10ac
+  - .agents/skills/d53a50692d9e10ac/.claude-plugin/plugin.json
+  - .agents/skills/d53a50692d9e10ac/LICENSE
+  - .agents/skills/d53a50692d9e10ac/SKILL.md
+  - .agents/skills/d53a50692d9e10ac/agents/openai.yaml
+  - .agents/skills/d53a50692d9e10ac/apm.yml
+  - .agents/skills/d53a50692d9e10ac/references/classpath-scanning.md
+  - .agents/skills/d53a50692d9e10ac/references/lifecycle-logging.md
+  - .agents/skills/guicedee-inject
+  - .agents/skills/guicedee-inject/.claude-plugin/plugin.json
+  - .agents/skills/guicedee-inject/LICENSE
+  - .agents/skills/guicedee-inject/SKILL.md
+  - .agents/skills/guicedee-inject/agents/openai.yaml
+  - .agents/skills/guicedee-inject/references/classpath-scanning.md
+  - .agents/skills/guicedee-inject/references/lifecycle-logging.md
+  deployed_file_hashes:
+    .agents/skills/d53a50692d9e10ac/.claude-plugin/plugin.json: sha256:f92a0af1411a732d7114f6c4ecd3f41ce9b51fd376afbb5055c4a3ddfbcce820
+    .agents/skills/d53a50692d9e10ac/LICENSE: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    .agents/skills/d53a50692d9e10ac/SKILL.md: sha256:f2804fc790c8be0560ae63247dae356b6d44d93c3258d66b41001c8e2e43e611
+    .agents/skills/d53a50692d9e10ac/agents/openai.yaml: sha256:587e4d8946cde0c90de3f9a27ae26d74522bc9450f27947b5ecc150ca84e3eca
+    .agents/skills/d53a50692d9e10ac/apm.yml: sha256:b183d5dadeb752e85e86adb08f334d06411431baa581e4320b8f5d9e0456c2a5
+    .agents/skills/d53a50692d9e10ac/references/classpath-scanning.md: sha256:23338ed6be7de93271d418c6dfba163cfc83296627d4988295fc8efccae485f9
+    .agents/skills/d53a50692d9e10ac/references/lifecycle-logging.md: sha256:52912fe40f61a132d22ada56c31c99b88ef72e938ffeb08ea23803457b45b7ad
+    .agents/skills/guicedee-inject/.claude-plugin/plugin.json: sha256:f92a0af1411a732d7114f6c4ecd3f41ce9b51fd376afbb5055c4a3ddfbcce820
+    .agents/skills/guicedee-inject/LICENSE: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    .agents/skills/guicedee-inject/SKILL.md: sha256:f2804fc790c8be0560ae63247dae356b6d44d93c3258d66b41001c8e2e43e611
+    .agents/skills/guicedee-inject/agents/openai.yaml: sha256:587e4d8946cde0c90de3f9a27ae26d74522bc9450f27947b5ecc150ca84e3eca
+    .agents/skills/guicedee-inject/references/classpath-scanning.md: sha256:23338ed6be7de93271d418c6dfba163cfc83296627d4988295fc8efccae485f9
+    .agents/skills/guicedee-inject/references/lifecycle-logging.md: sha256:52912fe40f61a132d22ada56c31c99b88ef72e938ffeb08ea23803457b45b7ad
+  content_hash: sha256:3fc57c3c2e027fd2101f305727c96f24b6fad58bf0c781aa2c4805951015583b
+  discovered_via: guicedee-ai-rules
+  marketplace_plugin_name: guicedee-inject
+  source_url: https://github.com/guicedee/ai-rules
+  source_digest: sha256:065b5a81c9a6a892486adb6bd09c1ffcc9e36a27424537d864cb8a7d1fb08395
+  declared_license: Apache-2.0
+  carried_licenses:
+  - path: .apm/skills/d53a50692d9e10ac/LICENSE
+    source: LICENSE
+    hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- repo_url: guicedee/ai-rules
+  materialization_repo_url: GuicedEE/ai-rules
+  name: jwebmp-core
+  host: github.com
+  resolved_commit: cb92b041980a3007b5310a28bd6f6646b5a903b5
+  resolved_ref: cb92b041980a3007b5310a28bd6f6646b5a903b5
+  version: 2.4.0
+  virtual_path: skills/.system/jwebmp-core
+  is_virtual: true
+  package_type: marketplace_plugin
+  deployed_files:
+  - .agents/skills/7e3c657d56b2789c
+  - .agents/skills/7e3c657d56b2789c/.claude-plugin/plugin.json
+  - .agents/skills/7e3c657d56b2789c/LICENSE
+  - .agents/skills/7e3c657d56b2789c/SKILL.md
+  - .agents/skills/7e3c657d56b2789c/agents/openai.yaml
+  - .agents/skills/7e3c657d56b2789c/apm.yml
+  - .agents/skills/7e3c657d56b2789c/references/css-properties.md
+  - .agents/skills/7e3c657d56b2789c/references/events.md
+  - .agents/skills/7e3c657d56b2789c/references/html-elements.md
+  - .agents/skills/jwebmp-core
+  - .agents/skills/jwebmp-core/.claude-plugin/plugin.json
+  - .agents/skills/jwebmp-core/LICENSE
+  - .agents/skills/jwebmp-core/SKILL.md
+  - .agents/skills/jwebmp-core/agents/openai.yaml
+  - .agents/skills/jwebmp-core/references/css-properties.md
+  - .agents/skills/jwebmp-core/references/events.md
+  - .agents/skills/jwebmp-core/references/html-elements.md
+  deployed_file_hashes:
+    .agents/skills/7e3c657d56b2789c/.claude-plugin/plugin.json: sha256:096c79c57e33420440cf53405be183c1ca620ad105b2b411ba62a01f82fde157
+    .agents/skills/7e3c657d56b2789c/LICENSE: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    .agents/skills/7e3c657d56b2789c/SKILL.md: sha256:943153b8b04ad8dc4353a83401e10b70184ee160211ed34ca918b64eff78f707
+    .agents/skills/7e3c657d56b2789c/agents/openai.yaml: sha256:936183505a39e2d2b6ef94a442b9d17b05e51e9741d9a030df60900fa15ad7b3
+    .agents/skills/7e3c657d56b2789c/apm.yml: sha256:a2a664f1d5890eed3537052e016af37b0d79e063819dec39f368b3177878c72e
+    .agents/skills/7e3c657d56b2789c/references/css-properties.md: sha256:e3311f4f6afba13291b8a45e1950cfa7299c53026aaab65e1cf13e8295d39e53
+    .agents/skills/7e3c657d56b2789c/references/events.md: sha256:ea70184871d9d98ea5541808e19da499a5ab49bb8c5e22a17e523f41b47329df
+    .agents/skills/7e3c657d56b2789c/references/html-elements.md: sha256:9bf8ac41c576653fde8d04d0097919a65456fbefcf48e80e1fbaa68080583981
+    .agents/skills/jwebmp-core/.claude-plugin/plugin.json: sha256:096c79c57e33420440cf53405be183c1ca620ad105b2b411ba62a01f82fde157
+    .agents/skills/jwebmp-core/LICENSE: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    .agents/skills/jwebmp-core/SKILL.md: sha256:943153b8b04ad8dc4353a83401e10b70184ee160211ed34ca918b64eff78f707
+    .agents/skills/jwebmp-core/agents/openai.yaml: sha256:936183505a39e2d2b6ef94a442b9d17b05e51e9741d9a030df60900fa15ad7b3
+    .agents/skills/jwebmp-core/references/css-properties.md: sha256:e3311f4f6afba13291b8a45e1950cfa7299c53026aaab65e1cf13e8295d39e53
+    .agents/skills/jwebmp-core/references/events.md: sha256:ea70184871d9d98ea5541808e19da499a5ab49bb8c5e22a17e523f41b47329df
+    .agents/skills/jwebmp-core/references/html-elements.md: sha256:9bf8ac41c576653fde8d04d0097919a65456fbefcf48e80e1fbaa68080583981
+  content_hash: sha256:fc117ea5d20a0acddcf7a8f87da4a837b18649cf473e953878ff005850055e52
+  discovered_via: guicedee-ai-rules
+  marketplace_plugin_name: jwebmp-core
+  source_url: https://github.com/guicedee/ai-rules
+  source_digest: sha256:065b5a81c9a6a892486adb6bd09c1ffcc9e36a27424537d864cb8a7d1fb08395
+  declared_license: Apache-2.0
+  carried_licenses:
+  - path: .apm/skills/7e3c657d56b2789c/LICENSE
+    source: LICENSE
+    hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+deployments:
+- kind: project-relative
+  target: codex
+  value: .agents/skills/7e3c657d56b2789c
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/7e3c657d56b2789c/.claude-plugin/plugin.json
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: sha256:096c79c57e33420440cf53405be183c1ca620ad105b2b411ba62a01f82fde157
+- kind: project-relative
+  target: codex
+  value: .agents/skills/7e3c657d56b2789c/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/7e3c657d56b2789c/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: sha256:943153b8b04ad8dc4353a83401e10b70184ee160211ed34ca918b64eff78f707
+- kind: project-relative
+  target: codex
+  value: .agents/skills/7e3c657d56b2789c/agents/openai.yaml
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: sha256:936183505a39e2d2b6ef94a442b9d17b05e51e9741d9a030df60900fa15ad7b3
+- kind: project-relative
+  target: codex
+  value: .agents/skills/7e3c657d56b2789c/apm.yml
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: sha256:a2a664f1d5890eed3537052e016af37b0d79e063819dec39f368b3177878c72e
+- kind: project-relative
+  target: codex
+  value: .agents/skills/7e3c657d56b2789c/references/css-properties.md
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: sha256:e3311f4f6afba13291b8a45e1950cfa7299c53026aaab65e1cf13e8295d39e53
+- kind: project-relative
+  target: codex
+  value: .agents/skills/7e3c657d56b2789c/references/events.md
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: sha256:ea70184871d9d98ea5541808e19da499a5ab49bb8c5e22a17e523f41b47329df
+- kind: project-relative
+  target: codex
+  value: .agents/skills/7e3c657d56b2789c/references/html-elements.md
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: sha256:9bf8ac41c576653fde8d04d0097919a65456fbefcf48e80e1fbaa68080583981
+- kind: project-relative
+  target: codex
+  value: .agents/skills/d53a50692d9e10ac
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/guicedee-inject
+  active_owner: guicedee/ai-rules/skills/.system/guicedee-inject
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/d53a50692d9e10ac/.claude-plugin/plugin.json
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/guicedee-inject
+  active_owner: guicedee/ai-rules/skills/.system/guicedee-inject
+  content_hash: sha256:f92a0af1411a732d7114f6c4ecd3f41ce9b51fd376afbb5055c4a3ddfbcce820
+- kind: project-relative
+  target: codex
+  value: .agents/skills/d53a50692d9e10ac/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/guicedee-inject
+  active_owner: guicedee/ai-rules/skills/.system/guicedee-inject
+  content_hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/d53a50692d9e10ac/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/guicedee-inject
+  active_owner: guicedee/ai-rules/skills/.system/guicedee-inject
+  content_hash: sha256:f2804fc790c8be0560ae63247dae356b6d44d93c3258d66b41001c8e2e43e611
+- kind: project-relative
+  target: codex
+  value: .agents/skills/d53a50692d9e10ac/agents/openai.yaml
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/guicedee-inject
+  active_owner: guicedee/ai-rules/skills/.system/guicedee-inject
+  content_hash: sha256:587e4d8946cde0c90de3f9a27ae26d74522bc9450f27947b5ecc150ca84e3eca
+- kind: project-relative
+  target: codex
+  value: .agents/skills/d53a50692d9e10ac/apm.yml
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/guicedee-inject
+  active_owner: guicedee/ai-rules/skills/.system/guicedee-inject
+  content_hash: sha256:b183d5dadeb752e85e86adb08f334d06411431baa581e4320b8f5d9e0456c2a5
+- kind: project-relative
+  target: codex
+  value: .agents/skills/d53a50692d9e10ac/references/classpath-scanning.md
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/guicedee-inject
+  active_owner: guicedee/ai-rules/skills/.system/guicedee-inject
+  content_hash: sha256:23338ed6be7de93271d418c6dfba163cfc83296627d4988295fc8efccae485f9
+- kind: project-relative
+  target: codex
+  value: .agents/skills/d53a50692d9e10ac/references/lifecycle-logging.md
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/guicedee-inject
+  active_owner: guicedee/ai-rules/skills/.system/guicedee-inject
+  content_hash: sha256:52912fe40f61a132d22ada56c31c99b88ef72e938ffeb08ea23803457b45b7ad
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guicedee-inject
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/guicedee-inject
+  active_owner: guicedee/ai-rules/skills/.system/guicedee-inject
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guicedee-inject/.claude-plugin/plugin.json
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/guicedee-inject
+  active_owner: guicedee/ai-rules/skills/.system/guicedee-inject
+  content_hash: sha256:f92a0af1411a732d7114f6c4ecd3f41ce9b51fd376afbb5055c4a3ddfbcce820
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guicedee-inject/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/guicedee-inject
+  active_owner: guicedee/ai-rules/skills/.system/guicedee-inject
+  content_hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guicedee-inject/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/guicedee-inject
+  active_owner: guicedee/ai-rules/skills/.system/guicedee-inject
+  content_hash: sha256:f2804fc790c8be0560ae63247dae356b6d44d93c3258d66b41001c8e2e43e611
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guicedee-inject/agents/openai.yaml
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/guicedee-inject
+  active_owner: guicedee/ai-rules/skills/.system/guicedee-inject
+  content_hash: sha256:587e4d8946cde0c90de3f9a27ae26d74522bc9450f27947b5ecc150ca84e3eca
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guicedee-inject/references/classpath-scanning.md
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/guicedee-inject
+  active_owner: guicedee/ai-rules/skills/.system/guicedee-inject
+  content_hash: sha256:23338ed6be7de93271d418c6dfba163cfc83296627d4988295fc8efccae485f9
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guicedee-inject/references/lifecycle-logging.md
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/guicedee-inject
+  active_owner: guicedee/ai-rules/skills/.system/guicedee-inject
+  content_hash: sha256:52912fe40f61a132d22ada56c31c99b88ef72e938ffeb08ea23803457b45b7ad
+- kind: project-relative
+  target: codex
+  value: .agents/skills/jwebmp-core
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/jwebmp-core/.claude-plugin/plugin.json
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: sha256:096c79c57e33420440cf53405be183c1ca620ad105b2b411ba62a01f82fde157
+- kind: project-relative
+  target: codex
+  value: .agents/skills/jwebmp-core/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/jwebmp-core/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: sha256:943153b8b04ad8dc4353a83401e10b70184ee160211ed34ca918b64eff78f707
+- kind: project-relative
+  target: codex
+  value: .agents/skills/jwebmp-core/agents/openai.yaml
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: sha256:936183505a39e2d2b6ef94a442b9d17b05e51e9741d9a030df60900fa15ad7b3
+- kind: project-relative
+  target: codex
+  value: .agents/skills/jwebmp-core/references/css-properties.md
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: sha256:e3311f4f6afba13291b8a45e1950cfa7299c53026aaab65e1cf13e8295d39e53
+- kind: project-relative
+  target: codex
+  value: .agents/skills/jwebmp-core/references/events.md
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: sha256:ea70184871d9d98ea5541808e19da499a5ab49bb8c5e22a17e523f41b47329df
+- kind: project-relative
+  target: codex
+  value: .agents/skills/jwebmp-core/references/html-elements.md
+  runtime: null
+  scope: project
+  owners:
+  - guicedee/ai-rules/skills/.system/jwebmp-core
+  active_owner: guicedee/ai-rules/skills/.system/jwebmp-core
+  content_hash: sha256:9bf8ac41c576653fde8d04d0097919a65456fbefcf48e80e1fbaa68080583981

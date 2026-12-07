@@ -1,0 +1,10 @@
+name: dark-factory-apm-verification
+version: 0.1.0
+marketplaces:
+  - name: guicedee-ai-rules
+    source: https://github.com/GuicedEE/ai-rules
+    ref: cb92b041980a3007b5310a28bd6f6646b5a903b5
+dependencies:
+  apm:
+    - {name: guicedee-inject, marketplace: guicedee-ai-rules}
+    - {name: jwebmp-core, marketplace: guicedee-ai-rules}
