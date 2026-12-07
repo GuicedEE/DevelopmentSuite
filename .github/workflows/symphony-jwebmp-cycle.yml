@@ -25,7 +25,8 @@ jobs:
       github.run_attempt == 1 &&
       ((github.event_name == 'schedule' && vars.SYMPHONY_JWEBMP_ENABLED == 'true') ||
        (github.event_name == 'workflow_dispatch' && github.actor_id == '5367513'))
-    runs-on: ubuntu-24.04
+    # The 24.04 hosted image denies Bubblewrap's isolated loopback setup.
+    runs-on: ubuntu-22.04
     timeout-minutes: 30
     permissions:
       actions: read
