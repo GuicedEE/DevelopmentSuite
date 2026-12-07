@@ -15,7 +15,7 @@ This change adds 82 standalone source pins to DevelopmentSuite baseline `2317dbc
 - [`GedMarc/JWebMP-AngularJS`](https://github.com/GedMarc/JWebMP-AngularJS): AngularJS-only, confirmed by Maven dependency or upstream README; excluded.
 - [`GedMarc/JWebMP-GoogleMaps`](https://github.com/GedMarc/JWebMP-GoogleMaps): No default-branch Maven source revision; source pin pending.
 - [`GedMarc/JWebMP-TextAngular`](https://github.com/GedMarc/JWebMP-TextAngular): AngularJS-only, confirmed by Maven dependency or upstream README; excluded.
-- Use the existing JWebMP organization AG Charts pins rather than adding the older archived references under GedMarc.
+- The JWebMP organization AG Charts pins cover the product lines in the archived GedMarc repositories. [Archived plugin ownership evidence](jwebmp-archived-plugin-ownership.md)
 - Archive status alone is not an exclusion. Compatibility is tracked separately.
 - QuickForms is source input for optional object-to-form work, not a release blocker.
 - Parent POMs, package indexes, catalogues, examples, and templates are not plugin source pins.
