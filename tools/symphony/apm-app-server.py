@@ -56,7 +56,10 @@ def skill_inputs(workspace, response):
 
 def main():
     workspace = Path.cwd().resolve()
-    command = ["codex", "app-server", "-c", 'model="gpt-6.2-sol"', "-c", 'model_reasoning_effort="medium"']
+    command = [
+        "codex", "app-server", "-c", 'model="gpt-6.2-sol"', "-c", 'model_reasoning_effort="medium"',
+        "-c", 'shell_environment_policy.exclude=["OPENAI_API_KEY","CODEX_API_KEY","SYMPHONY_ACTIONS_TOKEN"]',
+    ]
     discovery = {}
     ready = Event()
     inputs = None

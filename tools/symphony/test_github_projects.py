@@ -52,6 +52,21 @@ class ProjectAdapterTest(unittest.TestCase):
         with patch.object(pickup, "active_runs", return_value=active):
             self.assertFalse(read_items(self.client, 11, "ids", [pilot_id])[0]["dispatchable"])
 
+    def test_cycle_must_hold_the_exact_claim(self):
+        pilot_id = self.card["id"]
+        nodes = self.card["content"]["labels"]["nodes"]
+        nodes.append({"name": "kind: implementation"})
+        self.client.graphql.return_value = {"nodes": [self.card]}
+
+        with patch.object(pickup, "active_runs", return_value={}):
+            self.assertFalse(read_items(self.client, 11, "ids", [pilot_id], pilot_id,
+                                        owned_item=pilot_id)[0]["dispatchable"])
+            nodes.append({"name": pickup.CLAIM_LABEL})
+            self.assertFalse(read_items(self.client, 11, "ids", [pilot_id], pilot_id)[0]["dispatchable"])
+            owned = read_items(self.client, 11, "ids", [pilot_id], pilot_id, owned_item=pilot_id)
+            self.assertTrue(owned[0]["dispatchable"])
+            self.assertIn(pickup.CLAIM_LABEL, owned[0]["labels"])
+
 
 if __name__ == "__main__":
     unittest.main()

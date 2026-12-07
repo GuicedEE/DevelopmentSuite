@@ -1,0 +1,203 @@
+"""Run one explicitly approved DevelopmentSuite item from JWebMP Test Quality."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+from github_projects import in_scope, pickup
+
+
+PROJECT = 11
+PROFILE = Path(__file__).resolve().parent
+REPO = pickup.REPOSITORY
+SHA = re.compile(r"[0-9a-f]{40}")
+SOURCE_SCOPE = re.compile(r"(?m)^Use `([^\r\n`]+)` at `([0-9a-f]{40})`\.")
+SOURCE_REPOS = {REPO, "JWebMP/Markdown"}
+MEMBERSHIP = """
+query($id: ID!) {
+  node(id: $id) {
+    ... on ProjectV2Item {
+      content {
+        ... on Issue {
+          projectItems(first: 50) { nodes { id } pageInfo { hasNextPage } }
+        }
+      }
+    }
+  }
+}
+"""
+
+
+def approved_items(project, actions, only_item=None):
+    items = []
+    for item in pickup.all_items(project, projects=(PROJECT,)):
+        if (
+            not in_scope(item, PROJECT) or (only_item is not None and item["id"] != only_item)
+            or item["fieldValueByName"]["name"] != "Ready"
+            or not {"kind: implementation", pickup.READY_LABEL} <= pickup.labels(item["content"])
+            or not pickup.matches(item, projects=(PROJECT,)) or not exclusive_membership(project, item["id"])
+        ):
+            continue
+        source = scoped_source(project, item["id"])
+        if source is None:
+            continue
+        if not current_source(*source):
+            print(f"DevelopmentSuite #{item['content']['number']} needs a refreshed source pin.")
+            continue
+        items.append({**item, "symphony_source": source})
+    return pickup.ready_items(items, pickup.active_runs(actions), projects=(PROJECT,)) if items else []
+
+
+def exclusive_membership(project, item_id):
+    node = project.graphql(MEMBERSHIP, id=item_id)["node"]
+    if not node or not node.get("content"):
+        return False
+    membership = node["content"]["projectItems"]
+    return not membership["pageInfo"]["hasNextPage"] and membership["nodes"] == [{"id": item_id}]
+
+
+def scoped_source(project, item_id):
+    node = project.graphql(pickup.GET, id=item_id)["node"]
+    body = ((node or {}).get("issue") or {}).get("body") or ""
+    _, heading, scope = ("\n" + body).partition("\n## Implementation scope\n")
+    scope, acceptance, checks = scope.partition("\n## Acceptance criteria\n")
+    pins = SOURCE_SCOPE.findall(scope)
+    if heading and acceptance and checks.strip() and len(pins) == 1 and pins[0][0] in SOURCE_REPOS:
+        return pins[0]
+    return None
+
+
+def git(source, *args):
+    return subprocess.check_output(
+        ["git", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", "-C", str(source), *args],
+        env={"PATH": os.environ["PATH"]}, timeout=30,
+    )
+
+
+def current_source(repository, revision):
+    ref = git(PROFILE, "ls-remote", "--exit-code", f"https://github.com/{repository}.git",
+              f"refs/heads/{pickup.BASE}")
+    return ref.decode().split()[0] == revision
+
+
+def verify_turn(trace, workspace):
+    messages = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()]
+    threads = [msg["result"] for msg in messages if isinstance(msg.get("result"), dict) and "thread" in msg["result"]]
+    turns = [msg["params"] for msg in messages if msg.get("method") == "turn/completed"]
+    if len(threads) != 1 or len(turns) != 1:
+        raise RuntimeError("Expected one App Server session and one completed turn.")
+    session, turn = threads[0], turns[0]
+    if (
+        session["model"] != "gpt-6.2-sol" or session["reasoningEffort"] != "medium"
+        or Path(session["thread"]["cwd"]).resolve() != workspace
+        or turn["threadId"] != session["thread"]["id"] or turn["turn"]["status"] != "completed"
+    ):
+        raise RuntimeError("The turn did not complete with the approved model and workspace.")
+
+
+def generate(evidence, binary, item_id, number, repository, revision):
+    evidence.mkdir()
+    work = evidence.parent / "workspaces"
+    completed = evidence.parent / "completed"
+    trace = evidence.parent / "app-server.jsonl"
+    workspace = work / f"DevelopmentSuite-{number}"
+    env = {
+        **os.environ,
+        "SYMPHONY_PROJECTS_BRIDGE": str(PROFILE / "github_projects.py"),
+        "SYMPHONY_PILOT_ITEM": item_id,
+        "SYMPHONY_CYCLE_OWNED_ITEM": item_id,
+        "SYMPHONY_PILOT_WORKSPACES": str(work),
+        "SYMPHONY_PILOT_COMPLETED": str(completed),
+        "SYMPHONY_PILOT_CLAIM": str(evidence.parent / "claim"),
+        "SYMPHONY_PILOT_TRANSCRIPT": str(trace),
+        "SYMPHONY_APM_BOOTSTRAP": str(PROFILE / "prepare-workspace.sh"),
+        "SYMPHONY_APM_APP_SERVER": str(PROFILE / "apm-app-server.py"),
+        "SYMPHONY_PILOT_SOURCE_URL": f"https://github.com/{repository}.git",
+        "SYMPHONY_PILOT_SOURCE_REVISION": revision,
+    }
+    with subprocess.Popen([
+        str(binary), "--i-understand-that-this-will-be-running-without-the-usual-guardrails",
+        "--logs-root", str(evidence.parent / "logs"), str(PROFILE / "WORKFLOW.implementation.md"),
+    ], env=env, cwd=evidence.parent) as process:
+        try:
+            deadline = time.monotonic() + 480
+            while not completed.is_file():
+                if process.poll() is not None or time.monotonic() >= deadline:
+                    raise RuntimeError("Symphony exited or timed out before recording an attempt.")
+                time.sleep(2)
+        finally:
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=12)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+
+    verify_turn(trace, workspace.resolve())
+    lock = (PROFILE / "apm.lock.yaml").read_bytes()
+    if (workspace / "apm.lock.yaml").read_bytes() != lock:
+        raise RuntimeError("The workspace APM lock changed after bootstrap.")
+    source = workspace / "source"
+    if git(source, "rev-parse", "HEAD").decode().strip() != revision:
+        raise RuntimeError("The worker changed the source HEAD.")
+    git(source, "add", "--intent-to-add", "--", ".")
+    patch = git(source, "diff", "--no-ext-diff", "--no-textconv", "--binary", "HEAD")
+    if not patch:
+        raise RuntimeError("The approved work produced no candidate changes.")
+    (evidence / "candidate.patch").write_bytes(patch)
+    info = {
+        "project": PROJECT, "item": item_id, "issue": number,
+        "source_repository": repository, "source_revision": revision,
+        "model": "gpt-6.2-sol", "reasoning_effort": "medium",
+        "apm_lock_sha256": hashlib.sha256(lock).hexdigest(),
+        "patch_sha256": hashlib.sha256(patch).hexdigest(), "qualification": "awaiting independent verification",
+    }
+    (evidence / "candidate.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
+
+
+def main():
+    operation = sys.argv[1]
+    project = pickup.GitHub(os.environ["SYMPHONY_PROJECT_TOKEN"])
+    actions = pickup.GitHub(os.environ["SYMPHONY_ACTIONS_TOKEN"])
+    if operation == "select":
+        for item in approved_items(project, actions):
+            repository, revision = item["symphony_source"]
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                print(f"item={item['id']}\nissue={item['content']['number']}\n"
+                      f"repository={repository}\nrevision={revision}", file=output)
+            print(f"Selected project #11 item for DevelopmentSuite #{item['content']['number']}.")
+            return
+        print("No explicitly approved DevelopmentSuite work is eligible on project #11.")
+        return
+
+    item_id = os.environ["SYMPHONY_ITEM"]
+    number = int(os.environ["SYMPHONY_ISSUE"])
+    repository = os.environ["SYMPHONY_SOURCE_REPO"]
+    revision = os.environ["SYMPHONY_SOURCE_REVISION"]
+    if (
+        operation not in {"claim", "run"} or not pickup.ITEM_PATTERN.fullmatch(item_id)
+        or repository not in SOURCE_REPOS or not SHA.fullmatch(revision)
+    ):
+        raise RuntimeError("Invalid Symphony cycle inputs.")
+    if operation == "claim":
+        branch = actions.request(f"/repos/{REPO}/git/ref/heads/{pickup.BASE}")
+        if branch["object"]["sha"] != os.environ["GITHUB_SHA"]:
+            raise RuntimeError("The tested default branch changed during runtime setup.")
+        item = next(iter(approved_items(project, actions, only_item=item_id)), None)
+        if not item or item["content"]["number"] != number or item["symphony_source"] != (repository, revision):
+            raise RuntimeError("The selected item is no longer exclusively approved on project #11.")
+        pickup.add_label(pickup.GitHub(os.environ["SYMPHONY_CLAIM_TOKEN"]), number, pickup.CLAIM_LABEL, "8250df",
+                         "Agent pickup started. Remove to requeue intentionally.")
+    else:
+        generate(Path(os.environ["RUNNER_TEMP"]) / "symphony-cycle" / "evidence",
+                 Path(os.environ["SYMPHONY_BINARY"]), item_id, number, repository, revision)
+
+
+if __name__ == "__main__":
+    main()

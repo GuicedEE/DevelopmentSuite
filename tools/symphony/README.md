@@ -83,6 +83,34 @@ Run the issue's acceptance checks on the candidate before deciding how to
 publish it. The implementation workflow leaves commits and issue transitions
 to the operator.
 
+## Scheduled Test Quality cycle
+
+The [GitHub Actions workflow](../../.github/workflows/symphony-jwebmp-cycle.yml)
+checks project #11 hourly when the DevelopmentSuite Actions variable
+`SYMPHONY_JWEBMP_ENABLED` is `true`. A maintainer can run it without
+claiming a card by leaving the manual `execute` input off. Use
+`verify_runtime` to exercise the Linux sandbox and build the pinned runtime
+even when the board has no eligible cards.
+
+The cycle starts after the default-branch CI and review gates pass. It takes up
+to one open DevelopmentSuite implementation issue authored by GedMarc. Add the
+issue to project #11, set it to Ready, and apply both `agent-ready` and
+`kind: implementation` after recording the source scope and acceptance
+checks. Under `## Implementation scope`, start a line with
+`Use \`JWebMP/Markdown\` at \`<40-character commit>\`.` and list the paths
+the worker may edit. Put the regression checks under `## Acceptance criteria`.
+The initial source repositories are `GuicedEE/DevelopmentSuite` and
+`JWebMP/Markdown`, with approval pinned to the current commit on `master`.
+The selection rules also check dependencies, existing PRs, live workers, and
+membership on other visible projects.
+
+Before dispatch, the job checks the runner sandbox and applies the
+`agent-started` claim. Once a cycle has claimed an item, a maintainer can
+remove the claim to deliberately requeue it after investigating the run.
+Successful candidate runs retain a patch and provenance in Actions for 14
+days. Independent verification, PR publication, and issue closure follow the
+repository's normal review and acceptance process.
+
 ## Adapter profile
 
 Use `tracker.kind: github_projects`, an integer `provider.project_number`,
