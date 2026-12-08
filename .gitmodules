@@ -505,7 +505,7 @@
 
 [submodule "JWebMP/plugins/angular-file-upload"]
 	path = JWebMP/plugins/angular-file-upload
-	url = https://github.com/GedMarc/AngularFileUpload.git
+	url = https://github.com/JWebMP/AngularFileUpload.git
 
 [submodule "JWebMP/plugins/data-tables-bootstrap"]
 	path = JWebMP/plugins/data-tables-bootstrap
@@ -517,39 +517,39 @@
 
 [submodule "JWebMP/plugins/ion-range-slider"]
 	path = JWebMP/plugins/ion-range-slider
-	url = https://github.com/GedMarc/JWebMP-Ion-Range-Slider.git
+	url = https://github.com/JWebMP/JWebMP-Ion-Range-Slider.git
 
 [submodule "JWebMP/plugins/ionicons-plugin"]
 	path = JWebMP/plugins/ionicons-plugin
-	url = https://github.com/GedMarc/JWebMP-IoniconsPlugin.git
+	url = https://github.com/JWebMP/JWebMP-IoniconsPlugin.git
 
 [submodule "JWebMP/plugins/ipgeography"]
 	path = JWebMP/plugins/ipgeography
-	url = https://github.com/GedMarc/JWebMP-IPGeography.git
+	url = https://github.com/JWebMP/JWebMP-IPGeography.git
 
 [submodule "JWebMP/plugins/jq-layout"]
 	path = JWebMP/plugins/jq-layout
-	url = https://github.com/GedMarc/JWebMP-JQLayoutPlugin.git
+	url = https://github.com/JWebMP/JWebMP-JQLayoutPlugin.git
 
 [submodule "JWebMP/plugins/jqimage-heat-map-plugin"]
 	path = JWebMP/plugins/jqimage-heat-map-plugin
-	url = https://github.com/GedMarc/JWebMP-JQImageHeatMapPlugin.git
+	url = https://github.com/JWebMP/JWebMP-JQImageHeatMapPlugin.git
 
 [submodule "JWebMP/plugins/jqruler-plugin"]
 	path = JWebMP/plugins/jqruler-plugin
-	url = https://github.com/GedMarc/JWebMP-JQRulerPlugin.git
+	url = https://github.com/JWebMP/JWebMP-JQRulerPlugin.git
 
 [submodule "JWebMP/plugins/jquery-uithemes-nestable-plugin"]
 	path = JWebMP/plugins/jquery-uithemes-nestable-plugin
-	url = https://github.com/GedMarc/JWebMP-JQueryUIThemesNestablePlugin.git
+	url = https://github.com/JWebMP/JWebMP-JQueryUIThemesNestablePlugin.git
 
 [submodule "JWebMP/plugins/jstree-plugin"]
 	path = JWebMP/plugins/jstree-plugin
-	url = https://github.com/GedMarc/JWebMP-JSTreePlugin.git
+	url = https://github.com/JWebMP/JWebMP-JSTreePlugin.git
 
 [submodule "JWebMP/plugins/leaflet"]
 	path = JWebMP/plugins/leaflet
-	url = https://github.com/GedMarc/JWebMP-Leaflet.git
+	url = https://github.com/JWebMP/JWebMP-Leaflet.git
 
 [submodule "JWebMP/plugins/modernizr"]
 	path = JWebMP/plugins/modernizr
@@ -557,27 +557,27 @@
 
 [submodule "JWebMP/plugins/ng-select"]
 	path = JWebMP/plugins/ng-select
-	url = https://github.com/GedMarc/JWebMP-NgSelect.git
+	url = https://github.com/JWebMP/JWebMP-NgSelect.git
 
 [submodule "JWebMP/plugins/ngx-color-picker"]
 	path = JWebMP/plugins/ngx-color-picker
-	url = https://github.com/GedMarc/JWebMP-NgxColorPicker.git
+	url = https://github.com/JWebMP/JWebMP-NgxColorPicker.git
 
 [submodule "JWebMP/plugins/pace-plugin"]
 	path = JWebMP/plugins/pace-plugin
-	url = https://github.com/GedMarc/JWebMP-PacePlugin.git
+	url = https://github.com/JWebMP/JWebMP-PacePlugin.git
 
 [submodule "JWebMP/plugins/quick-forms"]
 	path = JWebMP/plugins/quick-forms
-	url = https://github.com/GedMarc/JWebMP-QuickForms.git
+	url = https://github.com/JWebMP/JWebMP-QuickForms.git
 
 [submodule "JWebMP/plugins/quick-forms-annotations"]
 	path = JWebMP/plugins/quick-forms-annotations
-	url = https://github.com/GedMarc/JWebMP-QuickFormsAnnotations.git
+	url = https://github.com/JWebMP/JWebMP-QuickFormsAnnotations.git
 
 [submodule "JWebMP/plugins/radial-slider-gem-plugin"]
 	path = JWebMP/plugins/radial-slider-gem-plugin
-	url = https://github.com/GedMarc/JWebMP-RadialSliderGemPlugin.git
+	url = https://github.com/JWebMP/JWebMP-RadialSliderGemPlugin.git
 
 [submodule "JWebMP/plugins/sb2-admin-theme"]
 	path = JWebMP/plugins/sb2-admin-theme
@@ -585,11 +585,11 @@
 
 [submodule "JWebMP/plugins/simple-bar"]
 	path = JWebMP/plugins/simple-bar
-	url = https://github.com/GedMarc/JWebMP-SimpleBar.git
+	url = https://github.com/JWebMP/JWebMP-SimpleBar.git
 
 [submodule "JWebMP/plugins/vertical-timeline-gem-plugin"]
 	path = JWebMP/plugins/vertical-timeline-gem-plugin
-	url = https://github.com/GedMarc/JWebMP-VerticalTimelineGemPlugin.git
+	url = https://github.com/JWebMP/JWebMP-VerticalTimelineGemPlugin.git
 
 [submodule "JWebMP/plugins/vue"]
 	path = JWebMP/plugins/vue

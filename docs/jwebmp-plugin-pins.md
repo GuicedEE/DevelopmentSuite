@@ -24,28 +24,28 @@ The original source inventory added 82 standalone source pins to DevelopmentSuit
 
 | Checkout | Upstream | Commit |
 | --- | --- | --- |
-| `JWebMP/plugins/angular-file-upload` | [`GedMarc/AngularFileUpload`](https://github.com/GedMarc/AngularFileUpload) | `f35c1450e860ac284572d50ff8d44d87dd018b21` |
+| `JWebMP/plugins/angular-file-upload` | [`JWebMP/AngularFileUpload`](https://github.com/JWebMP/AngularFileUpload) | `f35c1450e860ac284572d50ff8d44d87dd018b21` |
 | `JWebMP/plugins/data-tables-bootstrap` | [`JWebMP/DataTables-Bootstrap`](https://github.com/JWebMP/DataTables-Bootstrap) | `3877b022e78d83ab73c1a923bb5121d25b2deb33` |
 | `JWebMP/plugins/data-tables-default-theme` | [`JWebMP/DataTables-DefaultTheme`](https://github.com/JWebMP/DataTables-DefaultTheme) | `0043b547fe7c054a7dac5ec5b2b238898c3e73a5` |
-| `JWebMP/plugins/ion-range-slider` | [`GedMarc/JWebMP-Ion-Range-Slider`](https://github.com/GedMarc/JWebMP-Ion-Range-Slider) | `edc35a70c149fd83f7ffaa8b87cc43bd010206e5` |
-| `JWebMP/plugins/ionicons-plugin` | [`GedMarc/JWebMP-IoniconsPlugin`](https://github.com/GedMarc/JWebMP-IoniconsPlugin) | `267a573c193950491c6a55d650b78b6bea556342` |
-| `JWebMP/plugins/ipgeography` | [`GedMarc/JWebMP-IPGeography`](https://github.com/GedMarc/JWebMP-IPGeography) | `68645563c7a0fd975b7c7c424941708efc06aa69` |
-| `JWebMP/plugins/jq-layout` | [`GedMarc/JWebMP-JQLayoutPlugin`](https://github.com/GedMarc/JWebMP-JQLayoutPlugin) | `a3ee7aa2da4aa179a0096fb52748f9db2d7ab576` |
-| `JWebMP/plugins/jqimage-heat-map-plugin` | [`GedMarc/JWebMP-JQImageHeatMapPlugin`](https://github.com/GedMarc/JWebMP-JQImageHeatMapPlugin) | `f8e6ffb675dbb2cf74a729dbedddb654d3df3cc7` |
-| `JWebMP/plugins/jqruler-plugin` | [`GedMarc/JWebMP-JQRulerPlugin`](https://github.com/GedMarc/JWebMP-JQRulerPlugin) | `9d7615c699b6611e6854cd5b6af0ff5bf2410c34` |
-| `JWebMP/plugins/jquery-uithemes-nestable-plugin` | [`GedMarc/JWebMP-JQueryUIThemesNestablePlugin`](https://github.com/GedMarc/JWebMP-JQueryUIThemesNestablePlugin) | `cb82974d09857dfa5f331af3ca8bee9f764ff16a` |
-| `JWebMP/plugins/jstree-plugin` | [`GedMarc/JWebMP-JSTreePlugin`](https://github.com/GedMarc/JWebMP-JSTreePlugin) | `f0b6eba6bc3aa8512a73828ef541a7096f3ee833` |
-| `JWebMP/plugins/leaflet` | [`GedMarc/JWebMP-Leaflet`](https://github.com/GedMarc/JWebMP-Leaflet) | `a47f51ffee3f7699fc61f5ffe426b5dd0222d146` |
+| `JWebMP/plugins/ion-range-slider` | [`JWebMP/JWebMP-Ion-Range-Slider`](https://github.com/JWebMP/JWebMP-Ion-Range-Slider) | `edc35a70c149fd83f7ffaa8b87cc43bd010206e5` |
+| `JWebMP/plugins/ionicons-plugin` | [`JWebMP/JWebMP-IoniconsPlugin`](https://github.com/JWebMP/JWebMP-IoniconsPlugin) | `267a573c193950491c6a55d650b78b6bea556342` |
+| `JWebMP/plugins/ipgeography` | [`JWebMP/JWebMP-IPGeography`](https://github.com/JWebMP/JWebMP-IPGeography) | `68645563c7a0fd975b7c7c424941708efc06aa69` |
+| `JWebMP/plugins/jq-layout` | [`JWebMP/JWebMP-JQLayoutPlugin`](https://github.com/JWebMP/JWebMP-JQLayoutPlugin) | `a3ee7aa2da4aa179a0096fb52748f9db2d7ab576` |
+| `JWebMP/plugins/jqimage-heat-map-plugin` | [`JWebMP/JWebMP-JQImageHeatMapPlugin`](https://github.com/JWebMP/JWebMP-JQImageHeatMapPlugin) | `f8e6ffb675dbb2cf74a729dbedddb654d3df3cc7` |
+| `JWebMP/plugins/jqruler-plugin` | [`JWebMP/JWebMP-JQRulerPlugin`](https://github.com/JWebMP/JWebMP-JQRulerPlugin) | `9d7615c699b6611e6854cd5b6af0ff5bf2410c34` |
+| `JWebMP/plugins/jquery-uithemes-nestable-plugin` | [`JWebMP/JWebMP-JQueryUIThemesNestablePlugin`](https://github.com/JWebMP/JWebMP-JQueryUIThemesNestablePlugin) | `cb82974d09857dfa5f331af3ca8bee9f764ff16a` |
+| `JWebMP/plugins/jstree-plugin` | [`JWebMP/JWebMP-JSTreePlugin`](https://github.com/JWebMP/JWebMP-JSTreePlugin) | `f0b6eba6bc3aa8512a73828ef541a7096f3ee833` |
+| `JWebMP/plugins/leaflet` | [`JWebMP/JWebMP-Leaflet`](https://github.com/JWebMP/JWebMP-Leaflet) | `a47f51ffee3f7699fc61f5ffe426b5dd0222d146` |
 | `JWebMP/plugins/modernizr` | [`JWebMP/Modernizr`](https://github.com/JWebMP/Modernizr) | `76f19b35b38e430878276b1aa45139509759024c` |
-| `JWebMP/plugins/ng-select` | [`GedMarc/JWebMP-NgSelect`](https://github.com/GedMarc/JWebMP-NgSelect) | `3db19a43b44cc7b568e048491aad7688f5bced1a` |
-| `JWebMP/plugins/ngx-color-picker` | [`GedMarc/JWebMP-NgxColorPicker`](https://github.com/GedMarc/JWebMP-NgxColorPicker) | `c3ac4738bd14b385cfbae0a8e649ee7f59345beb` |
-| `JWebMP/plugins/pace-plugin` | [`GedMarc/JWebMP-PacePlugin`](https://github.com/GedMarc/JWebMP-PacePlugin) | `06846f5a1184119122375d2487e8f0b5b5b45981` |
-| `JWebMP/plugins/quick-forms` | [`GedMarc/JWebMP-QuickForms`](https://github.com/GedMarc/JWebMP-QuickForms) | `def048908c22c129af8598b246a5ebfc4b1c03d3` |
-| `JWebMP/plugins/quick-forms-annotations` | [`GedMarc/JWebMP-QuickFormsAnnotations`](https://github.com/GedMarc/JWebMP-QuickFormsAnnotations) | `d9871da47c204ec4ab496c79fbf4415e081628b5` |
-| `JWebMP/plugins/radial-slider-gem-plugin` | [`GedMarc/JWebMP-RadialSliderGemPlugin`](https://github.com/GedMarc/JWebMP-RadialSliderGemPlugin) | `a117e09aa7e243679aae52ac5d49ab1295e28fed` |
+| `JWebMP/plugins/ng-select` | [`JWebMP/JWebMP-NgSelect`](https://github.com/JWebMP/JWebMP-NgSelect) | `3db19a43b44cc7b568e048491aad7688f5bced1a` |
+| `JWebMP/plugins/ngx-color-picker` | [`JWebMP/JWebMP-NgxColorPicker`](https://github.com/JWebMP/JWebMP-NgxColorPicker) | `c3ac4738bd14b385cfbae0a8e649ee7f59345beb` |
+| `JWebMP/plugins/pace-plugin` | [`JWebMP/JWebMP-PacePlugin`](https://github.com/JWebMP/JWebMP-PacePlugin) | `06846f5a1184119122375d2487e8f0b5b5b45981` |
+| `JWebMP/plugins/quick-forms` | [`JWebMP/JWebMP-QuickForms`](https://github.com/JWebMP/JWebMP-QuickForms) | `def048908c22c129af8598b246a5ebfc4b1c03d3` |
+| `JWebMP/plugins/quick-forms-annotations` | [`JWebMP/JWebMP-QuickFormsAnnotations`](https://github.com/JWebMP/JWebMP-QuickFormsAnnotations) | `d9871da47c204ec4ab496c79fbf4415e081628b5` |
+| `JWebMP/plugins/radial-slider-gem-plugin` | [`JWebMP/JWebMP-RadialSliderGemPlugin`](https://github.com/JWebMP/JWebMP-RadialSliderGemPlugin) | `a117e09aa7e243679aae52ac5d49ab1295e28fed` |
 | `JWebMP/plugins/sb2-admin-theme` | [`GedMarc/JWebMP-SB2AdminTheme`](https://github.com/GedMarc/JWebMP-SB2AdminTheme) | `ffb24acaafb60e4ae6f7dcae748b2ef466785b02` |
-| `JWebMP/plugins/simple-bar` | [`GedMarc/JWebMP-SimpleBar`](https://github.com/GedMarc/JWebMP-SimpleBar) | `ce88abaca3b35090276fd994608e18cec4337eba` |
-| `JWebMP/plugins/vertical-timeline-gem-plugin` | [`GedMarc/JWebMP-VerticalTimelineGemPlugin`](https://github.com/GedMarc/JWebMP-VerticalTimelineGemPlugin) | `48d546ef428bacbbc9113bd2887d4a20f9fd4cd5` |
+| `JWebMP/plugins/simple-bar` | [`JWebMP/JWebMP-SimpleBar`](https://github.com/JWebMP/JWebMP-SimpleBar) | `ce88abaca3b35090276fd994608e18cec4337eba` |
+| `JWebMP/plugins/vertical-timeline-gem-plugin` | [`JWebMP/JWebMP-VerticalTimelineGemPlugin`](https://github.com/JWebMP/JWebMP-VerticalTimelineGemPlugin) | `48d546ef428bacbbc9113bd2887d4a20f9fd4cd5` |
 | `JWebMP/plugins/vue` | [`GedMarc/JWebMP-Vue`](https://github.com/GedMarc/JWebMP-Vue) | `f9cd37742822a23a95cfc1fa0e18c614fcb106e7` |
 
 ## Retired pins (history only)
