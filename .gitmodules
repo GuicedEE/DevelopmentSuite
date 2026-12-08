@@ -715,10 +715,6 @@
 	path = JWebMP/plugins/vertical-timeline-gem-plugin
 	url = https://github.com/GedMarc/JWebMP-VerticalTimelineGemPlugin.git
 
-[submodule "JWebMP/plugins/vue"]
-	path = JWebMP/plugins/vue
-	url = https://github.com/GedMarc/JWebMP-Vue.git
-
 [submodule "JWebMP/plugins/web-log-appender"]
 	path = JWebMP/plugins/web-log-appender
 	url = https://github.com/GedMarc/JWebMP-WebLogAppender.git
