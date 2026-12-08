@@ -43,7 +43,6 @@ The original source inventory added 82 standalone source pins to DevelopmentSuit
 | `JWebMP/plugins/quick-forms` | [`JWebMP/JWebMP-QuickForms`](https://github.com/JWebMP/JWebMP-QuickForms) | `def048908c22c129af8598b246a5ebfc4b1c03d3` |
 | `JWebMP/plugins/quick-forms-annotations` | [`JWebMP/JWebMP-QuickFormsAnnotations`](https://github.com/JWebMP/JWebMP-QuickFormsAnnotations) | `d9871da47c204ec4ab496c79fbf4415e081628b5` |
 | `JWebMP/plugins/radial-slider-gem-plugin` | [`JWebMP/JWebMP-RadialSliderGemPlugin`](https://github.com/JWebMP/JWebMP-RadialSliderGemPlugin) | `a117e09aa7e243679aae52ac5d49ab1295e28fed` |
-| `JWebMP/plugins/sb2-admin-theme` | [`GedMarc/JWebMP-SB2AdminTheme`](https://github.com/GedMarc/JWebMP-SB2AdminTheme) | `ffb24acaafb60e4ae6f7dcae748b2ef466785b02` |
 | `JWebMP/plugins/simple-bar` | [`JWebMP/JWebMP-SimpleBar`](https://github.com/JWebMP/JWebMP-SimpleBar) | `ce88abaca3b35090276fd994608e18cec4337eba` |
 | `JWebMP/plugins/vertical-timeline-gem-plugin` | [`JWebMP/JWebMP-VerticalTimelineGemPlugin`](https://github.com/JWebMP/JWebMP-VerticalTimelineGemPlugin) | `48d546ef428bacbbc9113bd2887d4a20f9fd4cd5` |
 | `JWebMP/plugins/vue` | [`GedMarc/JWebMP-Vue`](https://github.com/GedMarc/JWebMP-Vue) | `f9cd37742822a23a95cfc1fa0e18c614fcb106e7` |
@@ -113,3 +112,4 @@ These repositories are not part of the supported plugin set and are not checked 
 | `JWebMP/plugins/bsdate-time-picker-plugin` | [`GedMarc/JWebMP-BSDateTimePickerPlugin`](https://github.com/GedMarc/JWebMP-BSDateTimePickerPlugin) | `011cc2992cfc7c5e8879494b1fff91fb4ac28522` | AngularJS 1.x plus Bootstrap 3 date picker. |
 | `JWebMP/plugins/bsquick-forms` | [`GedMarc/JWebMP-BSQuickForms`](https://github.com/GedMarc/JWebMP-BSQuickForms) | `0de8ba46d3d7806e76760dc5d3c683247a693fea` | Bootstrap 3-era quick forms depending on the retired SmartWizard. |
 | `JWebMP/plugins/jweb-mpinterception` | [`GedMarc/JWebMP-JWebMPInterception`](https://github.com/GedMarc/JWebMP-JWebMPInterception) | `652f337e3f927e6690a33164d856931d5d81fa79` | The same interceptor SPI already ships in `JWebMP/client` (used by `JWebMP/vertx`); exports the same package as `com.jwebmp.client`. |
+| `JWebMP/plugins/sb2-admin-theme` | [`GedMarc/JWebMP-SB2AdminTheme`](https://github.com/GedMarc/JWebMP-SB2AdminTheme) | `ffb24acaafb60e4ae6f7dcae748b2ef466785b02` | Owner-retired SB2 Admin theme; depends on the retired Bootstrap 4 stack and interception plugin. |

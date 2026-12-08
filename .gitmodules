@@ -579,10 +579,6 @@
 	path = JWebMP/plugins/radial-slider-gem-plugin
 	url = https://github.com/JWebMP/JWebMP-RadialSliderGemPlugin.git
 
-[submodule "JWebMP/plugins/sb2-admin-theme"]
-	path = JWebMP/plugins/sb2-admin-theme
-	url = https://github.com/GedMarc/JWebMP-SB2AdminTheme.git
-
 [submodule "JWebMP/plugins/simple-bar"]
 	path = JWebMP/plugins/simple-bar
 	url = https://github.com/JWebMP/JWebMP-SimpleBar.git
