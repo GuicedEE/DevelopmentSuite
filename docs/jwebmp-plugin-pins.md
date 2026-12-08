@@ -24,20 +24,20 @@ The original source inventory added 82 standalone source pins to DevelopmentSuit
 
 | Checkout | Upstream | Commit |
 | --- | --- | --- |
-| `JWebMP/plugins/angular-file-upload` | [`JWebMP/AngularFileUpload`](https://github.com/JWebMP/AngularFileUpload) | `f35c1450e860ac284572d50ff8d44d87dd018b21` |
+| `JWebMP/plugins/angular-file-upload` | [`JWebMP/AngularFileUpload`](https://github.com/JWebMP/AngularFileUpload) | `3dbc1166a9d1d395082f5a5567623646b8409bcb` |
 | `JWebMP/plugins/ion-range-slider` | [`JWebMP/JWebMP-Ion-Range-Slider`](https://github.com/JWebMP/JWebMP-Ion-Range-Slider) | `1084cb24716dcf0859257aad58eb14a51160091b` |
-| `JWebMP/plugins/ionicons-plugin` | [`JWebMP/JWebMP-IoniconsPlugin`](https://github.com/JWebMP/JWebMP-IoniconsPlugin) | `3a1cf0a28d1df2cf89e554e00657e2e4623a7886` |
-| `JWebMP/plugins/ipgeography` | [`JWebMP/JWebMP-IPGeography`](https://github.com/JWebMP/JWebMP-IPGeography) | `26025d4c132a77ae7da562dc42301b580a25fcce` |
-| `JWebMP/plugins/jq-layout` | [`JWebMP/JWebMP-JQLayoutPlugin`](https://github.com/JWebMP/JWebMP-JQLayoutPlugin) | `a3ee7aa2da4aa179a0096fb52748f9db2d7ab576` |
-| `JWebMP/plugins/jstree-plugin` | [`JWebMP/JWebMP-JSTreePlugin`](https://github.com/JWebMP/JWebMP-JSTreePlugin) | `f0b6eba6bc3aa8512a73828ef541a7096f3ee833` |
-| `JWebMP/plugins/leaflet` | [`JWebMP/JWebMP-Leaflet`](https://github.com/JWebMP/JWebMP-Leaflet) | `7ac74417ae29969e87d23fbeee5e49b5c0a89a78` |
+| `JWebMP/plugins/ionicons-plugin` | [`JWebMP/JWebMP-IoniconsPlugin`](https://github.com/JWebMP/JWebMP-IoniconsPlugin) | `60e19e0edd22d73cd211032109d61e9d41b0c1fb` |
+| `JWebMP/plugins/ipgeography` | [`JWebMP/JWebMP-IPGeography`](https://github.com/JWebMP/JWebMP-IPGeography) | `0d589791ac2acdfec4ba67b069f249149ca68788` |
+| `JWebMP/plugins/jq-layout` | [`JWebMP/JWebMP-JQLayoutPlugin`](https://github.com/JWebMP/JWebMP-JQLayoutPlugin) | `b94aa40b55c3f2e230ee9091d7c8c34611c18b0e` |
+| `JWebMP/plugins/jstree-plugin` | [`JWebMP/JWebMP-JSTreePlugin`](https://github.com/JWebMP/JWebMP-JSTreePlugin) | `a67fc2c47626fb835e963a99df26a8a5ec46781f` |
+| `JWebMP/plugins/leaflet` | [`JWebMP/JWebMP-Leaflet`](https://github.com/JWebMP/JWebMP-Leaflet) | `f5b6ce5d0c7a57ed8b89b4d7dc3f0784e7bcd33b` |
 | `JWebMP/plugins/modernizr` | [`JWebMP/Modernizr`](https://github.com/JWebMP/Modernizr) | `6f0fff6ae3ac6699320d8dbb5393337956d47f64` |
 | `JWebMP/plugins/ng-select` | [`JWebMP/JWebMP-NgSelect`](https://github.com/JWebMP/JWebMP-NgSelect) | `694258578cfbb68de7bb0a13a71bdbd092432594` |
 | `JWebMP/plugins/ngx-color-picker` | [`JWebMP/JWebMP-NgxColorPicker`](https://github.com/JWebMP/JWebMP-NgxColorPicker) | `67e2485445af837b4a440f3039d5c17541650cac` |
 | `JWebMP/plugins/pace-plugin` | [`JWebMP/JWebMP-PacePlugin`](https://github.com/JWebMP/JWebMP-PacePlugin) | `52c93102b16cfe18b4084779fd65f1b21cbe78ab` |
-| `JWebMP/plugins/quick-forms` | [`JWebMP/JWebMP-QuickForms`](https://github.com/JWebMP/JWebMP-QuickForms) | `def048908c22c129af8598b246a5ebfc4b1c03d3` |
-| `JWebMP/plugins/quick-forms-annotations` | [`JWebMP/JWebMP-QuickFormsAnnotations`](https://github.com/JWebMP/JWebMP-QuickFormsAnnotations) | `d9871da47c204ec4ab496c79fbf4415e081628b5` |
-| `JWebMP/plugins/simple-bar` | [`JWebMP/JWebMP-SimpleBar`](https://github.com/JWebMP/JWebMP-SimpleBar) | `3fc7872636a982afb0fd1ea340abdf922e61dd52` |
+| `JWebMP/plugins/quick-forms` | [`JWebMP/JWebMP-QuickForms`](https://github.com/JWebMP/JWebMP-QuickForms) | `56972989e4ca7ddd8c58bbd380646424f27590aa` |
+| `JWebMP/plugins/quick-forms-annotations` | [`JWebMP/JWebMP-QuickFormsAnnotations`](https://github.com/JWebMP/JWebMP-QuickFormsAnnotations) | `bcc938f10a602a688807bedeb6f43a1af9bf825a` |
+| `JWebMP/plugins/simple-bar` | [`JWebMP/JWebMP-SimpleBar`](https://github.com/JWebMP/JWebMP-SimpleBar) | `1e2e0fcf5908101562c37830f79432d0365b6d59` |
 | `JWebMP/plugins/vue` | [`GedMarc/JWebMP-Vue`](https://github.com/GedMarc/JWebMP-Vue) | `a6c4f6626f5e63ae659d4953e06cabc9527123c0` |
 
 ## Retired pins (history only)
