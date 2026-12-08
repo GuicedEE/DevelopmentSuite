@@ -531,18 +531,6 @@
 	path = JWebMP/plugins/jq-layout
 	url = https://github.com/JWebMP/JWebMP-JQLayoutPlugin.git
 
-[submodule "JWebMP/plugins/jqimage-heat-map-plugin"]
-	path = JWebMP/plugins/jqimage-heat-map-plugin
-	url = https://github.com/JWebMP/JWebMP-JQImageHeatMapPlugin.git
-
-[submodule "JWebMP/plugins/jqruler-plugin"]
-	path = JWebMP/plugins/jqruler-plugin
-	url = https://github.com/JWebMP/JWebMP-JQRulerPlugin.git
-
-[submodule "JWebMP/plugins/jquery-uithemes-nestable-plugin"]
-	path = JWebMP/plugins/jquery-uithemes-nestable-plugin
-	url = https://github.com/JWebMP/JWebMP-JQueryUIThemesNestablePlugin.git
-
 [submodule "JWebMP/plugins/jstree-plugin"]
 	path = JWebMP/plugins/jstree-plugin
 	url = https://github.com/JWebMP/JWebMP-JSTreePlugin.git
@@ -575,17 +563,9 @@
 	path = JWebMP/plugins/quick-forms-annotations
 	url = https://github.com/JWebMP/JWebMP-QuickFormsAnnotations.git
 
-[submodule "JWebMP/plugins/radial-slider-gem-plugin"]
-	path = JWebMP/plugins/radial-slider-gem-plugin
-	url = https://github.com/JWebMP/JWebMP-RadialSliderGemPlugin.git
-
 [submodule "JWebMP/plugins/simple-bar"]
 	path = JWebMP/plugins/simple-bar
 	url = https://github.com/JWebMP/JWebMP-SimpleBar.git
-
-[submodule "JWebMP/plugins/vertical-timeline-gem-plugin"]
-	path = JWebMP/plugins/vertical-timeline-gem-plugin
-	url = https://github.com/JWebMP/JWebMP-VerticalTimelineGemPlugin.git
 
 [submodule "JWebMP/plugins/vue"]
 	path = JWebMP/plugins/vue

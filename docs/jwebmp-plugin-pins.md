@@ -27,24 +27,19 @@ The original source inventory added 82 standalone source pins to DevelopmentSuit
 | `JWebMP/plugins/angular-file-upload` | [`JWebMP/AngularFileUpload`](https://github.com/JWebMP/AngularFileUpload) | `f35c1450e860ac284572d50ff8d44d87dd018b21` |
 | `JWebMP/plugins/data-tables-bootstrap` | [`JWebMP/DataTables-Bootstrap`](https://github.com/JWebMP/DataTables-Bootstrap) | `3877b022e78d83ab73c1a923bb5121d25b2deb33` |
 | `JWebMP/plugins/data-tables-default-theme` | [`JWebMP/DataTables-DefaultTheme`](https://github.com/JWebMP/DataTables-DefaultTheme) | `0043b547fe7c054a7dac5ec5b2b238898c3e73a5` |
-| `JWebMP/plugins/ion-range-slider` | [`JWebMP/JWebMP-Ion-Range-Slider`](https://github.com/JWebMP/JWebMP-Ion-Range-Slider) | `04ab8204d750d8f6fb4dcc3300f6c0cd2690d732` |
+| `JWebMP/plugins/ion-range-slider` | [`JWebMP/JWebMP-Ion-Range-Slider`](https://github.com/JWebMP/JWebMP-Ion-Range-Slider) | `fe07254857b44e561b854e25b99f2dfb665b8d41` |
 | `JWebMP/plugins/ionicons-plugin` | [`JWebMP/JWebMP-IoniconsPlugin`](https://github.com/JWebMP/JWebMP-IoniconsPlugin) | `9701c562f35159a97b28e20bd7bc8fbd9f3d64dd` |
 | `JWebMP/plugins/ipgeography` | [`JWebMP/JWebMP-IPGeography`](https://github.com/JWebMP/JWebMP-IPGeography) | `68645563c7a0fd975b7c7c424941708efc06aa69` |
 | `JWebMP/plugins/jq-layout` | [`JWebMP/JWebMP-JQLayoutPlugin`](https://github.com/JWebMP/JWebMP-JQLayoutPlugin) | `a3ee7aa2da4aa179a0096fb52748f9db2d7ab576` |
-| `JWebMP/plugins/jqimage-heat-map-plugin` | [`JWebMP/JWebMP-JQImageHeatMapPlugin`](https://github.com/JWebMP/JWebMP-JQImageHeatMapPlugin) | `f8e6ffb675dbb2cf74a729dbedddb654d3df3cc7` |
-| `JWebMP/plugins/jqruler-plugin` | [`JWebMP/JWebMP-JQRulerPlugin`](https://github.com/JWebMP/JWebMP-JQRulerPlugin) | `9d7615c699b6611e6854cd5b6af0ff5bf2410c34` |
-| `JWebMP/plugins/jquery-uithemes-nestable-plugin` | [`JWebMP/JWebMP-JQueryUIThemesNestablePlugin`](https://github.com/JWebMP/JWebMP-JQueryUIThemesNestablePlugin) | `cb82974d09857dfa5f331af3ca8bee9f764ff16a` |
 | `JWebMP/plugins/jstree-plugin` | [`JWebMP/JWebMP-JSTreePlugin`](https://github.com/JWebMP/JWebMP-JSTreePlugin) | `f0b6eba6bc3aa8512a73828ef541a7096f3ee833` |
 | `JWebMP/plugins/leaflet` | [`JWebMP/JWebMP-Leaflet`](https://github.com/JWebMP/JWebMP-Leaflet) | `a47f51ffee3f7699fc61f5ffe426b5dd0222d146` |
-| `JWebMP/plugins/modernizr` | [`JWebMP/Modernizr`](https://github.com/JWebMP/Modernizr) | `bb2c5dbe72e0cfab9c436c23a356263f3f6fc5c6` |
-| `JWebMP/plugins/ng-select` | [`JWebMP/JWebMP-NgSelect`](https://github.com/JWebMP/JWebMP-NgSelect) | `482a6f42375e2ae8576ea5a29cbe3c311d4188a6` |
+| `JWebMP/plugins/modernizr` | [`JWebMP/Modernizr`](https://github.com/JWebMP/Modernizr) | `ff431b75be0de71b5037d83e9f4582acabb8fe52` |
+| `JWebMP/plugins/ng-select` | [`JWebMP/JWebMP-NgSelect`](https://github.com/JWebMP/JWebMP-NgSelect) | `32f3805d6572b71b94d05688bacd6b0ceadbb064` |
 | `JWebMP/plugins/ngx-color-picker` | [`JWebMP/JWebMP-NgxColorPicker`](https://github.com/JWebMP/JWebMP-NgxColorPicker) | `1c7bf96da1a587abaf1629092bc7dfb8a54557b2` |
 | `JWebMP/plugins/pace-plugin` | [`JWebMP/JWebMP-PacePlugin`](https://github.com/JWebMP/JWebMP-PacePlugin) | `5fb614a72e7703b647761f8b47879f87101e047d` |
 | `JWebMP/plugins/quick-forms` | [`JWebMP/JWebMP-QuickForms`](https://github.com/JWebMP/JWebMP-QuickForms) | `def048908c22c129af8598b246a5ebfc4b1c03d3` |
 | `JWebMP/plugins/quick-forms-annotations` | [`JWebMP/JWebMP-QuickFormsAnnotations`](https://github.com/JWebMP/JWebMP-QuickFormsAnnotations) | `d9871da47c204ec4ab496c79fbf4415e081628b5` |
-| `JWebMP/plugins/radial-slider-gem-plugin` | [`JWebMP/JWebMP-RadialSliderGemPlugin`](https://github.com/JWebMP/JWebMP-RadialSliderGemPlugin) | `a117e09aa7e243679aae52ac5d49ab1295e28fed` |
 | `JWebMP/plugins/simple-bar` | [`JWebMP/JWebMP-SimpleBar`](https://github.com/JWebMP/JWebMP-SimpleBar) | `ce88abaca3b35090276fd994608e18cec4337eba` |
-| `JWebMP/plugins/vertical-timeline-gem-plugin` | [`JWebMP/JWebMP-VerticalTimelineGemPlugin`](https://github.com/JWebMP/JWebMP-VerticalTimelineGemPlugin) | `48d546ef428bacbbc9113bd2887d4a20f9fd4cd5` |
 | `JWebMP/plugins/vue` | [`GedMarc/JWebMP-Vue`](https://github.com/GedMarc/JWebMP-Vue) | `f9cd37742822a23a95cfc1fa0e18c614fcb106e7` |
 
 ## Retired pins (history only)
@@ -113,3 +108,8 @@ These repositories are not part of the supported plugin set and are not checked 
 | `JWebMP/plugins/bsquick-forms` | [`GedMarc/JWebMP-BSQuickForms`](https://github.com/GedMarc/JWebMP-BSQuickForms) | `0de8ba46d3d7806e76760dc5d3c683247a693fea` | Bootstrap 3-era quick forms depending on the retired SmartWizard. |
 | `JWebMP/plugins/jweb-mpinterception` | [`GedMarc/JWebMP-JWebMPInterception`](https://github.com/GedMarc/JWebMP-JWebMPInterception) | `652f337e3f927e6690a33164d856931d5d81fa79` | The same interceptor SPI already ships in `JWebMP/client` (used by `JWebMP/vertx`); exports the same package as `com.jwebmp.client`. |
 | `JWebMP/plugins/sb2-admin-theme` | [`GedMarc/JWebMP-SB2AdminTheme`](https://github.com/GedMarc/JWebMP-SB2AdminTheme) | `ffb24acaafb60e4ae6f7dcae748b2ef466785b02` | Owner-retired SB2 Admin theme; depends on the retired Bootstrap 4 stack and interception plugin. |
+| `JWebMP/plugins/jqimage-heat-map-plugin` | [`JWebMP/JWebMP-JQImageHeatMapPlugin`](https://github.com/JWebMP/JWebMP-JQImageHeatMapPlugin) | `f8e6ffb675dbb2cf74a729dbedddb654d3df3cc7` | Bundles a private maphilight fork that is not on npm and depends on the retired Linear Gradients plugin. |
+| `JWebMP/plugins/jqruler-plugin` | [`JWebMP/JWebMP-JQRulerPlugin`](https://github.com/JWebMP/JWebMP-JQRulerPlugin) | `9d7615c699b6611e6854cd5b6af0ff5bf2410c34` | RulersGuides.js is not published on npm; dormant since 2017 with unlicensed helper scripts. |
+| `JWebMP/plugins/jquery-uithemes-nestable-plugin` | [`JWebMP/JWebMP-JQueryUIThemesNestablePlugin`](https://github.com/JWebMP/JWebMP-JQueryUIThemesNestablePlugin) | `cb82974d09857dfa5f331af3ca8bee9f764ff16a` | 2013 jQuery UI 1.10.2 CSS with per-theme prefixes; no upstream package on npm. |
+| `JWebMP/plugins/radial-slider-gem-plugin` | [`JWebMP/JWebMP-RadialSliderGemPlugin`](https://github.com/JWebMP/JWebMP-RadialSliderGemPlugin) | `a117e09aa7e243679aae52ac5d49ab1295e28fed` | Private fork of a 2015 CodyHouse demo that is not published on npm. |
+| `JWebMP/plugins/vertical-timeline-gem-plugin` | [`JWebMP/JWebMP-VerticalTimelineGemPlugin`](https://github.com/JWebMP/JWebMP-VerticalTimelineGemPlugin) | `48d546ef428bacbbc9113bd2887d4a20f9fd4cd5` | Private fork of a 2015 CodyHouse demo that is not published on npm. |
