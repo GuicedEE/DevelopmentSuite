@@ -507,10 +507,6 @@
 	path = JWebMP/plugins/angular-file-upload
 	url = https://github.com/GedMarc/AngularFileUpload.git
 
-[submodule "JWebMP/plugins/block-ui"]
-	path = JWebMP/plugins/block-ui
-	url = https://github.com/GedMarc/JWebMP-BlockUI.git
-
 [submodule "JWebMP/plugins/bootstrap-select"]
 	path = JWebMP/plugins/bootstrap-select
 	url = https://github.com/GedMarc/JWebMP-Bootstrap-Select.git
@@ -531,10 +527,6 @@
 	path = JWebMP/plugins/bsquick-forms
 	url = https://github.com/GedMarc/JWebMP-BSQuickForms.git
 
-[submodule "JWebMP/plugins/counter-up"]
-	path = JWebMP/plugins/counter-up
-	url = https://github.com/GedMarc/JWebMP-CounterUp.git
-
 [submodule "JWebMP/plugins/data-tables-bootstrap"]
 	path = JWebMP/plugins/data-tables-bootstrap
 	url = https://github.com/JWebMP/DataTables-Bootstrap.git
@@ -542,10 +534,6 @@
 [submodule "JWebMP/plugins/data-tables-default-theme"]
 	path = JWebMP/plugins/data-tables-default-theme
 	url = https://github.com/JWebMP/DataTables-DefaultTheme.git
-
-[submodule "JWebMP/plugins/dynamic-source-code-viewer-plugin"]
-	path = JWebMP/plugins/dynamic-source-code-viewer-plugin
-	url = https://github.com/GedMarc/JWebMP-DynamicSourceCodeViewerPlugin.git
 
 [submodule "JWebMP/plugins/ion-range-slider"]
 	path = JWebMP/plugins/ion-range-slider
@@ -587,10 +575,6 @@
 	path = JWebMP/plugins/leaflet
 	url = https://github.com/GedMarc/JWebMP-Leaflet.git
 
-[submodule "JWebMP/plugins/malihu-custom-scroll-bar"]
-	path = JWebMP/plugins/malihu-custom-scroll-bar
-	url = https://github.com/GedMarc/JWebMP-MalihuCustomScrollBar.git
-
 [submodule "JWebMP/plugins/modernizr"]
 	path = JWebMP/plugins/modernizr
 	url = https://github.com/JWebMP/Modernizr.git
@@ -627,10 +611,6 @@
 	path = JWebMP/plugins/simple-bar
 	url = https://github.com/GedMarc/JWebMP-SimpleBar.git
 
-[submodule "JWebMP/plugins/spectrum-plugin"]
-	path = JWebMP/plugins/spectrum-plugin
-	url = https://github.com/GedMarc/JWebMP-SpectrumPlugin.git
-
 [submodule "JWebMP/plugins/vertical-timeline-gem-plugin"]
 	path = JWebMP/plugins/vertical-timeline-gem-plugin
 	url = https://github.com/GedMarc/JWebMP-VerticalTimelineGemPlugin.git
@@ -639,6 +619,3 @@
 	path = JWebMP/plugins/vue
 	url = https://github.com/GedMarc/JWebMP-Vue.git
 
-[submodule "JWebMP/plugins/xeditable"]
-	path = JWebMP/plugins/xeditable
-	url = https://github.com/GedMarc/JWebMP-XEditable.git
