@@ -77,7 +77,6 @@ The original source inventory added 82 standalone source pins to DevelopmentSuit
 | `JWebMP/plugins/spectrum-plugin` | [`GedMarc/JWebMP-SpectrumPlugin`](https://github.com/GedMarc/JWebMP-SpectrumPlugin) | `6827fea3e0422a286692213f76ad3da8d54a7a85` |
 | `JWebMP/plugins/text-input-effects` | [`GedMarc/JWebMP-TextInputEffects`](https://github.com/GedMarc/JWebMP-TextInputEffects) | `cbee2fc713cb2e312e6348edc9f2a4d65d30125f` |
 | `JWebMP/plugins/vertical-timeline-gem-plugin` | [`GedMarc/JWebMP-VerticalTimelineGemPlugin`](https://github.com/GedMarc/JWebMP-VerticalTimelineGemPlugin) | `48d546ef428bacbbc9113bd2887d4a20f9fd4cd5` |
-| `JWebMP/plugins/vue` | [`GedMarc/JWebMP-Vue`](https://github.com/GedMarc/JWebMP-Vue) | `f9cd37742822a23a95cfc1fa0e18c614fcb106e7` |
 | `JWebMP/plugins/web-log-appender` | [`GedMarc/JWebMP-WebLogAppender`](https://github.com/GedMarc/JWebMP-WebLogAppender) | `d8f14f2adb825cda1f1d23a5b5119898acd71eba` |
 | `JWebMP/plugins/xeditable` | [`GedMarc/JWebMP-XEditable`](https://github.com/GedMarc/JWebMP-XEditable) | `3d6155bdc879c61c4913872a42e443f5f330e2f2` |
 
@@ -113,3 +112,7 @@ These repositories are not part of the supported plugin set and are not checked 
 | `JWebMP/plugins/jweb-swing-smart-wizard-bootstrap4` | [`GedMarc/JWebSwing-SmartWizard-Bootstrap4`](https://github.com/GedMarc/JWebSwing-SmartWizard-Bootstrap4) | `f97974b6b6428625b15d8a2e7aad0cd291b7ba5a` | The Bootstrap 4 SmartWizard variant targets Bootstrap 4. |
 | `JWebMP/plugins/minton-theme` | [`GedMarc/JWebMP-MintonTheme`](https://github.com/GedMarc/JWebMP-MintonTheme) | `7c826c5bcddae8a0f1032486415975358f67d859` | Minton requires the Bootstrap 4 Java module. |
 | `JWebMP/plugins/smart-wizard` | [`GedMarc/JWebMP-SmartWizard`](https://github.com/GedMarc/JWebMP-SmartWizard) | `561be71d74a9477f3aff5af950bf2ed1a4074374` | The legacy SmartWizard wrapper bundles the Bootstrap 4 alpha-era integration; it is not a Bootstrap 5 wrapper. |
+
+## Separate development projects
+
+The [Vue renderer prototype](https://github.com/GedMarc/JWebMP-Vue/tree/f9cd37742822a23a95cfc1fa0e18c614fcb106e7) is not a supported data-binding plugin and is not pinned in the active DevelopmentSuite checkout. Follow the [renderer project disposition](https://github.com/GuicedEE/DevelopmentSuite/issues/101); reconsider a submodule or reactor entry only after the standalone renderer qualifies.
