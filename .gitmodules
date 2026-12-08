@@ -503,45 +503,9 @@
 	url = https://github.com/JWebMP/Examples.git
 	branch = master
 
-[submodule "JWebMP/plugins/angular-animated-change"]
-	path = JWebMP/plugins/angular-animated-change
-	url = https://github.com/GedMarc/JWebMP-Angular-Animated-Change.git
-
-[submodule "JWebMP/plugins/angular-auto-focus"]
-	path = JWebMP/plugins/angular-auto-focus
-	url = https://github.com/GedMarc/JWebMP-Angular-Auto-Focus.git
-
 [submodule "JWebMP/plugins/angular-file-upload"]
 	path = JWebMP/plugins/angular-file-upload
 	url = https://github.com/GedMarc/AngularFileUpload.git
-
-[submodule "JWebMP/plugins/angular-ion-slider"]
-	path = JWebMP/plugins/angular-ion-slider
-	url = https://github.com/GedMarc/JWebMP-Angular-Ion-Slider.git
-
-[submodule "JWebMP/plugins/angular-pretty-checkboxes"]
-	path = JWebMP/plugins/angular-pretty-checkboxes
-	url = https://github.com/GedMarc/JWebMP-AngularPrettyCheckboxes.git
-
-[submodule "JWebMP/plugins/angular-progress-button-styles"]
-	path = JWebMP/plugins/angular-progress-button-styles
-	url = https://github.com/GedMarc/JWebMP-Angular-Progress-Button-Styles.git
-
-[submodule "JWebMP/plugins/angular-scroll-position"]
-	path = JWebMP/plugins/angular-scroll-position
-	url = https://github.com/GedMarc/JWebMP-Angular-Scroll-Position.git
-
-[submodule "JWebMP/plugins/angular-slim-scroll"]
-	path = JWebMP/plugins/angular-slim-scroll
-	url = https://github.com/GedMarc/JWebMP-Angular-SlimScroll.git
-
-[submodule "JWebMP/plugins/angular-track-width"]
-	path = JWebMP/plugins/angular-track-width
-	url = https://github.com/GedMarc/JWebMP-Angular-Track-Width.git
-
-[submodule "JWebMP/plugins/angular-zoom-in-animation"]
-	path = JWebMP/plugins/angular-zoom-in-animation
-	url = https://github.com/GedMarc/JWebMP-Angular-Zoom-In-Animation.git
 
 [submodule "JWebMP/plugins/block-ui"]
 	path = JWebMP/plugins/block-ui

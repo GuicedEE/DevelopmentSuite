@@ -24,16 +24,7 @@ The original source inventory added 82 standalone source pins to DevelopmentSuit
 
 | Checkout | Upstream | Commit |
 | --- | --- | --- |
-| `JWebMP/plugins/angular-animated-change` | [`GedMarc/JWebMP-Angular-Animated-Change`](https://github.com/GedMarc/JWebMP-Angular-Animated-Change) | `02052f952a696339e55cec5c9316a66f51f9d025` |
-| `JWebMP/plugins/angular-auto-focus` | [`GedMarc/JWebMP-Angular-Auto-Focus`](https://github.com/GedMarc/JWebMP-Angular-Auto-Focus) | `ecea8bd0a3810a7048725e313075af22d1bee9b0` |
 | `JWebMP/plugins/angular-file-upload` | [`GedMarc/AngularFileUpload`](https://github.com/GedMarc/AngularFileUpload) | `f35c1450e860ac284572d50ff8d44d87dd018b21` |
-| `JWebMP/plugins/angular-ion-slider` | [`GedMarc/JWebMP-Angular-Ion-Slider`](https://github.com/GedMarc/JWebMP-Angular-Ion-Slider) | `75060ea6d733ae9288717b4b8c4faf03981c2383` |
-| `JWebMP/plugins/angular-pretty-checkboxes` | [`GedMarc/JWebMP-AngularPrettyCheckboxes`](https://github.com/GedMarc/JWebMP-AngularPrettyCheckboxes) | `5b1bd92348d789e6626e116eab277254ac604fa6` |
-| `JWebMP/plugins/angular-progress-button-styles` | [`GedMarc/JWebMP-Angular-Progress-Button-Styles`](https://github.com/GedMarc/JWebMP-Angular-Progress-Button-Styles) | `1c05fb16693290160f3a42c61592981373912ff7` |
-| `JWebMP/plugins/angular-scroll-position` | [`GedMarc/JWebMP-Angular-Scroll-Position`](https://github.com/GedMarc/JWebMP-Angular-Scroll-Position) | `01b5b4c0c6729cbfe32dd1b448b745cc08c54138` |
-| `JWebMP/plugins/angular-slim-scroll` | [`GedMarc/JWebMP-Angular-SlimScroll`](https://github.com/GedMarc/JWebMP-Angular-SlimScroll) | `03feaa37a8d620a03327e53439c01413c740d2bc` |
-| `JWebMP/plugins/angular-track-width` | [`GedMarc/JWebMP-Angular-Track-Width`](https://github.com/GedMarc/JWebMP-Angular-Track-Width) | `d6dff80660614910a0bba56a40a456b52041b4ec` |
-| `JWebMP/plugins/angular-zoom-in-animation` | [`GedMarc/JWebMP-Angular-Zoom-In-Animation`](https://github.com/GedMarc/JWebMP-Angular-Zoom-In-Animation) | `c3c2acf46729c2b5a191480de54809004dc9833c` |
 | `JWebMP/plugins/block-ui` | [`GedMarc/JWebMP-BlockUI`](https://github.com/GedMarc/JWebMP-BlockUI) | `1684eb3dd2e0a672b5ab635245297873f658f9a8` |
 | `JWebMP/plugins/bootstrap-select` | [`GedMarc/JWebMP-Bootstrap-Select`](https://github.com/GedMarc/JWebMP-Bootstrap-Select) | `0fc3f62324825c21f894ccc69d1e84b677f94279` |
 | `JWebMP/plugins/bootstrap-switch` | [`GedMarc/JWebMP-Bootstrap-Switch`](https://github.com/GedMarc/JWebMP-Bootstrap-Switch) | `4cde2e48c6b26abf5a107eb02e1de875a7e0dd5f` |
@@ -113,3 +104,12 @@ These repositories are not part of the supported plugin set and are not checked 
 | `JWebMP/plugins/jweb-swing-smart-wizard-bootstrap4` | [`GedMarc/JWebSwing-SmartWizard-Bootstrap4`](https://github.com/GedMarc/JWebSwing-SmartWizard-Bootstrap4) | `f97974b6b6428625b15d8a2e7aad0cd291b7ba5a` | The Bootstrap 4 SmartWizard variant targets Bootstrap 4. |
 | `JWebMP/plugins/minton-theme` | [`GedMarc/JWebMP-MintonTheme`](https://github.com/GedMarc/JWebMP-MintonTheme) | `7c826c5bcddae8a0f1032486415975358f67d859` | Minton requires the Bootstrap 4 Java module. |
 | `JWebMP/plugins/smart-wizard` | [`GedMarc/JWebMP-SmartWizard`](https://github.com/GedMarc/JWebMP-SmartWizard) | `561be71d74a9477f3aff5af950bf2ed1a4074374` | The legacy SmartWizard wrapper bundles the Bootstrap 4 alpha-era integration; it is not a Bootstrap 5 wrapper. |
+| `JWebMP/plugins/angular-animated-change` | [`GedMarc/JWebMP-Angular-Animated-Change`](https://github.com/GedMarc/JWebMP-Angular-Animated-Change) | `02052f952a696339e55cec5c9316a66f51f9d025` | AngularJS 1.x directive; upstream peers `angular ~1.3`. |
+| `JWebMP/plugins/angular-auto-focus` | [`GedMarc/JWebMP-Angular-Auto-Focus`](https://github.com/GedMarc/JWebMP-Angular-Auto-Focus) | `ecea8bd0a3810a7048725e313075af22d1bee9b0` | AngularJS directive derived from AngularJS Material `mdAutofocus` (archived upstream). |
+| `JWebMP/plugins/angular-ion-slider` | [`GedMarc/JWebMP-Angular-Ion-Slider`](https://github.com/GedMarc/JWebMP-Angular-Ion-Slider) | `75060ea6d733ae9288717b4b8c4faf03981c2383` | AngularJS ion-slider directive; AngularJS is end-of-life. |
+| `JWebMP/plugins/angular-pretty-checkboxes` | [`GedMarc/JWebMP-AngularPrettyCheckboxes`](https://github.com/GedMarc/JWebMP-AngularPrettyCheckboxes) | `5b1bd92348d789e6626e116eab277254ac604fa6` | AngularJS-only; superseded by `MatCheckbox` in the maintained AngularMaterial module. |
+| `JWebMP/plugins/angular-progress-button-styles` | [`GedMarc/JWebMP-Angular-Progress-Button-Styles`](https://github.com/GedMarc/JWebMP-Angular-Progress-Button-Styles) | `1c05fb16693290160f3a42c61592981373912ff7` | AngularJS-only progress-button styles. |
+| `JWebMP/plugins/angular-scroll-position` | [`GedMarc/JWebMP-Angular-Scroll-Position`](https://github.com/GedMarc/JWebMP-Angular-Scroll-Position) | `01b5b4c0c6729cbfe32dd1b448b745cc08c54138` | AngularJS directive using `scope.$apply`. |
+| `JWebMP/plugins/angular-slim-scroll` | [`GedMarc/JWebMP-Angular-SlimScroll`](https://github.com/GedMarc/JWebMP-Angular-SlimScroll) | `03feaa37a8d620a03327e53439c01413c740d2bc` | AngularJS `ui.slimscroll` module. |
+| `JWebMP/plugins/angular-track-width` | [`GedMarc/JWebMP-Angular-Track-Width`](https://github.com/GedMarc/JWebMP-Angular-Track-Width) | `d6dff80660614910a0bba56a40a456b52041b4ec` | AngularJS directive snippet. |
+| `JWebMP/plugins/angular-zoom-in-animation` | [`GedMarc/JWebMP-Angular-Zoom-In-Animation`](https://github.com/GedMarc/JWebMP-Angular-Zoom-In-Animation) | `c3c2acf46729c2b5a191480de54809004dc9833c` | AngularJS directive using `$timeout` and animate.css. |
