@@ -507,14 +507,6 @@
 	path = JWebMP/plugins/angular-file-upload
 	url = https://github.com/JWebMP/AngularFileUpload.git
 
-[submodule "JWebMP/plugins/data-tables-bootstrap"]
-	path = JWebMP/plugins/data-tables-bootstrap
-	url = https://github.com/JWebMP/DataTables-Bootstrap.git
-
-[submodule "JWebMP/plugins/data-tables-default-theme"]
-	path = JWebMP/plugins/data-tables-default-theme
-	url = https://github.com/JWebMP/DataTables-DefaultTheme.git
-
 [submodule "JWebMP/plugins/ion-range-slider"]
 	path = JWebMP/plugins/ion-range-slider
 	url = https://github.com/JWebMP/JWebMP-Ion-Range-Slider.git

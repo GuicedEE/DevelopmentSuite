@@ -25,8 +25,6 @@ The original source inventory added 82 standalone source pins to DevelopmentSuit
 | Checkout | Upstream | Commit |
 | --- | --- | --- |
 | `JWebMP/plugins/angular-file-upload` | [`JWebMP/AngularFileUpload`](https://github.com/JWebMP/AngularFileUpload) | `f35c1450e860ac284572d50ff8d44d87dd018b21` |
-| `JWebMP/plugins/data-tables-bootstrap` | [`JWebMP/DataTables-Bootstrap`](https://github.com/JWebMP/DataTables-Bootstrap) | `3877b022e78d83ab73c1a923bb5121d25b2deb33` |
-| `JWebMP/plugins/data-tables-default-theme` | [`JWebMP/DataTables-DefaultTheme`](https://github.com/JWebMP/DataTables-DefaultTheme) | `0043b547fe7c054a7dac5ec5b2b238898c3e73a5` |
 | `JWebMP/plugins/ion-range-slider` | [`JWebMP/JWebMP-Ion-Range-Slider`](https://github.com/JWebMP/JWebMP-Ion-Range-Slider) | `1084cb24716dcf0859257aad58eb14a51160091b` |
 | `JWebMP/plugins/ionicons-plugin` | [`JWebMP/JWebMP-IoniconsPlugin`](https://github.com/JWebMP/JWebMP-IoniconsPlugin) | `3a1cf0a28d1df2cf89e554e00657e2e4623a7886` |
 | `JWebMP/plugins/ipgeography` | [`JWebMP/JWebMP-IPGeography`](https://github.com/JWebMP/JWebMP-IPGeography) | `26025d4c132a77ae7da562dc42301b580a25fcce` |
@@ -113,3 +111,5 @@ These repositories are not part of the supported plugin set and are not checked 
 | `JWebMP/plugins/jquery-uithemes-nestable-plugin` | [`JWebMP/JWebMP-JQueryUIThemesNestablePlugin`](https://github.com/JWebMP/JWebMP-JQueryUIThemesNestablePlugin) | `cb82974d09857dfa5f331af3ca8bee9f764ff16a` | 2013 jQuery UI 1.10.2 CSS with per-theme prefixes; no upstream package on npm. |
 | `JWebMP/plugins/radial-slider-gem-plugin` | [`JWebMP/JWebMP-RadialSliderGemPlugin`](https://github.com/JWebMP/JWebMP-RadialSliderGemPlugin) | `a117e09aa7e243679aae52ac5d49ab1295e28fed` | Private fork of a 2015 CodyHouse demo that is not published on npm. |
 | `JWebMP/plugins/vertical-timeline-gem-plugin` | [`JWebMP/JWebMP-VerticalTimelineGemPlugin`](https://github.com/JWebMP/JWebMP-VerticalTimelineGemPlugin) | `48d546ef428bacbbc9113bd2887d4a20f9fd4cd5` | Private fork of a 2015 CodyHouse demo that is not published on npm. |
+| `JWebMP/plugins/data-tables-bootstrap` | [`JWebMP/DataTables-Bootstrap`](https://github.com/JWebMP/DataTables-Bootstrap) | `3877b022e78d83ab73c1a923bb5121d25b2deb33` | Consolidated into `JWebMP/DataTables`, which now declares the `-bs5` dependencies and Bootstrap theme imports. |
+| `JWebMP/plugins/data-tables-default-theme` | [`JWebMP/DataTables-DefaultTheme`](https://github.com/JWebMP/DataTables-DefaultTheme) | `0043b547fe7c054a7dac5ec5b2b238898c3e73a5` | Consolidated into `JWebMP/DataTables`, which now selects the default theme with `setTheme(DataTables)`. |
