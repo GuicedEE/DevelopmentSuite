@@ -507,26 +507,6 @@
 	path = JWebMP/plugins/angular-file-upload
 	url = https://github.com/GedMarc/AngularFileUpload.git
 
-[submodule "JWebMP/plugins/bootstrap-select"]
-	path = JWebMP/plugins/bootstrap-select
-	url = https://github.com/GedMarc/JWebMP-Bootstrap-Select.git
-
-[submodule "JWebMP/plugins/bootstrap-switch"]
-	path = JWebMP/plugins/bootstrap-switch
-	url = https://github.com/GedMarc/JWebMP-Bootstrap-Switch.git
-
-[submodule "JWebMP/plugins/bootstrap-tags-input"]
-	path = JWebMP/plugins/bootstrap-tags-input
-	url = https://github.com/GedMarc/JWebMP-Bootstrap-Tags-Input.git
-
-[submodule "JWebMP/plugins/bsdate-time-picker-plugin"]
-	path = JWebMP/plugins/bsdate-time-picker-plugin
-	url = https://github.com/GedMarc/JWebMP-BSDateTimePickerPlugin.git
-
-[submodule "JWebMP/plugins/bsquick-forms"]
-	path = JWebMP/plugins/bsquick-forms
-	url = https://github.com/GedMarc/JWebMP-BSQuickForms.git
-
 [submodule "JWebMP/plugins/data-tables-bootstrap"]
 	path = JWebMP/plugins/data-tables-bootstrap
 	url = https://github.com/JWebMP/DataTables-Bootstrap.git
@@ -566,10 +546,6 @@
 [submodule "JWebMP/plugins/jstree-plugin"]
 	path = JWebMP/plugins/jstree-plugin
 	url = https://github.com/GedMarc/JWebMP-JSTreePlugin.git
-
-[submodule "JWebMP/plugins/jweb-mpinterception"]
-	path = JWebMP/plugins/jweb-mpinterception
-	url = https://github.com/GedMarc/JWebMP-JWebMPInterception.git
 
 [submodule "JWebMP/plugins/leaflet"]
 	path = JWebMP/plugins/leaflet

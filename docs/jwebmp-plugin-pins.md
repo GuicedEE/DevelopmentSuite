@@ -25,11 +25,6 @@ The original source inventory added 82 standalone source pins to DevelopmentSuit
 | Checkout | Upstream | Commit |
 | --- | --- | --- |
 | `JWebMP/plugins/angular-file-upload` | [`GedMarc/AngularFileUpload`](https://github.com/GedMarc/AngularFileUpload) | `f35c1450e860ac284572d50ff8d44d87dd018b21` |
-| `JWebMP/plugins/bootstrap-select` | [`GedMarc/JWebMP-Bootstrap-Select`](https://github.com/GedMarc/JWebMP-Bootstrap-Select) | `0fc3f62324825c21f894ccc69d1e84b677f94279` |
-| `JWebMP/plugins/bootstrap-switch` | [`GedMarc/JWebMP-Bootstrap-Switch`](https://github.com/GedMarc/JWebMP-Bootstrap-Switch) | `4cde2e48c6b26abf5a107eb02e1de875a7e0dd5f` |
-| `JWebMP/plugins/bootstrap-tags-input` | [`GedMarc/JWebMP-Bootstrap-Tags-Input`](https://github.com/GedMarc/JWebMP-Bootstrap-Tags-Input) | `c029605b064993fd2e8dbf8ddd49643865080fe9` |
-| `JWebMP/plugins/bsdate-time-picker-plugin` | [`GedMarc/JWebMP-BSDateTimePickerPlugin`](https://github.com/GedMarc/JWebMP-BSDateTimePickerPlugin) | `011cc2992cfc7c5e8879494b1fff91fb4ac28522` |
-| `JWebMP/plugins/bsquick-forms` | [`GedMarc/JWebMP-BSQuickForms`](https://github.com/GedMarc/JWebMP-BSQuickForms) | `0de8ba46d3d7806e76760dc5d3c683247a693fea` |
 | `JWebMP/plugins/data-tables-bootstrap` | [`JWebMP/DataTables-Bootstrap`](https://github.com/JWebMP/DataTables-Bootstrap) | `3877b022e78d83ab73c1a923bb5121d25b2deb33` |
 | `JWebMP/plugins/data-tables-default-theme` | [`JWebMP/DataTables-DefaultTheme`](https://github.com/JWebMP/DataTables-DefaultTheme) | `0043b547fe7c054a7dac5ec5b2b238898c3e73a5` |
 | `JWebMP/plugins/ion-range-slider` | [`GedMarc/JWebMP-Ion-Range-Slider`](https://github.com/GedMarc/JWebMP-Ion-Range-Slider) | `edc35a70c149fd83f7ffaa8b87cc43bd010206e5` |
@@ -40,7 +35,6 @@ The original source inventory added 82 standalone source pins to DevelopmentSuit
 | `JWebMP/plugins/jqruler-plugin` | [`GedMarc/JWebMP-JQRulerPlugin`](https://github.com/GedMarc/JWebMP-JQRulerPlugin) | `9d7615c699b6611e6854cd5b6af0ff5bf2410c34` |
 | `JWebMP/plugins/jquery-uithemes-nestable-plugin` | [`GedMarc/JWebMP-JQueryUIThemesNestablePlugin`](https://github.com/GedMarc/JWebMP-JQueryUIThemesNestablePlugin) | `cb82974d09857dfa5f331af3ca8bee9f764ff16a` |
 | `JWebMP/plugins/jstree-plugin` | [`GedMarc/JWebMP-JSTreePlugin`](https://github.com/GedMarc/JWebMP-JSTreePlugin) | `f0b6eba6bc3aa8512a73828ef541a7096f3ee833` |
-| `JWebMP/plugins/jweb-mpinterception` | [`GedMarc/JWebMP-JWebMPInterception`](https://github.com/GedMarc/JWebMP-JWebMPInterception) | `652f337e3f927e6690a33164d856931d5d81fa79` |
 | `JWebMP/plugins/leaflet` | [`GedMarc/JWebMP-Leaflet`](https://github.com/GedMarc/JWebMP-Leaflet) | `a47f51ffee3f7699fc61f5ffe426b5dd0222d146` |
 | `JWebMP/plugins/modernizr` | [`JWebMP/Modernizr`](https://github.com/JWebMP/Modernizr) | `76f19b35b38e430878276b1aa45139509759024c` |
 | `JWebMP/plugins/ng-select` | [`GedMarc/JWebMP-NgSelect`](https://github.com/GedMarc/JWebMP-NgSelect) | `3db19a43b44cc7b568e048491aad7688f5bced1a` |
@@ -113,3 +107,9 @@ These repositories are not part of the supported plugin set and are not checked 
 | `JWebMP/plugins/malihu-custom-scroll-bar` | [`GedMarc/JWebMP-MalihuCustomScrollBar`](https://github.com/GedMarc/JWebMP-MalihuCustomScrollBar) | `4082edb7f5bbb0f29610f1612ea5db161e57e482` | Upstream last released 2016 with an unanswered "abandoned?" issue; uses jQuery calls removed in jQuery 4. SimpleBar replaces it. |
 | `JWebMP/plugins/spectrum-plugin` | [`GedMarc/JWebMP-SpectrumPlugin`](https://github.com/GedMarc/JWebMP-SpectrumPlugin) | `6827fea3e0422a286692213f76ad3da8d54a7a85` | Author stated in 2019/2020 it is not actively maintained; npm 1.8.1 calls the removed `$.isArray`. `ngx-color-picker` replaces it. |
 | `JWebMP/plugins/xeditable` | [`GedMarc/JWebMP-XEditable`](https://github.com/GedMarc/JWebMP-XEditable) | `3d6155bdc879c61c4913872a42e443f5f330e2f2` | Author committed a deprecation notice on 2025-02-11; wrapper ships the Bootstrap 3 build. |
+| `JWebMP/plugins/bootstrap-select` | [`GedMarc/JWebMP-Bootstrap-Select`](https://github.com/GedMarc/JWebMP-Bootstrap-Select) | `0fc3f62324825c21f894ccc69d1e84b677f94279` | 2019 jQuery wrapper bundling a Bootstrap 2/3-era library; superseded by the maintained Bootstrap 5 module. |
+| `JWebMP/plugins/bootstrap-switch` | [`GedMarc/JWebMP-Bootstrap-Switch`](https://github.com/GedMarc/JWebMP-Bootstrap-Switch) | `4cde2e48c6b26abf5a107eb02e1de875a7e0dd5f` | 2019 jQuery wrapper bundling a Bootstrap 3-era library; superseded by the maintained Bootstrap 5 module. |
+| `JWebMP/plugins/bootstrap-tags-input` | [`GedMarc/JWebMP-Bootstrap-Tags-Input`](https://github.com/GedMarc/JWebMP-Bootstrap-Tags-Input) | `c029605b064993fd2e8dbf8ddd49643865080fe9` | 2019 jQuery wrapper; npm package points at a redirected, unrelated repository; superseded by the Bootstrap 5 module. |
+| `JWebMP/plugins/bsdate-time-picker-plugin` | [`GedMarc/JWebMP-BSDateTimePickerPlugin`](https://github.com/GedMarc/JWebMP-BSDateTimePickerPlugin) | `011cc2992cfc7c5e8879494b1fff91fb4ac28522` | AngularJS 1.x plus Bootstrap 3 date picker. |
+| `JWebMP/plugins/bsquick-forms` | [`GedMarc/JWebMP-BSQuickForms`](https://github.com/GedMarc/JWebMP-BSQuickForms) | `0de8ba46d3d7806e76760dc5d3c683247a693fea` | Bootstrap 3-era quick forms depending on the retired SmartWizard. |
+| `JWebMP/plugins/jweb-mpinterception` | [`GedMarc/JWebMP-JWebMPInterception`](https://github.com/GedMarc/JWebMP-JWebMPInterception) | `652f337e3f927e6690a33164d856931d5d81fa79` | The same interceptor SPI already ships in `JWebMP/client` (used by `JWebMP/vertx`); exports the same package as `com.jwebmp.client`. |
