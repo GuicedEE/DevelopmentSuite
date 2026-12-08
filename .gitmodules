@@ -535,10 +535,6 @@
 	path = JWebMP/plugins/counter-up
 	url = https://github.com/GedMarc/JWebMP-CounterUp.git
 
-[submodule "JWebMP/plugins/d3-reingold-telford-tree"]
-	path = JWebMP/plugins/d3-reingold-telford-tree
-	url = https://github.com/GedMarc/JWebMP-D3ReingoldTelfordTree.git
-
 [submodule "JWebMP/plugins/data-tables-bootstrap"]
 	path = JWebMP/plugins/data-tables-bootstrap
 	url = https://github.com/JWebMP/DataTables-Bootstrap.git
@@ -550,10 +546,6 @@
 [submodule "JWebMP/plugins/dynamic-source-code-viewer-plugin"]
 	path = JWebMP/plugins/dynamic-source-code-viewer-plugin
 	url = https://github.com/GedMarc/JWebMP-DynamicSourceCodeViewerPlugin.git
-
-[submodule "JWebMP/plugins/fastclick"]
-	path = JWebMP/plugins/fastclick
-	url = https://github.com/GedMarc/JWebMP-Fastclick.git
 
 [submodule "JWebMP/plugins/ion-range-slider"]
 	path = JWebMP/plugins/ion-range-slider
@@ -571,17 +563,9 @@
 	path = JWebMP/plugins/jq-layout
 	url = https://github.com/GedMarc/JWebMP-JQLayoutPlugin.git
 
-[submodule "JWebMP/plugins/jqgradient-linear-plugin"]
-	path = JWebMP/plugins/jqgradient-linear-plugin
-	url = https://github.com/GedMarc/JWebMP-JQGradientLinearPlugin.git
-
 [submodule "JWebMP/plugins/jqimage-heat-map-plugin"]
 	path = JWebMP/plugins/jqimage-heat-map-plugin
 	url = https://github.com/GedMarc/JWebMP-JQImageHeatMapPlugin.git
-
-[submodule "JWebMP/plugins/jqmetro-plugin"]
-	path = JWebMP/plugins/jqmetro-plugin
-	url = https://github.com/GedMarc/JWebMP-JQMetroPlugin.git
 
 [submodule "JWebMP/plugins/jqruler-plugin"]
 	path = JWebMP/plugins/jqruler-plugin
@@ -590,18 +574,6 @@
 [submodule "JWebMP/plugins/jquery-uithemes-nestable-plugin"]
 	path = JWebMP/plugins/jquery-uithemes-nestable-plugin
 	url = https://github.com/GedMarc/JWebMP-JQueryUIThemesNestablePlugin.git
-
-[submodule "JWebMP/plugins/jquery-uithemes-plugin"]
-	path = JWebMP/plugins/jquery-uithemes-plugin
-	url = https://github.com/GedMarc/JWebMP-JQueryUIThemesPlugin.git
-
-[submodule "JWebMP/plugins/jquery-vertical-timeline"]
-	path = JWebMP/plugins/jquery-vertical-timeline
-	url = https://github.com/GedMarc/JWebMP-JQueryVerticalTimeline.git
-
-[submodule "JWebMP/plugins/jqxwidgets-plugin"]
-	path = JWebMP/plugins/jqxwidgets-plugin
-	url = https://github.com/GedMarc/JWebMP-JQXWidgetsPlugin.git
 
 [submodule "JWebMP/plugins/jstree-plugin"]
 	path = JWebMP/plugins/jstree-plugin
@@ -623,10 +595,6 @@
 	path = JWebMP/plugins/modernizr
 	url = https://github.com/JWebMP/Modernizr.git
 
-[submodule "JWebMP/plugins/moment"]
-	path = JWebMP/plugins/moment
-	url = https://github.com/JWebMP/Moment.git
-
 [submodule "JWebMP/plugins/ng-select"]
 	path = JWebMP/plugins/ng-select
 	url = https://github.com/GedMarc/JWebMP-NgSelect.git
@@ -638,10 +606,6 @@
 [submodule "JWebMP/plugins/pace-plugin"]
 	path = JWebMP/plugins/pace-plugin
 	url = https://github.com/GedMarc/JWebMP-PacePlugin.git
-
-[submodule "JWebMP/plugins/particles-js"]
-	path = JWebMP/plugins/particles-js
-	url = https://github.com/GedMarc/JWebMP-ParticlesJS.git
 
 [submodule "JWebMP/plugins/quick-forms"]
 	path = JWebMP/plugins/quick-forms
@@ -663,17 +627,9 @@
 	path = JWebMP/plugins/simple-bar
 	url = https://github.com/GedMarc/JWebMP-SimpleBar.git
 
-[submodule "JWebMP/plugins/soft-history-change"]
-	path = JWebMP/plugins/soft-history-change
-	url = https://github.com/GedMarc/JWebMP-SoftHistoryChange.git
-
 [submodule "JWebMP/plugins/spectrum-plugin"]
 	path = JWebMP/plugins/spectrum-plugin
 	url = https://github.com/GedMarc/JWebMP-SpectrumPlugin.git
-
-[submodule "JWebMP/plugins/text-input-effects"]
-	path = JWebMP/plugins/text-input-effects
-	url = https://github.com/GedMarc/JWebMP-TextInputEffects.git
 
 [submodule "JWebMP/plugins/vertical-timeline-gem-plugin"]
 	path = JWebMP/plugins/vertical-timeline-gem-plugin
@@ -682,10 +638,6 @@
 [submodule "JWebMP/plugins/vue"]
 	path = JWebMP/plugins/vue
 	url = https://github.com/GedMarc/JWebMP-Vue.git
-
-[submodule "JWebMP/plugins/web-log-appender"]
-	path = JWebMP/plugins/web-log-appender
-	url = https://github.com/GedMarc/JWebMP-WebLogAppender.git
 
 [submodule "JWebMP/plugins/xeditable"]
 	path = JWebMP/plugins/xeditable
