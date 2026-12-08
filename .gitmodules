@@ -543,25 +543,9 @@
 	path = JWebMP/plugins/angular-zoom-in-animation
 	url = https://github.com/GedMarc/JWebMP-Angular-Zoom-In-Animation.git
 
-[submodule "JWebMP/plugins/bit6-platform"]
-	path = JWebMP/plugins/bit6-platform
-	url = https://github.com/GedMarc/JWebMP-Bit6Platform.git
-
 [submodule "JWebMP/plugins/block-ui"]
 	path = JWebMP/plugins/block-ui
 	url = https://github.com/GedMarc/JWebMP-BlockUI.git
-
-[submodule "JWebMP/plugins/blur-admin-theme"]
-	path = JWebMP/plugins/blur-admin-theme
-	url = https://github.com/GedMarc/JWebMP-BlurAdminTheme.git
-
-[submodule "JWebMP/plugins/bootstrap-dialog"]
-	path = JWebMP/plugins/bootstrap-dialog
-	url = https://github.com/GedMarc/JWebMP-BootstrapDialog.git
-
-[submodule "JWebMP/plugins/bootstrap-pro-sidebar"]
-	path = JWebMP/plugins/bootstrap-pro-sidebar
-	url = https://github.com/GedMarc/JWebMP-BootstrapProSidebar.git
 
 [submodule "JWebMP/plugins/bootstrap-select"]
 	path = JWebMP/plugins/bootstrap-select
@@ -571,41 +555,17 @@
 	path = JWebMP/plugins/bootstrap-switch
 	url = https://github.com/GedMarc/JWebMP-Bootstrap-Switch.git
 
-[submodule "JWebMP/plugins/bootstrap-switch4"]
-	path = JWebMP/plugins/bootstrap-switch4
-	url = https://github.com/GedMarc/JWebMP-Bootstrap-Switch4.git
-
 [submodule "JWebMP/plugins/bootstrap-tags-input"]
 	path = JWebMP/plugins/bootstrap-tags-input
 	url = https://github.com/GedMarc/JWebMP-Bootstrap-Tags-Input.git
-
-[submodule "JWebMP/plugins/bootswatch4"]
-	path = JWebMP/plugins/bootswatch4
-	url = https://github.com/GedMarc/JWebMP-Bootswatch4.git
-
-[submodule "JWebMP/plugins/bs4-date-time-picker-plugin"]
-	path = JWebMP/plugins/bs4-date-time-picker-plugin
-	url = https://github.com/GedMarc/JWebMP-BS4DateTimePickerPlugin.git
 
 [submodule "JWebMP/plugins/bsdate-time-picker-plugin"]
 	path = JWebMP/plugins/bsdate-time-picker-plugin
 	url = https://github.com/GedMarc/JWebMP-BSDateTimePickerPlugin.git
 
-[submodule "JWebMP/plugins/bsnya-select"]
-	path = JWebMP/plugins/bsnya-select
-	url = https://github.com/GedMarc/JWebMP-BSNyaSelect.git
-
 [submodule "JWebMP/plugins/bsquick-forms"]
 	path = JWebMP/plugins/bsquick-forms
 	url = https://github.com/GedMarc/JWebMP-BSQuickForms.git
-
-[submodule "JWebMP/plugins/bsquick-forms4"]
-	path = JWebMP/plugins/bsquick-forms4
-	url = https://github.com/GedMarc/JWebMP-BSQuickForms4.git
-
-[submodule "JWebMP/plugins/cordovify"]
-	path = JWebMP/plugins/cordovify
-	url = https://github.com/GedMarc/JWebMP-Cordovify.git
 
 [submodule "JWebMP/plugins/counter-up"]
 	path = JWebMP/plugins/counter-up
@@ -630,10 +590,6 @@
 [submodule "JWebMP/plugins/fastclick"]
 	path = JWebMP/plugins/fastclick
 	url = https://github.com/GedMarc/JWebMP-Fastclick.git
-
-[submodule "JWebMP/plugins/font-awesome-plugin"]
-	path = JWebMP/plugins/font-awesome-plugin
-	url = https://github.com/GedMarc/JWebMP-FontAwesomePlugin.git
 
 [submodule "JWebMP/plugins/ion-range-slider"]
 	path = JWebMP/plugins/ion-range-slider
@@ -691,10 +647,6 @@
 	path = JWebMP/plugins/jweb-mpinterception
 	url = https://github.com/GedMarc/JWebMP-JWebMPInterception.git
 
-[submodule "JWebMP/plugins/jweb-swing-smart-wizard-bootstrap4"]
-	path = JWebMP/plugins/jweb-swing-smart-wizard-bootstrap4
-	url = https://github.com/GedMarc/JWebSwing-SmartWizard-Bootstrap4.git
-
 [submodule "JWebMP/plugins/leaflet"]
 	path = JWebMP/plugins/leaflet
 	url = https://github.com/GedMarc/JWebMP-Leaflet.git
@@ -702,10 +654,6 @@
 [submodule "JWebMP/plugins/malihu-custom-scroll-bar"]
 	path = JWebMP/plugins/malihu-custom-scroll-bar
 	url = https://github.com/GedMarc/JWebMP-MalihuCustomScrollBar.git
-
-[submodule "JWebMP/plugins/minton-theme"]
-	path = JWebMP/plugins/minton-theme
-	url = https://github.com/GedMarc/JWebMP-MintonTheme.git
 
 [submodule "JWebMP/plugins/modernizr"]
 	path = JWebMP/plugins/modernizr
@@ -731,10 +679,6 @@
 	path = JWebMP/plugins/particles-js
 	url = https://github.com/GedMarc/JWebMP-ParticlesJS.git
 
-[submodule "JWebMP/plugins/pintura"]
-	path = JWebMP/plugins/pintura
-	url = https://github.com/GedMarc/JWebMP-Pintura.git
-
 [submodule "JWebMP/plugins/quick-forms"]
 	path = JWebMP/plugins/quick-forms
 	url = https://github.com/GedMarc/JWebMP-QuickForms.git
@@ -754,10 +698,6 @@
 [submodule "JWebMP/plugins/simple-bar"]
 	path = JWebMP/plugins/simple-bar
 	url = https://github.com/GedMarc/JWebMP-SimpleBar.git
-
-[submodule "JWebMP/plugins/smart-wizard"]
-	path = JWebMP/plugins/smart-wizard
-	url = https://github.com/GedMarc/JWebMP-SmartWizard.git
 
 [submodule "JWebMP/plugins/soft-history-change"]
 	path = JWebMP/plugins/soft-history-change
