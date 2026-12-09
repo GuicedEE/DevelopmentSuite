@@ -358,10 +358,6 @@
 	path = JWebMP/plugins/weather-icons
 	url = https://github.com/JWebMP/WeatherIcons.git
 	branch = master
-[submodule "JWebMP/plugins/themify-icons"]
-	path = JWebMP/plugins/themify-icons
-	url = https://github.com/JWebMP/Themify-Icons.git
-	branch = master
 [submodule "JWebMP/plugins/material-icons"]
 	path = JWebMP/plugins/material-icons
 	url = https://github.com/JWebMP/MaterialIcons.git

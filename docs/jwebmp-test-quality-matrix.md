@@ -54,7 +54,6 @@ Plugin counts are the executed tests of each module. The status is the board sta
 | session-storage | #198 | `dd4e519` | 20 | In Progress |
 | simple-bar | #273 | `1e2e0fc` | 15 | Done |
 | skycons | #191 | `dffff49` | 9 | In Review |
-| themify-icons | #184 | `f53be35` | 6 | In Review |
 | toastr | #193 | `be0b1d6` | 4 | In Progress |
 | tsclient | #160 | `47732e4` | 219 | In Review |
 | waves-effect | #179 | `49cab1a` | 15 | In Review |
@@ -65,6 +64,7 @@ Plugin counts are the executed tests of each module. The status is the board sta
 
 ## Known open items
 
+- **themify-icons:** retired by the owner (no official npm package); removed from the reactor and BOM and the repository archived.
 - **c3:** blocked on an upstream release that supports d3 6 and later (c3 0.7.20 peers on d3 5); d3 stays on the latest release by owner decision.
 - **jquery-ui:** the other feature classes probably share the render-during-construction defect that was fixed for accordion and autocomplete; Core's eager render in `addFeature()` is the underlying cause.
 - **toastr, prettify, session-storage, jquery, angular-maven-plugin:** defects and unverified behaviour listed on their tickets.

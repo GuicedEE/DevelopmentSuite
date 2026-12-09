@@ -306,7 +306,6 @@
                 <subproject>JWebMP/plugins/datatables</subproject>
                 <subproject>JWebMP/plugins/angular-material</subproject>
 
-                <subproject>JWebMP/plugins/themify-icons</subproject>
                 <subproject>JWebMP/plugins/material-icons</subproject>
                 <subproject>JWebMP/plugins/material-design-icons</subproject>
                 <subproject>JWebMP/plugins/weather-icons</subproject>
