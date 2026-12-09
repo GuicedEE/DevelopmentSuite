@@ -331,7 +331,7 @@ Updated after the owner-module verification pass (2026-12-10). Evidence is in ea
 | Finding | Status |
 |---|---|
 | F1 web sub-routers | Confirmed and fixed (`VertxWebRouterRegistry.clear()` at destroy); `WebConfigurationResetTest` |
-| F2 rest worker executors | Fix written; **not executed** (`rest` does not build offline on the audit machine), commit held locally |
+| F2 rest worker executors | Fixed and executed (`RestResetTest`, 93/93 in rest; mutation-checked). The executor cache is only reachable through the exported `EventLoopHandler` API (requests run on the event loop), so only embedders of that API are affected |
 | F3 rest-client registry/token cache | Confirmed and fixed (`RestClientPreDestroy`); `RestClientResetTest` |
 | F4 webservices CXF bus | Confirmed and fixed (`WebServicePreDestroy`); `WebServicesResetTest` |
 | F5 websockets group maps | Refuted; `WebSocketsResetTest` |
