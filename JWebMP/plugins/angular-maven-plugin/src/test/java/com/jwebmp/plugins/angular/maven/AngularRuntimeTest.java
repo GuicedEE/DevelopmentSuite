@@ -394,8 +394,11 @@ class AngularRuntimeTest {
         }
         // only the jars are modules; the plugin's own classes are not. Maven itself (provided to the plugin, never part
         // of the framework) and the test tooling are no business of the layer and split packages with each other.
+        // in a reactor build the sibling modules are exploded class directories, not jars; those that are named modules
+        // (have a module-info.class) count the same as jars. The plugin's own directories never do.
         return entries.stream()
-                .filter(p -> p.toString().endsWith(".jar"))
+                .filter(p -> p.toString().endsWith(".jar")
+                        || (Files.isDirectory(p) && Files.exists(p.resolve("module-info.class"))))
                 .filter(p -> NOT_FRAMEWORK.stream().noneMatch(part -> p.toString().replace('\\', '/').contains(part)))
                 .toList();
     }
