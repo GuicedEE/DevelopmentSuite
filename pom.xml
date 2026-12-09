@@ -326,6 +326,22 @@
                 <subproject>JWebMP/plugins/local-storage</subproject>
                 <subproject>JWebMP/plugins/session-storage</subproject>
 
+                <!-- Ported and qualified under Project 12 (#76) -->
+                <subproject>JWebMP/plugins/ionicons-plugin</subproject>
+                <subproject>JWebMP/plugins/pace-plugin</subproject>
+                <subproject>JWebMP/plugins/ion-range-slider</subproject>
+                <subproject>JWebMP/plugins/ng-select</subproject>
+                <subproject>JWebMP/plugins/ngx-color-picker</subproject>
+                <subproject>JWebMP/plugins/modernizr</subproject>
+                <subproject>JWebMP/plugins/leaflet</subproject>
+                <subproject>JWebMP/plugins/simple-bar</subproject>
+                <subproject>JWebMP/plugins/jstree-plugin</subproject>
+                <subproject>JWebMP/plugins/jq-layout</subproject>
+                <subproject>JWebMP/plugins/angular-file-upload</subproject>
+                <subproject>JWebMP/plugins/quick-forms</subproject>
+                <subproject>JWebMP/plugins/quick-forms-annotations</subproject>
+                <subproject>JWebMP/plugins/ipgeography</subproject>
+
 
 
             </subprojects>
