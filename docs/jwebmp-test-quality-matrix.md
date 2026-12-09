@@ -62,11 +62,57 @@ Plugin counts are the executed tests of each module. The status is the board sta
 | webawesome | #168 | `176176c` | 537 | Done |
 | webawesome-pro | #169 | `76f6dbd` | 83 | Done |
 
+## Browser verification
+
+Real Chrome, local, Windows, Node 26 with `playwright-core` driving the installed Chrome. Two kinds of evidence:
+
+1. **Plugin specs** (`<plugin>/src/test/browser/*.spec.mjs`, harness in [JWebMP/Test-Library `browser/`](https://github.com/JWebMP/Test-Library/tree/master/browser)). A Java test renders a page through the plugin's public API and writes it with `BrowserFixture`, with the npm packages the plugin's `@TsDependency` annotations declare; the spec serves exactly that page with exactly those packages and drives it in Chrome. Run `mvn -o test` then `node JWebMP/testlib/browser/run.mjs <plugin dir>`. All specs passed in one run: **291 specs across 27 plugins, 0 failures**.
+2. **Packaged Examples checks** (JWebMP/Examples): the community gallery and data pages (module-path launch of the packaged showcase) and the real Angular production build of the catalog (`ng build`) with its GraphQL, Material, forms and Java-generator interactions. All passed locally at these plugin commits.
+
+The reactor run after these changes: 3,294 tests, 0 failures, 0 errors, 5 skipped (serial `mvn -o -Pjwebmp-boms,jwebmp install`).
+
+| Plugin | Commit | Chrome specs | Defects the browser checks found (all fixed) |
+| --- | --- | --- | --- |
+| agcharts | `23b87bd` | 8 | No chart could render (no AG Charts module registered); chart-level `data` was emitted wrapped and ignored |
+| aggrid | `bafa912` | 6 | Deprecated `rowSelection: "multiple"` string replaced by the AG Grid 36 object (warning #306 and an overlay) |
+| bootstrap | `38361f9` | 10 | Bootstrap 4 `data-*` attributes rendered (ignored by 5.3.9) now `data-bs-*`; dropdown toggle structure; `BSToast` initialiser bound to a stale id; ~290 class constants renamed to Bootstrap 5 names |
+| chartjs | `d71d98f` | 9 | Chart.js 2 `scales` shape (`xAxes`/`yAxes`) was ignored by Chart.js 4; options now emit `scales.x/y/r` |
+| d3 | `1d68389` | 5 | none found |
+| datatables | `c14c0a2` | 10 | `columnDefs` entries were serialised into the positional `columns` array |
+| easing | `3ab8578` | 6 | An `Unset` option threw a TypeError; jquery plugin dependency missing |
+| easy-pie-chart | `27287a4` | 9 | Easing was emitted as a string so the chart drew nothing (NaN arc) |
+| fontawesome | `7babb2b` | 5 | A null icon threw; legacy icons lacked their free package dependency |
+| fullcalendar | `ad0db76` | 17 | Default on-load options were not valid JSON; a bad refresh wiped all events; event click/drop/resize sent UTC instants; event-receive converted the wrong payload; named time zones silently fell back to UTC |
+| globalize | `1b40b94` | 8 | none found (1.x runtime only; CLDR loader and the jQuery UI spinner culture path documented as not working) |
+| glyph-icons | `6f57b7f` | 3 | none found |
+| jqplot | `1ecc92a` | 3 | The window-resize handler called a method that does not exist; the jquery plugin dependency was missing |
+| jquery | `1c5b7b2` | 6 | none found |
+| jquery-ui | `8098866` | 55 | `setInput` (two variants), `dialogClass`, `tooltipClass`, datepicker, slider ranges, `JQUIMenuItem`, an accordion NPE |
+| markdown | `29f7774` | 13 | `setKatex(true)` rendered nothing: `marked-katex-extension` was not declared |
+| material-design-icons | `df808ee` | 4 | Some ligatures resolved to blank glyphs in the Outlined theme |
+| material-icons | `0f43c6f` | 3 | none found |
+| plus-as-tab | `58f11b1` | 14 | Description wrongly claimed the key clicks or submits |
+| prettify | `16acfa6` | 14 | Chrome turns the `<?prettify?>` processing instruction into a node, breaking highlighting; non-core language handlers were not loaded |
+| prism | `1ccaaab` | 15 | none found (registers no Prism loading; reported) |
+| skycons | `0867c0b` | 6 | A per-icon colour was ignored; every icon drew in the default colour |
+| toastr | `4b4fbd7` | 11 | Numeric options were emitted as strings (jQuery fell back to 400 ms); jquery dependency missing |
+| waves-effect | `cf3dccf` | 12 | A blank or null selector threw and stopped the page script |
+| waypoints | `6e3cc0f` | 12 | jquery dependency missing |
+| weather-icons | `5622cab` | 5 | none found; every `WeatherIcon` constant draws a glyph from the loaded font |
+| webawesome | `de1bddc` | 22 | Ten components emitted attributes renamed or removed in Web Awesome 3.15 |
+
+Not verified in a browser, by design or by rule:
+
+- **Licensed lanes** (`aggrid-enterprise`, `agcharts-enterprise`, `fullcalendar-pro`, `fontawesome-pro`, `webawesome-pro`): need the owner's approved fixtures and keys. `tools/verify-licensed-browser.py` and the `licensed-data` verifier in Examples are the approved runners; they have not been run. `agcharts-enterprise` received the same module-registration fix as `agcharts` from the public package's exports, without a licensed run.
+- **Angular-only wrappers:** chartjs (ng2-charts), datatables, aggrid and agcharts wrappers, FullCalendar's Angular wrapper, the `ngb*` Bootstrap components, local-storage and session-storage (a generated `SocketClientService` call) cannot run in a plain fixture; the specs drive the real libraries with the plugin's rendered output and the Examples checks cover the Angular paths they reach. Storage lifetime and isolation across tabs and contexts is proven by the Examples gallery; unsupported-storage and malformed stored-key behaviour in the browser is not.
+- **Design items reported, not changed:** FullCalendar's Apache-2.0 component imports `scrollGridPlugin` and the configurator declares two Premium packages; toastr `escapeHtml` defaults to false; globalize ships no CLDR loader; about 125 Bootstrap constants name classes with no Bootstrap 5 equivalent (ledger in the bootstrap repo); event setters of 53 Web Awesome sites render inert attributes; `AgGridOptions` flattens `rowSelection` sub-options.
+- **CI:** the Examples workflow still launches on the classpath and needs the GuicedEE 2.7 snapshots on guiced.net; the checks above were run locally.
+
 ## Known open items
 
 - **c3:** blocked on an upstream release that supports d3 6 and later (c3 0.7.20 peers on d3 5); d3 stays on the latest release by owner decision.
 - **themify-icons:** retired by the owner (no official npm package); removed from the reactor and BOM and the repository archived.
 - **Core:** the render-during-construction defect that jquery-ui, jqplot, c3 and easy-pie-chart work around is filed as [JWebMP/Core#16](https://github.com/JWebMP/Core/issues/16).
-- **Not verified anywhere:** emitted JavaScript and Angular output in a real browser or production Angular build; the roll-up tickets in the plugin repositories ask for those checks.
+- **Browser verification:** see the section above; licensed lanes and the Angular-only paths are listed there as not verified.
 - **Javadoc and non-`J` setters:** quantified per module in the audit reports; not hand-written to avoid inventing behaviour.
 - **Licensing:** the GPL-3 file headers of the supported modules were replaced with Apache-2.0 (the owner's own copyright lines kept); retired plugins were not touched.
