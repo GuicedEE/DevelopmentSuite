@@ -312,7 +312,6 @@
                 <subproject>JWebMP/plugins/glyph-icons</subproject>
                 <subproject>JWebMP/plugins/skycons</subproject>
 
-                <subproject>JWebMP/plugins/c3</subproject>
                 <subproject>JWebMP/plugins/d3</subproject>
                 <subproject>JWebMP/plugins/easy-pie-chart</subproject>
                 <subproject>JWebMP/plugins/jqplot</subproject>

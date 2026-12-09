@@ -17,7 +17,6 @@ Plugin counts are the executed tests of each module. The status is the board sta
 | angular-material | #181 | `e423567` | 68 | Done |
 | angular-maven-plugin | #282 | `in tree` | 84 | In Review |
 | bootstrap | #177 | `692ab55` | 231 | Done |
-| c3 | #187 | `53bcc34` | 31 | Blocked |
 | chartjs | #165 | `83202e1` | 37 | Done |
 | d3 | #188 | `640e62f` | 8 | Done |
 | datatables | #180 | `f2a7e62` | 46 | Done |
@@ -112,10 +111,10 @@ Not verified in a browser, by design or by rule:
 
 ## Known open items
 
-- **c3:** blocked on an upstream release that supports d3 6 and later (c3 0.7.20 peers on d3 5); d3 stays on the latest release by owner decision.
+- **c3:** retired by owner decision. The last upstream release is 0.7.20 (June 2022) and it peers on d3 5, so it cannot follow d3 on the latest release. #187 is closed as No Action and the plugin is removed from the reactor, the BOM, the examples and the website; the repository is archived.
 - **themify-icons:** retired by the owner (no official npm package); removed from the reactor and BOM and the repository archived.
 - **jqxwidgets-plugin:** retired by the owner on 2026-12-10. jQWidgets is still maintained (npm `jqwidgets-scripts` 27.2.1) but under its own licence with paid widget families, the vendor now recommends Smart UI, and the plugin is a 2017 code base bundling an old proprietary copy; it was never part of the reactor or BOM and its repository is already archived. Replacements are listed in the plugin pins document.
-- **Core:** the render-during-construction defect that jquery-ui, jqplot, c3 and easy-pie-chart work around is filed as [JWebMP/Core#16](https://github.com/JWebMP/Core/issues/16).
+- **Core:** the render-during-construction defect that jquery-ui, jqplot and easy-pie-chart work around is filed as [JWebMP/Core#16](https://github.com/JWebMP/Core/issues/16).
 - **Browser verification:** see the section above; licensed lanes and the Angular-only paths are listed there as not verified.
 - **Javadoc and non-`J` setters:** quantified per module in the audit reports; not hand-written to avoid inventing behaviour.
 - **FullCalendar licensing:** resolved on 2026-12-10 (`fullcalendar` `4d91eda`): the Apache-2.0 plugin declared `@fullcalendar/adaptive` and `@fullcalendar/scrollgrid` and imported `scrollGridPlugin`, all Premium; they are removed, only the ten MIT Standard packages remain, Premium stays in `full-calendar-pro`, and `FullCalendarLicensingTest` guards the split.
