@@ -551,3 +551,15 @@
 	path = JWebMP/plugins/vue
 	url = https://github.com/GedMarc/JWebMP-Vue.git
 
+[submodule "JWebMP/plugins/ipgeography"]
+	path = JWebMP/plugins/ipgeography
+	url = https://github.com/GedMarc/JWebMP-IPGeography.git
+
+[submodule "JWebMP/plugins/modernizr"]
+	path = JWebMP/plugins/modernizr
+	url = https://github.com/JWebMP/Modernizr.git
+
+[submodule "JWebMP/plugins/themify-icons"]
+	path = JWebMP/plugins/themify-icons
+	url = https://github.com/JWebMP/Themify-Icons.git
+
