@@ -49,7 +49,8 @@ Plugin counts are the executed tests of each module. The status is the board sta
 | plus-as-tab | #196 | `c615c72` | 8 | Done |
 | prettify | #194 | `90ce6c4` | 34 | In Review |
 | prism | #173 | `c30898b` | 24 | Done |
-| quick-forms | #269 | `04d3609` | 34 | Done |
+| quick-forms | `7a991c5` | 6 | `@EmailField` omitted Angular's `email` validator attribute, so a malformed address left the form valid and the submit button enabled (the template is compiled with Angular's JIT compiler in Chrome) |
+| quick-forms | #269 | `7a991c5` | 35 | Done |
 | quick-forms-annotations | #270 | `a058416` | 8 | Done |
 | session-storage | #198 | `672857f` | 28 | In Review |
 | simple-bar | #273 | `1e2e0fc` | 15 | Done |
@@ -66,14 +67,14 @@ Plugin counts are the executed tests of each module. The status is the board sta
 
 Real Chrome, local, Windows, Node 26 with `playwright-core` driving the installed Chrome. Two kinds of evidence:
 
-1. **Plugin specs** (`<plugin>/src/test/browser/*.spec.mjs`, harness in [JWebMP/Test-Library `browser/`](https://github.com/JWebMP/Test-Library/tree/master/browser)). A Java test renders a page through the plugin's public API and writes it with `BrowserFixture`, with the npm packages the plugin's `@TsDependency` annotations declare; the spec serves exactly that page with exactly those packages and drives it in Chrome. Run `mvn -o test` then `node JWebMP/testlib/browser/run.mjs <plugin dir>`. All specs passed in one run: **291 specs across 27 plugins, 0 failures**.
+1. **Plugin specs** (`<plugin>/src/test/browser/*.spec.mjs`, harness in [JWebMP/Test-Library `browser/`](https://github.com/JWebMP/Test-Library/tree/master/browser)). A Java test renders a page through the plugin's public API and writes it with `BrowserFixture`, with the npm packages the plugin's `@TsDependency` annotations declare; the spec serves exactly that page with exactly those packages and drives it in Chrome. Run `mvn -o test` then `node JWebMP/testlib/browser/run.mjs <plugin dir>`. All specs passed in one run: **297 specs across 28 plugins, 0 failures**.
 2. **Packaged Examples checks** (JWebMP/Examples): the community gallery and data pages (module-path launch of the packaged showcase) and the real Angular production build of the catalog (`ng build`) with its GraphQL, Material, forms and Java-generator interactions. All passed locally at these plugin commits.
 
 The reactor run after these changes: 3,294 tests, 0 failures, 0 errors, 5 skipped (serial `mvn -o -Pjwebmp-boms,jwebmp install`).
 
 | Plugin | Commit | Chrome specs | Defects the browser checks found (all fixed) |
 | --- | --- | --- | --- |
-| agcharts | `23b87bd` | 8 | No chart could render (no AG Charts module registered); chart-level `data` was emitted wrapped and ignored |
+| agcharts | `8d12a5c` | 8 | No chart could render (no AG Charts module registered); chart-level `data` was emitted wrapped and ignored; sharing an app with AG Grid gave duplicate boot identifiers (imports now aliased); the generator never rendered `@NgBootConstructorBody` (fixed in Angular `04cacec`) |
 | aggrid | `bafa912` | 6 | Deprecated `rowSelection: "multiple"` string replaced by the AG Grid 36 object (warning #306 and an overlay) |
 | bootstrap | `38361f9` | 10 | Bootstrap 4 `data-*` attributes rendered (ignored by 5.3.9) now `data-bs-*`; dropdown toggle structure; `BSToast` initialiser bound to a stale id; ~290 class constants renamed to Bootstrap 5 names |
 | chartjs | `d71d98f` | 9 | Chart.js 2 `scales` shape (`xAxes`/`yAxes`) was ignored by Chart.js 4; options now emit `scales.x/y/r` |
