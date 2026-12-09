@@ -1,7 +1,5 @@
 package com.jwebmp.plugins.angular.maven;
 
-import com.jwebmp.core.base.angular.client.services.interfaces.INgApp;
-import com.jwebmp.core.base.angular.services.compiler.TypeScriptCompiler;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
@@ -159,7 +157,7 @@ public class AngularWatchMojo extends AbstractMojo {
      * The resolved NgApp instances — set once during execute() and read from the source watcher thread
      * to trigger TypeScript regeneration after a successful compile.
      */
-    private volatile Set<INgApp<?>> resolvedApps;
+    private volatile Set<Object> resolvedApps;
 
     private static final Set<String> DEFAULT_SOURCE_EXTENSIONS = Set.of("java");
 
@@ -179,10 +177,10 @@ public class AngularWatchMojo extends AbstractMojo {
         configureOutputDirectory();
 
         ClassLoader original = Thread.currentThread().getContextClassLoader();
-        ClassLoader projectClassLoader;
+        AngularRuntime runtime;
         try {
-            projectClassLoader = buildProjectClassLoader();
-            Thread.currentThread().setContextClassLoader(projectClassLoader);
+            runtime = buildRuntime();
+            Thread.currentThread().setContextClassLoader(runtime.loader());
         } catch (Exception e) {
             throw new MojoFailureException("Failed to build project classloader for watch mode", e);
         }
@@ -199,7 +197,7 @@ public class AngularWatchMojo extends AbstractMojo {
         try {
             // Initial TypeScript generation — use the same pattern as the build mojo:
             // single classloader, direct compilation without rebuilding the classloader.
-            Set<INgApp<?>> apps = resolveApps(projectClassLoader);
+            Set<Object> apps = resolveApps(runtime);
             if (apps.isEmpty()) {
                 getLog().warn("No @NgApp implementations found; nothing to watch.");
                 return;
@@ -207,10 +205,9 @@ public class AngularWatchMojo extends AbstractMojo {
             this.resolvedApps = apps;
 
             getLog().info("Performing initial TypeScript generation...");
-            for (INgApp<?> app : apps) {
+            for (Object app : apps) {
                 try {
-                    TypeScriptCompiler compiler = new TypeScriptCompiler(app);
-                    compiler.compileApp();
+                    runtime.compilerFor(app).compileApp();
                 } catch (NoClassDefFoundError e) {
                     throw new MojoExecutionException(
                             "Failed to load a required class while building Angular TypeScript for app: "
@@ -225,9 +222,8 @@ public class AngularWatchMojo extends AbstractMojo {
             getLog().info("Initial generation complete. Waiting for cooldown before starting watch...");
 
             // Validate essential generated files exist before starting npm
-            for (INgApp<?> appInstance : resolvedApps) {
-                File appDir = com.jwebmp.core.base.angular.client.AppUtils.getAppPath(
-                        (Class<? extends INgApp<?>>) appInstance.getClass());
+            for (Object appInstance : resolvedApps) {
+                File appDir = runtime.appPath(appInstance);
                 if (appDir != null) {
                     File indexHtml = new File(appDir, "src/index.html");
                     if (!indexHtml.isFile()) {
@@ -246,7 +242,12 @@ public class AngularWatchMojo extends AbstractMojo {
 
             // Start npm run watch for each app (after cooldown so npm doesn't immediately re-trigger)
             Thread.sleep(cooldownMs);
-            startNpmWatch(apps);
+            startNpmWatch(runtime, apps);
+
+            // The generation is done: end the framework (web server, logs) of this layer. Every regeneration
+            // runs in a layer of its own.
+            runtime.close();
+            Thread.currentThread().setContextClassLoader(original);
 
             // Start source file watcher thread if enabled
             Thread sourceWatcherThread = null;
@@ -299,6 +300,7 @@ public class AngularWatchMojo extends AbstractMojo {
             running.set(false);
             destroyAllNpmProcesses();
             Thread.currentThread().setContextClassLoader(original);
+            runtime.close();
             try {
                 Runtime.getRuntime().removeShutdownHook(shutdownHook);
             } catch (IllegalStateException ignored) {
@@ -600,29 +602,42 @@ public class AngularWatchMojo extends AbstractMojo {
     }
 
     /**
-     * Resolves the Maven command to use. Prefers the Maven wrapper (mvnw/mvnw.cmd) in the
-     * project directory or parent directories, falls back to system 'mvn'.
+     * Resolves the Maven command to use. Prefers the Maven wrapper ({@code mvnw}, or {@code mvnw.cmd} on Windows) in
+     * the project directory or its parent directories, then a {@code mvn} launcher ({@code mvn.cmd} on Windows) found
+     * the same way, and finally the bare {@code mvn} that the shell finds on the {@code PATH}.
      */
     private String resolveMavenCommand(File baseDir) {
-        boolean isWindows = System.getProperty("os.name", "").toLowerCase().contains("win");
-        String wrapperName = isWindows ? "mvn.cmd" : "mvn";
+        return resolveMavenCommand(baseDir, System.getProperty("os.name", "").toLowerCase().contains("win"));
+    }
 
-        // Search up from project base dir
-        File dir = baseDir;
-        while (dir != null) {
-            File wrapper = new File(dir, wrapperName);
-            if (wrapper.isFile()) {
-                return wrapper.getAbsolutePath();
-            }
-            dir = dir.getParentFile();
+    static String resolveMavenCommand(File baseDir, boolean windows) {
+        String wrapperName = windows ? "mvnw.cmd" : "mvnw";
+        String mavenName = windows ? "mvn.cmd" : "mvn";
+
+        // The wrapper first (it pins the Maven version of the project), searching up from the project base dir
+        String wrapper = findLauncher(baseDir, wrapperName, windows);
+        if (wrapper != null) {
+            return wrapper;
         }
+        String maven = findLauncher(baseDir, mavenName, windows);
+        return maven != null ? maven : mavenName;
+    }
 
-        return isWindows ? "mvn.cmd" : "mvn";
+    /** The launcher with this name in the directory or the closest parent directory that has a usable one. */
+    private static String findLauncher(File start, String name, boolean windows) {
+        for (File dir = start; dir != null; dir = dir.getParentFile()) {
+            File launcher = new File(dir, name);
+            // a script that is not executable cannot be started on a POSIX system
+            if (launcher.isFile() && (windows || launcher.canExecute())) {
+                return launcher.getAbsolutePath();
+            }
+        }
+        return null;
     }
 
     // ── Class file watching ──────────────────────────────────────────────────
 
-    private void watchForChanges(Path classesDir, Set<INgApp<?>> apps) throws IOException, InterruptedException {
+    private void watchForChanges(Path classesDir, Set<Object> apps) throws IOException, InterruptedException {
         try (WatchService watchService = FileSystems.getDefault().newWatchService()) {
             registerRecursive(classesDir, watchService);
 
@@ -655,6 +670,12 @@ public class AngularWatchMojo extends AbstractMojo {
                 key.reset();
 
                 if (classChanged) {
+                    // The compile of the source watcher rewrites the classes, and regenerates when it is done
+                    if (compiling.get()) {
+                        getLog().debug("Ignoring .class change — a compile is in progress");
+                        continue;
+                    }
+
                     // Skip if still within cooldown period from last generation
                     long elapsed = System.currentTimeMillis() - lastGenerationEndTime;
                     if (elapsed < cooldownMs) {
@@ -707,35 +728,36 @@ public class AngularWatchMojo extends AbstractMojo {
         });
     }
 
-    private void regenerateTypeScript(Set<INgApp<?>> apps) throws Exception {
-        // Rebuild the classloader to pick up newly compiled .class files
-        // The URLClassLoader caches classes, so we must create a fresh one
-        ClassLoader freshClassLoader = buildProjectClassLoader();
+    private void regenerateTypeScript(Set<Object> apps) throws Exception {
+        // Rebuild the runtime to pick up newly compiled .class files: class loaders cache what they loaded
+        // and a module layer is immutable, so every cycle gets a fresh one.
         ClassLoader previousCL = Thread.currentThread().getContextClassLoader();
-        Thread.currentThread().setContextClassLoader(freshClassLoader);
+        AngularRuntime freshRuntime = buildRuntime();
+        Thread.currentThread().setContextClassLoader(freshRuntime.loader());
         try {
-            // Re-resolve apps with the fresh classloader so TypeScriptCompiler sees updated code
-            Set<INgApp<?>> freshApps = resolveApps(freshClassLoader);
+            // Re-resolve apps in the fresh runtime so the TypeScriptCompiler sees updated code
+            Set<Object> freshApps = resolveApps(freshRuntime);
             if (freshApps.isEmpty()) {
-                getLog().warn("No @NgApp implementations found after recompile; using original apps.");
-                freshApps = apps;
+                // apps of an earlier layer are instances of other classes than the compiler of this one expects
+                getLog().warn("No @NgApp implementations found after recompile; nothing was regenerated.");
+                return;
             }
             // Update the resolvedApps reference for future cycles
             this.resolvedApps = freshApps;
 
-            for (INgApp<?> app : freshApps) {
-                TypeScriptCompiler compiler = new TypeScriptCompiler(app);
-                compiler.compileApp();
+            for (Object app : freshApps) {
+                freshRuntime.compilerFor(app).compileApp();
             }
         } finally {
             Thread.currentThread().setContextClassLoader(previousCL);
+            freshRuntime.close();
         }
     }
 
-    private void startNpmWatch(Set<INgApp<?>> apps) {
-        for (INgApp<?> app : apps) {
-            File appDir = com.jwebmp.core.base.angular.client.AppUtils.getAppPath(
-                    (Class<? extends INgApp<?>>) app.getClass());
+    private void startNpmWatch(AngularRuntime runtime, Set<Object> apps) throws Exception {
+        for (Object app : apps) {
+            File appDir = runtime.appPath(app);
+            String appName = runtime.appName(app);
             if (appDir == null || !appDir.isDirectory()) {
                 getLog().warn("App directory not found for " + app.getClass().getName() + "; skipping npm watch.");
                 continue;
@@ -761,8 +783,8 @@ public class AngularWatchMojo extends AbstractMojo {
                 pb.environment().putAll(System.getenv());
                 Process process = pb.start();
                 npmProcesses.add(process);
-                streamAsync(process.getInputStream(), false, app.name());
-                streamAsync(process.getErrorStream(), true, app.name());
+                streamAsync(process.getInputStream(), false, appName);
+                streamAsync(process.getErrorStream(), true, appName);
 
                 // Monitor thread: remove dead processes from the list
                 Thread monitor = new Thread(
@@ -774,16 +796,16 @@ public class AngularWatchMojo extends AbstractMojo {
                             } finally {
                                 npmProcesses.remove(process);
                                 if (running.get()) {
-                                    getLog().warn("npm watch process for '" + app.name() + "' exited with code "
+                                    getLog().warn("npm watch process for '" + appName + "' exited with code "
                                             + process.exitValue());
                                 }
                             }
                         },
-                        "jwebmp-npm-monitor-" + app.name());
+                        "jwebmp-npm-monitor-" + appName);
                 monitor.setDaemon(true);
                 monitor.start();
             } catch (IOException e) {
-                getLog().error("Failed to start npm watch for " + app.name() + ": " + e.getMessage(), e);
+                getLog().error("Failed to start npm watch for " + appName + ": " + e.getMessage(), e);
             }
         }
     }
@@ -948,7 +970,11 @@ public class AngularWatchMojo extends AbstractMojo {
         getLog().info("JWebMP output directory " + source + " to " + resolved);
     }
 
-    private ClassLoader buildProjectClassLoader() throws Exception {
+    /**
+     * Builds the world the compiler runs in: a JPMS module layer when the project is a named module (GuicedEE only
+     * scans named modules), otherwise a flat class loader on top of the plugin class loader.
+     */
+    private AngularRuntime buildRuntime() throws Exception {
         LinkedHashSet<URL> urls = new LinkedHashSet<>();
         String scope = classpathScope != null ? classpathScope.trim().toLowerCase() : "runtime";
 
@@ -969,6 +995,24 @@ public class AngularWatchMojo extends AbstractMojo {
         }
 
         ClassLoader pluginClassLoader = getClass().getClassLoader();
+
+        // A named project module is resolved, with the framework, into a real module layer.
+        List<Path> entries = new ArrayList<>();
+        for (URL url : urls) {
+            try {
+                entries.add(Path.of(url.toURI()).normalize());
+            } catch (URISyntaxException | RuntimeException e) {
+                // not a file URL
+            }
+        }
+        if (!entries.isEmpty()) {
+            Optional<AngularRuntime> layered = AngularRuntime.layered(
+                    getLog(), entries.getFirst(), entries.subList(1, entries.size()), pluginClassLoader);
+            if (layered.isPresent()) {
+                return layered.get();
+            }
+        }
+
         Set<String> pluginPaths = collectClassloaderPaths(pluginClassLoader);
         urls.removeIf(url -> {
             try {
@@ -978,7 +1022,7 @@ public class AngularWatchMojo extends AbstractMojo {
             }
         });
 
-        return new URLClassLoader(urls.toArray(new URL[0]), pluginClassLoader);
+        return AngularRuntime.flat(new URLClassLoader(urls.toArray(new URL[0]), pluginClassLoader));
     }
 
     private Set<String> collectClassloaderPaths(ClassLoader loader) {
@@ -1027,7 +1071,7 @@ public class AngularWatchMojo extends AbstractMojo {
         }
     }
 
-    private Set<INgApp<?>> resolveApps(ClassLoader projectClassLoader) throws Exception {
+    private Set<Object> resolveApps(AngularRuntime runtime) throws Exception {
         List<String> resolvedApps = new ArrayList<>();
         if (appClasses != null && !appClasses.isEmpty()) {
             resolvedApps.addAll(appClasses);
@@ -1041,16 +1085,15 @@ public class AngularWatchMojo extends AbstractMojo {
                     }
                 }
             } else {
-                return TypeScriptCompiler.getAllApps();
+                return runtime.discoverApps();
             }
         }
 
-        Set<INgApp<?>> apps = new LinkedHashSet<>();
+        Set<Object> apps = new LinkedHashSet<>();
         for (String className : resolvedApps) {
-            Class<?> appClass = Class.forName(className, true, projectClassLoader);
-            Object instance = appClass.getDeclaredConstructor().newInstance();
-            if (instance instanceof INgApp<?>) {
-                apps.add((INgApp<?>) instance);
+            Object instance = runtime.createApp(className);
+            if (runtime.isApp(instance)) {
+                apps.add(instance);
             } else {
                 getLog().warn("Configured app class does not implement INgApp: " + className);
             }

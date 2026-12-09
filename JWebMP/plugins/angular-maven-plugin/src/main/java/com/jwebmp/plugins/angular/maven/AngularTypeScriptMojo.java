@@ -1,7 +1,5 @@
 package com.jwebmp.plugins.angular.maven;
 
-import com.jwebmp.core.base.angular.client.services.interfaces.INgApp;
-import com.jwebmp.core.base.angular.services.compiler.TypeScriptCompiler;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
@@ -240,20 +238,20 @@ public class AngularTypeScriptMojo extends AbstractMojo {
         syncResources();
 
         ClassLoader original = Thread.currentThread().getContextClassLoader();
-        ClassLoader projectClassLoader = null;
+        AngularRuntime runtime = null;
         try {
-            projectClassLoader = buildProjectClassLoader();
-            Thread.currentThread().setContextClassLoader(projectClassLoader);
+            runtime = buildRuntime();
+            Thread.currentThread().setContextClassLoader(runtime.loader());
 
-            Set<INgApp<?>> apps = resolveApps(projectClassLoader);
+            Set<Object> apps = resolveApps(runtime);
             if (apps.isEmpty()) {
                 getLog().info("No @NgApp implementations found; skipping TypeScript build.");
                 return;
             }
 
-            for (INgApp<?> app : apps) {
+            for (Object app : apps) {
                 try {
-                    TypeScriptCompiler compiler = new TypeScriptCompiler(app);
+                    AngularRuntime.Compiler compiler = runtime.compilerFor(app);
                     compiler.compileApp();
                     if (ensureToolchain) {
                         compiler.ensureToolchain(downloadNpm, nodeVersion, angularCliVersion, installForce);
@@ -265,7 +263,7 @@ public class AngularTypeScriptMojo extends AbstractMojo {
                         compiler.buildAngularApp();
                     }
                     if (buildDockerImage) {
-                        buildDockerImage(app);
+                        buildDockerImage(runtime, app);
                     }
                 } catch (NoClassDefFoundError e) {
                     throw new MojoExecutionException(
@@ -280,13 +278,27 @@ public class AngularTypeScriptMojo extends AbstractMojo {
         } catch (MojoExecutionException e) {
             throw e;
         } catch (Exception e) {
+            if (AngularRuntime.isMissingScanSource(e)) {
+                throw new MojoExecutionException(
+                        "GuicedEE only scans named JPMS modules and no module of this project could be scanned. Add a"
+                                + " module-info.java to the project (it must 'requires com.jwebmp.core.angular'), compile it,"
+                                + " and make sure the goal runs after the classes are compiled. Cause: " + e.getMessage(),
+                        e);
+            }
             throw new MojoFailureException("Unexpected error during JWebMP Angular TypeScript build", e);
         } finally {
             Thread.currentThread().setContextClassLoader(original);
+            if (runtime != null) {
+                runtime.close();
+            }
         }
     }
 
-    private ClassLoader buildProjectClassLoader() throws Exception {
+    /**
+     * Builds the world the compiler runs in: a JPMS module layer when the project is a named module (GuicedEE only
+     * scans named modules), otherwise a flat class loader on top of the plugin class loader.
+     */
+    private AngularRuntime buildRuntime() throws Exception {
         ClasspathScope scope = resolveClasspathScope();
         LinkedHashSet<URL> urls = new LinkedHashSet<>();
 
@@ -310,6 +322,26 @@ public class AngularTypeScriptMojo extends AbstractMojo {
             addClasspathElements(urls, runtimeClasspathElements);
         }
 
+        ClassLoader pluginClassLoader = getClass().getClassLoader();
+
+        // A named project module is resolved, with the framework, into a real module layer.
+        List<Path> entries = new ArrayList<>();
+        for (URL url : urls) {
+            try {
+                entries.add(Path.of(url.toURI()).normalize());
+            } catch (URISyntaxException | RuntimeException e) {
+                // not a file URL
+            }
+        }
+        if (!entries.isEmpty()) {
+            Path projectRoot = entries.getFirst();
+            java.util.Optional<AngularRuntime> layered = AngularRuntime.layered(
+                    getLog(), projectRoot, entries.subList(1, entries.size()), pluginClassLoader);
+            if (layered.isPresent()) {
+                return layered.get();
+            }
+        }
+
         // Use the plugin's own classloader as the parent so that framework classes
         // (TypeScriptCompiler, ClassGraph, IGuiceContext, log4j, guava, etc.) are visible to
         // classes loaded from the project's target/classes and dependencies.
@@ -318,8 +350,6 @@ public class AngularTypeScriptMojo extends AbstractMojo {
         // exists on the parent (plugin) classloader, the parent's copy is used. This prevents
         // the same class being loaded by two different classloaders (the root cause of the
         // Log4j ClassCastException in Interpolator).
-        ClassLoader pluginClassLoader = getClass().getClassLoader();
-
         // Remove JARs/directories already reachable from the plugin classloader hierarchy.
         // Because URLClassLoader uses parent-first delegation, duplicate entries are harmless
         // for class loading correctness — but they waste time during classpath scanning
@@ -360,7 +390,7 @@ public class AngularTypeScriptMojo extends AbstractMojo {
         // needing JPMS module resolution.
         getLog().info("Using flat classpath URLClassLoader for Angular TypeScript build (" + urls.size()
                 + " project-only entries, " + removed + " shared with plugin)");
-        return new URLClassLoader(urls.toArray(new URL[0]), pluginClassLoader);
+        return AngularRuntime.flat(new URLClassLoader(urls.toArray(new URL[0]), pluginClassLoader));
     }
 
     /**
@@ -597,7 +627,7 @@ public class AngularTypeScriptMojo extends AbstractMojo {
         getLog().info("JWebMP output directory " + source + " to " + resolved);
     }
 
-    private Set<INgApp<?>> resolveApps(ClassLoader projectClassLoader) throws Exception {
+    private Set<Object> resolveApps(AngularRuntime runtime) throws Exception {
         List<String> resolvedApps = new ArrayList<>();
         if (appClasses != null && !appClasses.isEmpty()) {
             resolvedApps.addAll(appClasses);
@@ -611,16 +641,15 @@ public class AngularTypeScriptMojo extends AbstractMojo {
                     }
                 }
             } else {
-                return TypeScriptCompiler.getAllApps();
+                return runtime.discoverApps();
             }
         }
 
-        Set<INgApp<?>> apps = new LinkedHashSet<>();
+        Set<Object> apps = new LinkedHashSet<>();
         for (String className : resolvedApps) {
-            Class<?> appClass = Class.forName(className, true, projectClassLoader);
-            Object instance = appClass.getDeclaredConstructor().newInstance();
-            if (instance instanceof INgApp<?>) {
-                apps.add((INgApp<?>) instance);
+            Object instance = runtime.createApp(className);
+            if (runtime.isApp(instance)) {
+                apps.add(instance);
             } else {
                 getLog().warn("Configured app class does not implement INgApp: " + className);
             }
@@ -638,9 +667,9 @@ public class AngularTypeScriptMojo extends AbstractMojo {
      * minimal {@code nginx.conf} inside the app's output directory. If a Dockerfile already exists
      * at that location it is left untouched.</p>
      */
-    private void buildDockerImage(INgApp<?> app) throws MojoExecutionException {
-        File appDir =
-                com.jwebmp.core.base.angular.client.AppUtils.getAppPath((Class<? extends INgApp<?>>) app.getClass());
+    private void buildDockerImage(AngularRuntime runtime, Object app) throws Exception {
+        File appDir = runtime.appPath(app);
+        String appName = runtime.appName(app);
 
         // Verify build output exists
         File distDir = resolveAngularBrowserDistDir(appDir);
@@ -654,10 +683,10 @@ public class AngularTypeScriptMojo extends AbstractMojo {
         // Resolve the Dockerfile to use
         File dockerfile = resolveDockerfile(appDir, distDir);
         if (dockerfile == null) {
-            throw new MojoExecutionException("Could not resolve or generate a Dockerfile for app: " + app.name());
+            throw new MojoExecutionException("Could not resolve or generate a Dockerfile for app: " + appName);
         }
 
-        String imageName = resolveDockerImageName(app);
+        String imageName = resolveDockerImageName(appName);
         getLog().info("Building Docker image '" + imageName + "' from " + dockerfile.getAbsolutePath());
 
         List<String> command = new ArrayList<>();
@@ -737,11 +766,11 @@ public class AngularTypeScriptMojo extends AbstractMojo {
      * Resolves the Docker image name. Uses the configured {@code dockerImageName} when set,
      * otherwise derives one from the Maven project coordinates.
      */
-    private String resolveDockerImageName(INgApp<?> app) {
+    private String resolveDockerImageName(String appName) {
         if (dockerImageName != null && !dockerImageName.isBlank()) {
             return dockerImageName;
         }
-        String artifactId = project != null ? project.getArtifactId() : app.name();
+        String artifactId = project != null ? project.getArtifactId() : appName;
         String version = project != null ? project.getVersion() : "latest";
         return artifactId + ":" + version;
     }
@@ -1175,7 +1204,8 @@ public class AngularTypeScriptMojo extends AbstractMojo {
                         String line;
                         while ((line = reader.readLine()) != null) {
                             if (error) {
-                                getLog().error(line);
+                                // docker (BuildKit) reports its progress on stderr: the exit code says whether it failed
+                                getLog().warn(line);
                             } else {
                                 getLog().info(line);
                             }

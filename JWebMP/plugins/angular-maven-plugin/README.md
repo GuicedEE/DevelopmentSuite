@@ -16,14 +16,25 @@ It discovers `@NgApp` implementations on the project classpath, generates TypeSc
 
 | Goal | Default Phase | Description |
 |---|---|---|
-| `jwebmp-angular:build` | `process-classes` | Compiles TypeScript sources for every discovered `@NgApp`, optionally installs dependencies and runs the Angular build. |
+| `jwebmp-angular:build` | `install` | Compiles TypeScript sources for every discovered `@NgApp`, optionally installs dependencies, runs the Angular build and builds a Docker image. |
+| `jwebmp-angular:watch` | — (never bound) | Development loop: regenerates the TypeScript when Java sources or compiled classes change and runs `npm run watch`. Blocks until interrupted. See [Watch goal](#watch-goal). |
 | `jwebmp-angular:help` | — | Displays help information about the plugin and its parameters. |
+
+The `build` goal is bound to the `install` phase by default: it needs the compiled classes of the project and, with `classpathScope=packaged`, the packaged artifact, and it is also the phase in which the Angular production build and the Docker image make sense. To run it earlier (for example every time classes are compiled) give the execution a phase of its own:
+
+```xml
+<execution>
+  <phase>process-classes</phase>
+  <goals><goal>build</goal></goals>
+</execution>
+```
 
 ## Requirements
 
 * **Java 25+** (source and release level configured in the plugin POM)
 * **Maven 3.9.6+** (aligned with the `maven-plugin-api` version used)
 * The project must have the `com.jwebmp.plugins:angular` library on its classpath so that `@NgApp` implementations and the `TypeScriptCompiler` are available.
+* **The project must be a named JPMS module** (a `module-info.java` that `requires com.jwebmp.core.angular`). GuicedEE 2.7 only scans named modules and the compiler cannot discover the `@NgApp` and its components otherwise. See [JPMS Module-Layer Support](#jpms-module-layer-support).
 
 ## Quick Start
 
@@ -46,10 +57,10 @@ Add the plugin to your project's `<build>` section:
 
 This is the minimal configuration. With defaults the plugin will:
 
-1. Run during the `process-classes` phase.
-2. Build a project classloader from the **runtime** classpath scope.
-3. Attempt JPMS `ModuleLayer` resolution (falls back to a flat `URLClassLoader`).
-4. Discover all `@NgApp` implementations via classpath scanning.
+1. Run during the `install` phase (the default phase of the goal; bind it to another phase in the execution if you need it earlier).
+2. Assemble the project classpath from the **runtime** classpath scope.
+3. Resolve the project module and the framework jars into a JPMS `ModuleLayer` and run the compiler inside it.
+4. Discover all `@NgApp` implementations by scanning that layer.
 5. Invoke `TypeScriptCompiler.compileApp()` for each app (generates TypeScript sources, config files, `package.json`, `angular.json`, etc.).
 
 Dependency installation, toolchain provisioning, and the Angular production build are **disabled by default** and must be enabled explicitly.
@@ -181,12 +192,6 @@ Dependency installation, toolchain provisioning, and the Angular production buil
          Resolved relative to the project base directory. -->
     <!-- <nginxConfigFile>src/main/docker/nginx.conf</nginxConfigFile> -->
 
-    <!-- Enable JPMS ModuleLayer classloading (default: true).
-         When true and named/automatic modules are detected, the plugin builds a
-         ModuleLayer so that ServiceLoader/provider discovery works for providers
-         declared in module-info. Falls back to a flat URLClassLoader on failure. -->
-    <jpmsEnabled>true</jpmsEnabled>
-
     <!-- Restrict compilation to specific @NgApp implementation classes.
          When omitted, all @NgApp implementations are discovered automatically. -->
     <!--
@@ -197,6 +202,8 @@ Dependency installation, toolchain provisioning, and the Angular production buil
   </configuration>
 </plugin>
 ```
+
+The XML element names are the Java field names (`installDependencies`, `buildAngular`, `buildDockerImage`, ...); the command-line properties of the next table use the `jwebmp.angular.*` names.
 
 ## Configuration Parameters
 
@@ -229,7 +236,6 @@ Dependency installation, toolchain provisioning, and the Angular production buil
 | `nginxLetsEncryptStaging` | `jwebmp.angular.nginx.letsencrypt.staging` | `boolean` | `false` | Use the Let's Encrypt staging endpoint for testing. |
 | `nginxCustomEntries` | `jwebmp.angular.nginx.customEntries` | `List<String>` | *(none)* | Additional raw nginx directives injected into the primary server block. Each entry is written as-is. |
 | `nginxConfigFile` | `jwebmp.angular.nginx.configFile` | `String` | *(none)* | Path to an existing nginx configuration file used verbatim instead of generating one. Relative paths are resolved against the project base directory. |
-| `jpmsEnabled` | `jwebmp.angular.jpms.enabled` | `boolean` | `true` | Attempt JPMS `ModuleLayer` classloading. When modules are detected on the classpath, a `ModuleLayer` is built so `ServiceLoader` / provider discovery works for `module-info` declarations. Falls back to a flat `URLClassLoader` when no modules are found or initialisation fails. |
 | `appClasses` | `jwebmp.angular.apps` | `List<String>` | *(auto-discover)* | Fully qualified class names of `@NgApp` implementations to compile. When empty, all `@NgApp` classes are discovered via classpath scanning. |
 
 ## System / Command-Line Properties
@@ -237,7 +243,7 @@ Dependency installation, toolchain provisioning, and the Angular production buil
 Every configuration parameter can be set via `-D` on the command line:
 
 ```shell
-mvn process-classes \
+mvn install \
   -Djwebmp.angular.skip=false \
   -Djwebmp.angular.install=true \
   -Djwebmp.angular.install.force=true \
@@ -261,8 +267,7 @@ mvn process-classes \
   -Djwebmp.angular.nginx.configFile=src/main/docker/nginx.conf \
   -Djwebmp.angular.apps=com.example.App1,com.example.App2 \
   -Djwebmp.angular.outputDirectory=/path/to/output \
-  -Djwebmp.angular.classpathScope=compile \
-  -Djwebmp.angular.jpms.enabled=true
+  -Djwebmp.angular.classpathScope=compile
 ```
 
 ## Execution Lifecycle
@@ -341,27 +346,53 @@ The plugin requires **test-scoped** dependency resolution (`requiresDependencyRe
 
 ## JPMS Module-Layer Support
 
-When `jpmsEnabled` is `true` (the default), the plugin uses `java.lang.module.ModuleFinder` to detect named and automatic modules among the resolved classpath entries. If modules are found:
+GuicedEE 2.7 discovers `@NgApp` classes, components and services by scanning **named JPMS modules** (`ScanScope`); a flat classpath class loader has none, and the scan then fails with `No scan sources matched module names [...]`. Maven loads the plugin's own dependencies through a plain class realm, so the goals build the modules themselves:
 
-1. A `Configuration` is resolved against the boot layer.
-2. A single-loader `ModuleLayer` is created via `defineModulesWithOneLoader`.
-3. The resulting `ClassLoader` is set as the thread context classloader.
+1. The project's output directory (or packaged jar, with `classpathScope=packaged`) must be a named module (`module-info.class`). Its dependencies come from the selected classpath scope; the jars the plugin brings along (the framework) fill in what the project does not depend on. For a module name that is found more than once, the project wins over its dependencies and those win over the plugin.
+2. A `Configuration` is resolved against the boot layer (`requires` and service bindings, exactly like the module path of a normal launch) and a single-loader `ModuleLayer` is defined on top of it.
+3. The project module is registered with `IGuiceContext.registerModule(Module)`, which is how GuicedEE selects the modules it scans.
+4. The `TypeScriptCompiler` and the apps run **inside that layer**. They are different classes from the ones in the plugin's own class realm, so the plugin reaches them reflectively and never through a compile-time reference.
 
-This enables `ServiceLoader` and provider discovery for providers declared in `module-info.java` (rather than only `META-INF/services`), which matches the runtime behaviour of modular JWebMP applications.
+Two JVM wide system properties are adjusted while the layer is in use and put back afterwards: Maven's own `guice_custom_class_loading=CHILD` is cleared (otherwise the framework's Guice cannot define its classes in modules that merely *open* a package to it), and `log4j2.shutdownHookEnabled` is set to `false` unless you set it yourself (otherwise Log4j closes its appenders before GuicedEE has finished logging when Maven exits).
 
-If no modules are detected, or if `ModuleLayer` initialisation fails, the plugin logs a warning and falls back to a flat `URLClassLoader` transparently.
+When the project is **not** a named module there is nothing GuicedEE could scan. The plugin warns (`Project output ... has no module-info.class`), falls back to a flat `URLClassLoader` on top of the plugin class loader and fails with an explanation (`GuicedEE only scans named JPMS modules ...`) as soon as the compiler asks for the scan. Add a `module-info.java` to fix it:
 
-Disable with:
-
-```xml
-<jpmsEnabled>false</jpmsEnabled>
+```java
+open module com.example.app {
+    requires com.jwebmp.core.angular;
+    exports com.example.app;
+}
 ```
 
-or:
+There is no switch to turn the layer off. (An earlier version of this README documented a `jpmsEnabled` / `jwebmp.angular.jpms.enabled` parameter; it was removed from the goal together with the classpath-only loader that it fell back to, and it never applied to GuicedEE 2.7.)
 
-```shell
--Djwebmp.angular.jpms.enabled=false
-```
+The GuicedEE context that the compiler starts also starts the web server of the application (default port 8080) for the time of the build unless the app disables it (`HTTP_ENABLED=false` through `@EnvironmentProperty` or the environment), and the framework writes `logs/system.log` relative to the directory Maven runs in.
+
+## Watch goal
+
+`mvn jwebmp-angular:watch` runs the development loop and blocks until it is interrupted (Ctrl+C):
+
+1. Regenerates the TypeScript once (the same module-layer run as `build`).
+2. Starts `npm run watch` in the generated app directory of every app.
+3. Watches the source roots and resource directories; a change triggers `mvn compile` (see below), then the TypeScript is regenerated in a fresh module layer.
+4. Watches the output directory for new `.class` files, which regenerates the TypeScript as well.
+
+| Parameter | Property | Default | Description |
+|---|---|---|---|
+| `skip` | `jwebmp.angular.skip` | `false` | Skip the goal. |
+| `outputDirectory`, `classpathScope`, `appClasses` | `jwebmp.angular.outputDirectory`, `.classpathScope`, `.apps` | as `build` | Same meaning as for the `build` goal (`packaged` is not supported by the watch goal: it uses the runtime scope). |
+| `pollIntervalMs` | `jwebmp.angular.watch.pollInterval` | `2000` | Poll interval of the file watchers (ms). |
+| `npmWatchScript` | `jwebmp.angular.watch.npmScript` | `watch` | The npm script to run in the app directory. |
+| `debounceMs` | `jwebmp.angular.watch.debounce` | `500` | Time to let an IDE finish writing several files (ms). |
+| `cooldownMs` | `jwebmp.angular.watch.cooldown` | `5000` | Class changes are ignored for this long after a generation (prevents generate / rebuild loops). |
+| `compileCooldownMs` | `jwebmp.angular.watch.compileCooldown` | `3000` | Source changes are ignored for this long after a compile. |
+| `watchSources` | `jwebmp.angular.watch.sources` | `true` | Watch the source roots and trigger a compile. |
+| `additionalSourceDirectories` | `jwebmp.angular.watch.sourceDirectories` | *(none)* | More directories to watch (relative to the project base directory). |
+| `sourceExtensions` | `jwebmp.angular.watch.sourceExtensions` | `java` | Extensions in source roots that trigger a compile; any file in a resource directory does. |
+| `compileGoals` | `jwebmp.angular.watch.compileGoals` | `compile` | Goals of the Maven run that recompiles. |
+| `compileArgs` | `jwebmp.angular.watch.compileArgs` | *(none)* | Extra arguments for that Maven run. |
+
+The recompile uses the **Maven wrapper of the project** when there is one (`mvnw`, or `mvnw.cmd` on Windows, in the project directory or the closest parent directory; on a POSIX system the script has to be executable). Without a wrapper it uses a `mvn` launcher (`mvn.cmd` on Windows) found the same way in an enclosing directory, and finally `mvn` from the `PATH`. The child run is pointed at the module's `pom.xml` (`-f`), gets `-Djwebmp.angular.skip=true` (no recursion) and is stopped after five minutes.
 
 ## Docker Image Generation
 
@@ -369,8 +400,8 @@ When `buildDockerImage` is `true`, the plugin produces an OCI container image fo
 
 ### How it works
 
-1. **Dockerfile resolution** — If `dockerfilePath` points to an existing file, that file is used. Otherwise the plugin auto-generates a `Dockerfile` and `nginx.conf` inside the app output directory (existing files are never overwritten).
-2. **Build output validation** — The plugin verifies that `dist/jwebmp/browser/` exists under the app directory. If missing, the build fails with a clear error.
+1. **Dockerfile resolution** — If `dockerfilePath` points to an existing file, that file is used. Otherwise the plugin auto-generates a `Dockerfile` and `nginx.conf` inside the app output directory. A file you wrote yourself is never overwritten: only files whose first line carries the `Generated by jwebmp-angular:build` marker are regenerated.
+2. **Build output validation** — The plugin looks for the Angular browser output (the `outputPath` of `angular.json`, then `dist/jwebmp/browser/` and a few conventional locations) under the app directory. If there is no `index.html` to be found, the build fails with a clear error.
 3. **Image build** — `docker build` is executed with the app directory as the build context. The image is tagged with the resolved `dockerImageName`.
 
 ### Generated Dockerfile
@@ -711,8 +742,17 @@ All transitive versions are managed by the `guiced.net:bom` (imported in `<depen
 ### Skip via command line
 
 ```shell
-mvn package -Djwebmp.angular.skip=true
+mvn install -Djwebmp.angular.skip=true
 ```
+
+## Verifying the plugin end to end by hand
+
+There is deliberately no `maven-invoker-plugin` integration test: the invoker plugin and its dependencies are not available from an offline local repository, so such a test cannot be deterministic in an offline build. The unit tests (`mvn test`) cover the module layer (`AngularRuntimeTest`, which builds real JPMS modules and runs the real `TypeScriptCompiler`) and the goals' helpers. To check a real Maven run, use a throw-away project:
+
+1. `mvn install` this plugin (and have `com.jwebmp.plugins:angular` and the GuicedEE snapshot installed).
+2. Create a project with `module-info.java` (`open module demo.it { requires com.jwebmp.core.angular; exports demo; }`), one `@NgApp` class with a `bootComponent`, and a `@NgComponent` class; depend on `com.jwebmp.plugins:angular` and `guiced.net:inject`, import the GuicedEE and JWebMP BOMs, and add this plugin without configuration.
+3. Run `mvn -DHTTP_ENABLED=false install` (or `process-classes`). Expect `Using JPMS module layer for the Angular TypeScript build (project module 'demo.it', ...)` and the framework line `Serving Angular TS for defined @NgApp ...`, then the generated TypeScript below `target/webroot/<app>`.
+4. Add `-Djwebmp.angular.install=true` / `-Djwebmp.angular.build=true` / `-Djwebmp.angular.docker=true` (and `-Djwebmp.angular.ensureToolchain=true`) to exercise npm, the Angular CLI and Docker; each of these needs the tool on the machine (network for npm, a running daemon for Docker) and fails with its own message when it is missing.
 
 ## Troubleshooting
 
@@ -720,9 +760,11 @@ mvn package -Djwebmp.angular.skip=true
 |---|---|---|
 | `No @NgApp implementations found; skipping TypeScript build.` | No `@NgApp`-annotated classes on the resolved classpath. | Ensure your app module is a dependency and the correct `classpathScope` is set. |
 | `Packaged artifact not found.` | `classpathScope=packaged` but the `package` phase has not run. | Bind the goal to the `package` phase or later, or switch to `runtime`/`compile` scope. |
-| `Failed to initialize JPMS ModuleLayer` | Module resolution conflict (split packages, missing requires). | Check the warning message; fix module descriptors or set `jpmsEnabled=false` to fall back. |
+| `Unable to resolve the JPMS module layer for project module '...'` | The project module `requires` a module that is not on the resolved classpath, or two modules contain the same package. | Read the module named in the message; add the dependency to the project (or fix the module descriptors). |
+| `Project output ... has no module-info.class` / `GuicedEE only scans named JPMS modules ...` / `No scan sources matched module names [...]` | The project is not a named module, so GuicedEE 2.7 has nothing it can scan. | Add a `module-info.java` that `requires com.jwebmp.core.angular`, and make sure the classes are compiled before the goal runs (the default `install` phase is late enough; for an earlier phase use `process-classes`). |
+| `IllegalAccessError ... FastClassByGuice ...` in the log | `guice_custom_class_loading=CHILD` reached the framework's Guice from the Maven JVM. | The plugin clears it itself; if you still see it, check `MAVEN_OPTS` / `.mvn/jvm.config` for the property. |
 | `Configured app class does not implement INgApp` | The class listed in `<appClasses>` exists but does not implement `INgApp<?>`. | Verify the class implements `INgApp` and is annotated with `@NgApp`. |
 | Dependency installation fails on the current OS | `DependencyManager.isOsSupported()` returned `false`. | Check the log for the unsupported OS name; run npm manually or on a supported platform. |
-| `Angular build output not found at …` | `buildDockerImage=true` but the `dist/jwebmp/browser/` directory does not exist. | Enable `buildAngular=true` so the Angular build runs before the Docker step, or verify a previous build populated the dist directory. |
+| `Angular build output not found under …` | `buildDockerImage=true` but no Angular browser output with an `index.html` exists under the app directory. | Enable `buildAngular=true` so the Angular build runs before the Docker step, or verify a previous build populated the dist directory. |
 | `Docker build failed with exit code …` | The `docker build` command returned a non-zero exit code. | Check the build output above the error. Common causes: Docker daemon not running, Dockerfile syntax error, or network issues pulling the base image. |
 | `Could not resolve or generate a Dockerfile` | The plugin could not write a Dockerfile to the app output directory. | Verify the output directory is writable and disk space is available. |

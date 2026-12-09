@@ -178,4 +178,67 @@ class AngularWatchMojoTest {
         Path launcher = Files.writeString(base.resolve("a/" + name), "");
         assertEquals(launcher.toFile().getAbsolutePath(), call(mojo, "resolveMavenCommand", nested));
     }
+
+    @Test
+    void theWrapperOfTheProjectIsPreferredOverAMavenLauncherInTheSameDirectory() throws Exception {
+        File dir = Files.createDirectories(base.resolve("project")).toFile();
+        Files.writeString(base.resolve("project/mvn.cmd"), "");
+        Path wrapper = Files.writeString(base.resolve("project/mvnw.cmd"), "");
+
+        assertEquals(wrapper.toFile().getAbsolutePath(), AngularWatchMojo.resolveMavenCommand(dir, true));
+    }
+
+    @Test
+    void theWrapperIsFoundInAParentDirectoryAndBeatsAMavenLauncherThatIsCloser() throws Exception {
+        File nested = Files.createDirectories(base.resolve("repo/module/deeper")).toFile();
+        Files.writeString(base.resolve("repo/module/mvn.cmd"), "");
+        Path wrapper = Files.writeString(base.resolve("repo/mvnw.cmd"), "");
+
+        assertEquals(wrapper.toFile().getAbsolutePath(), AngularWatchMojo.resolveMavenCommand(nested, true));
+    }
+
+    @Test
+    void withoutAWrapperAMavenLauncherInAnEnclosingDirectoryIsUsed() throws Exception {
+        File nested = Files.createDirectories(base.resolve("a/b")).toFile();
+        Path launcher = Files.writeString(base.resolve("a/mvn.cmd"), "");
+
+        assertEquals(launcher.toFile().getAbsolutePath(), AngularWatchMojo.resolveMavenCommand(nested, true));
+    }
+
+    @Test
+    void withNeitherTheBareLauncherNameIsLeftToThePath() throws Exception {
+        File nested = Files.createDirectories(base.resolve("lonely/dir")).toFile();
+        // the lookup would find a launcher in a parent of the temp directory before it falls back
+        org.junit.jupiter.api.Assumptions.assumeTrue(
+                AngularWatchMojo.resolveMavenCommand(nested, true).equals("mvn.cmd")
+                        && AngularWatchMojo.resolveMavenCommand(nested, false).equals("mvn"),
+                "a Maven launcher exists above " + base);
+
+        assertEquals("mvn.cmd", AngularWatchMojo.resolveMavenCommand(nested, true));
+        assertEquals("mvn", AngularWatchMojo.resolveMavenCommand(nested, false));
+    }
+
+    @Test
+    void theNamesOfTheWrapperAndTheLauncherFollowThePlatform() throws Exception {
+        File dir = Files.createDirectories(base.resolve("names")).toFile();
+        Path windowsWrapper = Files.writeString(base.resolve("names/mvnw.cmd"), "");
+        Path posixWrapper = Files.writeString(base.resolve("names/mvnw"), "");
+        posixWrapper.toFile().setExecutable(true);
+
+        assertEquals(windowsWrapper.toFile().getAbsolutePath(), AngularWatchMojo.resolveMavenCommand(dir, true));
+        org.junit.jupiter.api.Assumptions.assumeTrue(posixWrapper.toFile().canExecute(), "no execute bit on this file system");
+        assertEquals(posixWrapper.toFile().getAbsolutePath(), AngularWatchMojo.resolveMavenCommand(dir, false));
+    }
+
+    @Test
+    void aWrapperThatCannotBeExecutedOnAPosixSystemIsSkipped() throws Exception {
+        File dir = Files.createDirectories(base.resolve("noexec")).toFile();
+        Path wrapper = Files.writeString(base.resolve("noexec/mvnw"), "");
+        wrapper.toFile().setExecutable(false);
+        org.junit.jupiter.api.Assumptions.assumeFalse(wrapper.toFile().canExecute(), "this file system has no execute bit");
+
+        String resolved = AngularWatchMojo.resolveMavenCommand(dir, false);
+
+        assertNotEquals(wrapper.toFile().getAbsolutePath(), resolved);
+    }
 }
