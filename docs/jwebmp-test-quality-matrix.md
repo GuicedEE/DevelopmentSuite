@@ -49,7 +49,6 @@ Plugin counts are the executed tests of each module. The status is the board sta
 | plus-as-tab | #196 | `c615c72` | 8 | Done |
 | prettify | #194 | `90ce6c4` | 34 | In Review |
 | prism | #173 | `c30898b` | 24 | Done |
-| quick-forms | `7a991c5` | 6 | `@EmailField` omitted Angular's `email` validator attribute, so a malformed address left the form valid and the submit button enabled (the template is compiled with Angular's JIT compiler in Chrome) |
 | quick-forms | #269 | `7a991c5` | 35 | Done |
 | quick-forms-annotations | #270 | `a058416` | 8 | Done |
 | session-storage | #198 | `672857f` | 28 | In Review |
@@ -95,6 +94,7 @@ The reactor run after these changes: 3,294 tests, 0 failures, 0 errors, 5 skippe
 | plus-as-tab | `58f11b1` | 14 | Description wrongly claimed the key clicks or submits |
 | prettify | `16acfa6` | 14 | Chrome turns the `<?prettify?>` processing instruction into a node, breaking highlighting; non-core language handlers were not loaded |
 | prism | `1ccaaab` | 15 | none found (registers no Prism loading; reported) |
+| quick-forms | `7a991c5` | 6 | `@EmailField` omitted Angular's `email` validator attribute, so a malformed address left the form valid and the submit button enabled (the template is compiled with Angular's JIT compiler in Chrome) |
 | skycons | `0867c0b` | 6 | A per-icon colour was ignored; every icon drew in the default colour |
 | toastr | `4b4fbd7` | 11 | Numeric options were emitted as strings (jQuery fell back to 400 ms); jquery dependency missing |
 | waves-effect | `cf3dccf` | 12 | A blank or null selector threw and stopped the page script |
