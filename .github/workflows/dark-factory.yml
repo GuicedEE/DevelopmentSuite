@@ -24,6 +24,22 @@ on:
         description: "Position in a chain of self-dispatched runs. The factory sets it on a successor run; leave it at 1 for a manual run."
         type: string
         default: "1"
+      verify:
+        description: "Qualification only: run the independent verifier on issues that reach In Review."
+        type: boolean
+        default: false
+      check-command:
+        description: "Qualification only: command run in a fresh clone of the default branch after an issue reaches In Review (POSIX quoting, no shell). Empty disables it."
+        type: string
+        default: ""
+      repair-attempts:
+        description: "Maximum repair attempts after a failed check or verification."
+        type: number
+        default: 2
+      resume-interrupted:
+        description: "Start an interrupted In Progress run again as the next attempt."
+        type: boolean
+        default: false
 
 # Least privilege for the calling workflow. The reusable workflow asks the GitHub App for its own token.
 # actions: write is held only by the reusable workflow's `successor` job, which dispatches the next run of this workflow
@@ -41,11 +57,11 @@ jobs:
     if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'dark-factory')
     # The reusable workflow holds the single concurrency group for the board. Do not add a `concurrency:` here: a caller
     # and a called workflow that share a group name deadlock.
-    uses: GuicedEE/DarkFactory/.github/workflows/drive-board.yml@1786a243679c91d7b9e94a0c26f283b1a8a45623
+    uses: GuicedEE/DarkFactory/.github/workflows/drive-board.yml@83dc99236ab314afa962c99a928df2c3cb0836a1
     with:
       board: 13
       board-owner: GuicedEE
-      darkfactory-ref: 75c00f6eddc63923093a28737d3b7e4f24150dca
+      darkfactory-ref: 83dc99236ab314afa962c99a928df2c3cb0836a1
       routing-policy: factory/routing.json
       plan: factory/plan.json
       # A scheduled run and an issue event are real runs; only a manual dispatch can be a dry run.
@@ -53,6 +69,11 @@ jobs:
       # Where it runs (docs/actions.md#choosing-the-runner). auto: an online self-hosted runner that carries runner-labels,
       # else GitHub-hosted. self-hosted: always runner-labels, never falls back. hosted: always ubuntu-latest.
       runner-mode: ${{ github.event_name == 'workflow_dispatch' && inputs.runner-mode || 'auto' }}
+      # Manual runs only: the qualification options of DevelopmentSuite#307. A scheduled run uses the defaults.
+      verify: ${{ github.event_name == 'workflow_dispatch' && inputs.verify }}
+      check-command: ${{ github.event_name == 'workflow_dispatch' && inputs.check-command || '' }}
+      repair-attempts: ${{ github.event_name == 'workflow_dispatch' && inputs.repair-attempts || 2 }}
+      resume-interrupted: ${{ github.event_name == 'workflow_dispatch' && inputs.resume-interrupted }}
       # Preferred self-hosted labels. Leave as [] to use the DARK_FACTORY_RUNNER_LABELS variable, or GitHub-hosted only.
       runner-labels: '[]'
       # assume-online: true   # use runner-labels when the runner list cannot be read, instead of falling back to hosted
