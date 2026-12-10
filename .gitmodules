@@ -366,10 +366,6 @@
 	path = JWebMP/plugins/material-design-icons
 	url = https://github.com/JWebMP/MaterialDesignIcons.git
 	branch = master
-[submodule "JWebMP/plugins/c3"]
-	path = JWebMP/plugins/c3
-	url = https://github.com/JWebMP/C3.git
-	branch = master
 [submodule "JWebMP/plugins/d3"]
 	path = JWebMP/plugins/d3
 	url = https://github.com/JWebMP/D3.git

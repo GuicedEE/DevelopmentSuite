@@ -114,7 +114,7 @@ class CycleTest(unittest.TestCase):
     def test_plugin_inventory_comes_from_tracked_plugin_gitlinks(self):
         repositories = cycle.source_repositories()
         self.assertEqual(repositories["jwebmp/prism"], "JWebMP/Prism")
-        self.assertEqual(repositories["gedmarc/angularfileupload"], "GedMarc/AngularFileUpload")
+        self.assertEqual(repositories["jwebmp/angularfileupload"], "JWebMP/AngularFileUpload")
         self.assertEqual(repositories["guicedee/developmentsuite"], "GuicedEE/DevelopmentSuite")
         self.assertNotIn("jwebmp/core", repositories)
         self.assertNotIn("entity-assist/entityassistreactive", repositories)
@@ -122,12 +122,12 @@ class CycleTest(unittest.TestCase):
     def test_source_pin_must_match_the_remote_default_head(self):
         revision = "4" * 40
         with patch.object(cycle, "git", return_value=f"{revision}\tHEAD\n".encode()) as git:
-            self.assertTrue(cycle.current_source("GedMarc/AngularFileUpload", revision))
-            self.assertFalse(cycle.current_source("GedMarc/AngularFileUpload", "5" * 40))
+            self.assertTrue(cycle.current_source("JWebMP/AngularFileUpload", revision))
+            self.assertFalse(cycle.current_source("JWebMP/AngularFileUpload", "5" * 40))
         git.assert_called_with(cycle.PROFILE, "ls-remote", "--exit-code",
-                               "https://github.com/GedMarc/AngularFileUpload.git", "HEAD")
+                               "https://github.com/JWebMP/AngularFileUpload.git", "HEAD")
         with patch.object(cycle, "git", return_value=f"{revision}\trefs/heads/master\n".encode()):
-            self.assertFalse(cycle.current_source("GedMarc/AngularFileUpload", revision))
+            self.assertFalse(cycle.current_source("JWebMP/AngularFileUpload", revision))
 
     def test_turn_evidence_requires_expected_workspace_model_and_completion(self):
         with TemporaryDirectory() as directory:
