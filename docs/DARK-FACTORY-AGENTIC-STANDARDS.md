@@ -1,16 +1,17 @@
 # GuicedEE Dark Factory delivery protocol
 
-A fully labelled GitHub issue is the specification. One subagent works each **Ready** issue in an isolated clone of the owning repository, pushes the result directly to the default branch, records the evidence as a comment on the issue and moves the board status. The maintainer accepts the result. The only checkpoints on the default path are the protected actions listed below. Pull requests, routine approvals and claim leases are not part of it.
+A fully labelled GitHub issue is the specification. One subagent works each **Ready** issue in an isolated clone of the owning repository. The subagent records evidence on the issue and reports the board status. The subagent or its executor delivers the result directly to the default branch under the repository's push rules. The maintainer accepts the result. GitHub Actions is the default runtime for adopting repositories. See [DarkFactory's Actions guide](https://github.com/GuicedEE/DarkFactory/blob/master/docs/actions.md).
 
-This is the delivery path that boards [7 (Guiced MicroProfile TCK)](https://github.com/orgs/GuicedEE/projects/7) and [10 (Lifecycle: Destroy and Re-initialize)](https://github.com/orgs/GuicedEE/projects/10) already used. Each step below was exercised there. Project [13](https://github.com/orgs/GuicedEE/projects/13) tracks the factory design and qualification work and follows the same protocol. [AGENTS.md](https://agents.md/) · [Agent Skills specification](https://agentskills.io/specification) · [GuicedEE AI Rules](https://github.com/GuicedEE/ai-rules/tree/cb92b041980a3007b5310a28bd6f6646b5a903b5) · [Protocol work item](https://github.com/GuicedEE/DevelopmentSuite/issues/286)
+Boards [7 (Guiced MicroProfile TCK)](https://github.com/orgs/GuicedEE/projects/7) and [10 (Lifecycle: Destroy and Re-initialize)](https://github.com/orgs/GuicedEE/projects/10) exercised the direct-push delivery path. Project [13](https://github.com/orgs/GuicedEE/projects/13) tracks the factory design and qualification work, including orchestrated delivery. [AGENTS.md](https://agents.md/) · [Agent Skills specification](https://agentskills.io/specification) · [GuicedEE AI Rules](https://github.com/GuicedEE/ai-rules/tree/cb92b041980a3007b5310a28bd6f6646b5a903b5) · [Protocol work item](https://github.com/GuicedEE/DevelopmentSuite/issues/286)
 
 ## Roles
 
 | Actor | Responsibility |
 | --- | --- |
 | Maintainer | Writes the issue, applies its labels and board fields, links native prerequisites, sets **Ready**, accepts the evidence and sets **Done**. Owns every protected action. |
-| Subagent | Works exactly one Ready issue in an isolated clone. Moves the status to **In Progress**, **In Review** or **Blocked**, pushes to the default branch, ticks satisfied acceptance items and posts the evidence comment. Never sets **Done** and never closes the issue. |
-| Scheduler (optional) | Starts subagents for Ready issues. It adds no checkpoint. See [Symphony as an optional scheduler](#symphony-as-an-optional-scheduler). |
+| Orchestrator | Evaluates prerequisites, promotes eligible **Blocked** issues to **Ready**, records run markers and starts subagents. Sets **In Progress** when it dispatches a run. |
+| Subagent | Works exactly one Ready issue in an isolated clone. Delivers directly if the brief assigns the push to the subagent. Ticks satisfied acceptance items, posts the evidence comment and sets **In Review** or **Blocked**. The maintainer owns **Done** and issue closure. |
+| Executor | Runs the subagent, reports provider token usage when available and delivers the files if the brief assigns the push to the executor. |
 
 ## The issue is the specification
 
@@ -39,14 +40,18 @@ Backlog -> Ready -> In Progress -> In Review -> Done
 | Status | Set by | Meaning |
 | --- | --- | --- |
 | Backlog | Maintainer | Not yet specified or not yet scheduled. |
-| Ready | Maintainer | The issue is fully labelled and its prerequisites are closed. A subagent may start it. |
-| In Progress | Agent, at start | One agent is working the issue. A second agent does not start an issue that is already In Progress. |
-| In Review | Agent, after pushing | The work is on the default branch and the evidence comment is posted. The maintainer reviews it. |
+| Ready | Maintainer or orchestrator | The issue is fully labelled and its prerequisites are satisfied for scheduling. A subagent may start it. |
+| In Progress | Orchestrator or agent, at start | One agent is working the issue. A second agent does not start an issue that is already In Progress. |
+| In Review | Agent | The evidence comment is posted and the agent has finished its checks. If the executor handles the push, delivery follows the agent's report. The maintainer reviews the delivered work. |
 | Done | Maintainer | The maintainer accepted the evidence. The issue is closed. |
-| Blocked | Agent | An unmet prerequisite, a failed check or a protected action stops the work. The comment says which. |
+| Blocked | Agent or orchestrator | An unmet prerequisite, a failed check or a protected action stops the work. The comment says which. |
 | No Action | Maintainer | The item is out of scope. No agent works it. |
 
-Blocked is a stop, not a failure to report. The agent leaves the repository clean, comments on the issue with the blocker, and, when the cause is a missing input or an unresolved required case, records it on a linked blocking issue (as the board 7 handoff text requires). A native blocked-by link whose prerequisite later closes lets the maintainer return the issue to **Ready**.
+For scheduling, an issue in **In Review** satisfies a dependency by default. With `--strict-done`, dependants wait until the prerequisite is **Done** or the issue is closed. Maintainer acceptance is recorded separately as **Done**. See [DarkFactory's orchestrator pass](https://github.com/GuicedEE/DarkFactory/blob/master/docs/orchestrate.md#one-pass-a-slice).
+
+The orchestrator promotes a **Blocked** issue to **Ready** and posts a comment when the issue has at least one native blocker, all its native blockers are now satisfied under the current scheduling rule, and it has never carried a run marker. **Backlog** stays under maintainer control. A run marker or the absence of native blockers leaves a **Blocked** issue for the maintainer to return to **Ready**.
+
+When work stops, the agent comments on the issue with the blocker. For a missing input or unresolved required case, it also records the cause on a linked blocking issue, as the board 7 handoff requires.
 
 ## Steps
 
@@ -55,26 +60,28 @@ Each step names its actor, the field or label it changes and the evidence it rec
 | # | Actor | Step | Changes | Evidence recorded |
 | --- | --- | --- | --- | --- |
 | 1 | Maintainer | Write the issue from the template, apply labels, link native blocked-by prerequisites, set board fields. | Issue body, labels, dependencies, Priority, Workstream, Estimate. Status **Backlog**. | The issue body is the specification. |
-| 2 | Maintainer | Confirm the prerequisites are closed and set **Ready**. | Status **Backlog** to **Ready**. | The board status. |
-| 3 | Agent | Read the issue, its native prerequisites and the `AGENTS.md` of the owning repository. If a prerequisite is open, an input is missing or the body is incomplete, stop at **Blocked**. | None, or Status to **Blocked**. | On a stop, a comment naming the missing prerequisite or input. |
-| 4 | Agent | Start. Find the board item and set the status. | Status **Ready** to **In Progress**. | The board status. |
+| 2 | Maintainer or orchestrator | Confirm prerequisites are satisfied under the scheduling rule. The maintainer sets **Ready** from **Backlog** or returns a blocked issue to **Ready**. The orchestrator promotes eligible blocked issues. | Status **Backlog** or **Blocked** to **Ready**. | The board status and, for automatic promotion, a comment. |
+| 3 | Agent | Read the issue, its native prerequisites and the `AGENTS.md` of the owning repository. If a prerequisite is unsatisfied under the scheduling rule, an input is missing or the body is incomplete, stop at **Blocked**. | None, or Status to **Blocked**. | On a stop, a comment naming the unsatisfied prerequisite or missing input. |
+| 4 | Orchestrator or agent | Start. For an orchestrated dispatch, the orchestrator posts the run marker and updates the status before the subagent starts. | Status **Ready** to **In Progress**. | The board status and orchestrated run marker. |
 | 5 | Agent | Work in an isolated clone or worktree of the owning repository, never in the maintainer's checkout. Edit only the paths the scope names. Install selected skills when the scope needs them. | Files in the clone. | The commands run and their actual results, kept for step 9. |
 | 6 | Agent | Verify locally against the acceptance items. A failed check stops the work. | None, or Status to **Blocked**. | Exact commands, revisions, test counts, failures and skips. |
-| 7 | Agent | Commit with a clear message, run `git pull --rebase origin <default branch>`, then `git push origin HEAD:<default branch>`. Retry after rebasing if a concurrent push races. Never force-push. Do not open a pull request. If branch protection rejects the push, stop at **Blocked** and do not work around it. | The default branch of the owning repository. | The commit SHA. |
-| 8 | Agent | Verify the pushed file or commit on the remote default branch. | None. | The remote revision that was read back. |
-| 9 | Agent | Tick the acceptance checkboxes that are satisfied, leave the others unticked, and post the evidence comment. | Issue body checkboxes. Status **In Progress** to **In Review**. | The evidence comment, below. |
+| 7 | Agent or executor | Commit with a clear message, run `git pull --rebase origin <default branch>`, then `git push origin HEAD:<default branch>`. Retry after rebasing if a concurrent push races. Never force-push. Follow the issue's delivery rule. If branch protection rejects the push, stop at **Blocked**. | The default branch of the owning repository. | The commit SHA. |
+| 8 | Agent or executor | Verify the pushed file or commit on the remote default branch. | None. | The remote revision that was read back. |
+| 9 | Agent | Tick satisfied acceptance items and post the evidence comment. When the executor handles delivery, the agent reports and exits first, leaving the edits uncommitted. The executor then performs steps 7 and 8, and the orchestrator records the delivery or sets **Blocked** if delivery fails. | Issue body checkboxes. Status **In Progress** to **In Review** when ready for review. | The evidence comment and the orchestrator's delivery record, when applicable. |
 | 10 | Maintainer | Review the comment against the acceptance items and accept. | Status **In Review** to **Done**. Closes the issue. | The accepted state of the board and issue. |
 
 ### Evidence comment
 
 The evidence is a comment on the issue, so it lives with the specification. Every comment records:
 
-- the commit SHA or SHAs, the repository and the base revision;
+- the repository, base revision and commit SHA or SHAs when available. For executor delivery, list the changed files and say that the SHA is pending;
 - the exact commands run and their actual results (counts of tests run, failed and skipped, and the artifacts and hashes where they matter);
 - how each acceptance item was met, or that it was not;
 - which results are local and which are hosted CI, with the run link for CI;
 - limitations, exclusions and anything not covered, stated as gaps and never as passes;
 - for a protected action or a stop, the status set and the reason.
+
+Executors report provider token usage when available. The headless Claude executor records reported input, output, cache creation and cache read counts in `details.usage` on the `executor_finished` event for the run ledger. The ledger reports missing usage as `unavailable`. See [DarkFactory #8](https://github.com/GuicedEE/DarkFactory/issues/8).
 
 The board 10 issues show this form. For example, [DevelopmentSuite #63](https://github.com/GuicedEE/DevelopmentSuite/issues/63) records the source revisions, the commands, the artifact hashes, the local results, and then the hosted CI run with its one rerun, and states which cases remain outside the matrix. [GuicedInjection #7](https://github.com/GuicedEE/GuicedInjection/issues/7) records the module revision, the verify command with its counts, and the cases not covered. A parent issue closes out its sub-issues with a comment that links their evidence and lists the recorded exclusions. The detailed brief and the evidence contract are owned by [#290](https://github.com/GuicedEE/DevelopmentSuite/issues/290) and are not repeated here.
 
@@ -141,7 +148,7 @@ Symphony can schedule Ready issues and start Codex App Server for them. It is a 
 
 The current Symphony evidence covers two exact-item dispatches on project #11. The receipt fixture returned its expected value. The real-card run produced an ownership note that the operator reviewed and published. The post-merge reader returned 152 items over four pages. These runs used Symphony `be10a1b79df723d6d7612b5651c8522704dafb2e`, Elixir 1.19.5, OTP 28 and Codex App Server 0.172.0 in a local Linux container. Those runs used the earlier pull-request path, so they do not qualify unattended direct-push delivery. [Pilot and reproducible commands](../tools/symphony/README.md) · [Qualification evidence](https://github.com/GuicedEE/DevelopmentSuite/issues/287) · [Merged real-card evidence](https://github.com/GuicedEE/DevelopmentSuite/pull/285)
 
-[GUICED-AGENT-WORKFLOW.md](GUICED-AGENT-WORKFLOW.md) describes the earlier GitHub Actions pickup worker, which uses `agent-ready` and a pull request lifecycle. It is the legacy path for repositories that still require pull requests and is not the default.
+[GUICED-AGENT-WORKFLOW.md](GUICED-AGENT-WORKFLOW.md) describes the default Actions runtime for Dark Factory, the DevelopmentSuite App bypass and the earlier pickup worker with its pull request lifecycle.
 
 ## Factory issue body template
 
@@ -189,7 +196,7 @@ The protocol is qualified by observation, not by this document. Each row needs i
 | Check | Required observation |
 | --- | --- |
 | Skills in the clone | A pinned APM install and a frozen replay produce the selected Codex skills and the same lockfile. A changed or missing lock stops the run at **Blocked**. |
-| Start and prerequisites | A Ready issue is started once. An issue with an open native prerequisite, a missing input or an incomplete body starts no work and is set to **Blocked** with the reason. |
+| Start and prerequisites | A Ready issue is started once. An issue with an unsatisfied native prerequisite, a missing input or an incomplete body does not start. The board or run report records why. A never-run **Blocked** issue with native blockers is promoted when all of them are satisfied under the selected scheduling rule. |
 | Delivery | The commit on the default branch matches the one the evidence names. A rejected push leaves the issue **Blocked** with no pull request opened. |
 | Behaviour | Every acceptance item is observed by command or inspection. A missing fixture is recorded as a gap or as **Blocked**. |
 | Protected actions | A release, publication, deployment, deletion or secrets step is not performed and the issue is set to **Blocked**. |

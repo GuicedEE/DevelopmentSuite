@@ -4,14 +4,16 @@ This document states where a factory subagent may push straight to a default bra
 
 ## 1. Verified push authority
 
-Scope: every repository named on org GuicedEE projects 7, 10, 11, 13 and 14, plus DevelopmentSuite. That is 42 repositories. Checked on 2026-12-10 as account `GedMarc` (user id 5367513), which has `admin` and `push` on all of them.
+The table covers every repository in the original inventory of GuicedEE projects 7, 10, 11, 13 and 14, plus DevelopmentSuite and DarkFactory. The original 42 entries were checked on 2026-12-10 as `GedMarc` (user id 5367513) with `admin` and `push` access. The DarkFactory entry and the DevelopmentSuite App bypass reflect the qualification checks and maintainer decision on the same date.
+
+GitHub Actions is the default Dark Factory runtime for adopting repositories. GitHub issues drive the work. The factory acts through its installed GitHub App and delivers to the default branch where repository rules and the issue authorize direct push. See [DarkFactory's Actions guide](https://github.com/GuicedEE/DarkFactory/blob/master/docs/actions.md).
 
 Push modes:
 
-- **Direct push**: no rule or classic protection on the default branch requires a pull request or checks. A push is accepted.
-- **PR required (operator bypass)**: a rule requires a pull request, but the operator account `GedMarc` is allowed to bypass it. The API shows the rule, not whether a given push will go through, so a direct push here relies on the operator's bypass. An agent uses it only where the maintainer has designated direct push (DevelopmentSuite, per the board 13 protocol); for BOM and JWebMP/Core the maintainer must say so on the issue first. If the push is rejected, follow the stop behaviour in section 2.
+- **Direct push** means the observed branch rules and classic protection allow an actor with push access to deliver without a pull request or required checks.
+- **PR required (operator bypass)** means the operator account `GedMarc` can bypass the pull request requirement when the maintainer authorizes direct push on the issue. On DevelopmentSuite the `guiced-agent-automation` App can also use the bypass described below. Follow section 2 if a push is rejected.
 - **Read-only (archived)**: the repository is archived; no push is possible.
-- **Unverified**: the API could not answer (for example 403 or 404 for lack of permission). No repository was unverified in this check.
+- **Unverified** means the available API responses do not establish the branch's push mode.
 
 | Repository | Default branch | Observed protection | Push mode | Date checked |
 |---|---|---|---|---|
@@ -19,7 +21,8 @@ Push modes:
 | Entity-Assist/Website | master | No classic protection (404); no rulesets; no rules on branch | Direct push | 2026-12-10 |
 | GedMarc/JWebMP-Vue | master | No classic protection (404); no rulesets; no rules on branch | Direct push | 2026-12-10 |
 | GuicedEE/BOM | master | Classic protection: 1 approving review; no required checks; enforce_admins=false; force-push and deletion blocked. No rulesets | PR required (operator bypass) | 2026-12-10 |
-| GuicedEE/DevelopmentSuite | master | Rulesets active: 28472905 (1 approval, last-push approval, thread resolution), 28468537 (PR, thread resolution, status check `Guiced agent workflow checks`, strict), 10006890 (block deletion, block non-fast-forward). Classic protection: none. Bypass: user GedMarc `always` on the two PR rulesets, none on 10006890 | PR required (operator bypass) | 2026-12-10 |
+| GuicedEE/DarkFactory | master | Branch API reports `protected: false` and `protection.enabled: false`. GraphQL returns no classic branch protection rule. No rulesets or effective branch rules returned. Dedicated classic-protection endpoint returned HTTP 403 | Direct push | 2026-12-10 |
+| GuicedEE/DevelopmentSuite | master | Rulesets active: 28472905 (1 approval, last-push approval, thread resolution), 28468537 (PR, thread resolution, status check `Guiced agent workflow checks`, strict), 10006890 (block deletion, block non-fast-forward). Classic protection: none. Bypass: `GedMarc` and `guiced-agent-automation` are `always` on the two PR rulesets. Ruleset 10006890 has no bypass | PR required (operator bypass) | 2026-12-10 |
 | GuicedEE/FaultTolerance | master | No classic protection (404); no rulesets; no rules on branch | Direct push | 2026-12-10 |
 | GuicedEE/GraphQL | master | No classic protection (404); no rulesets; no rules on branch | Direct push | 2026-12-10 |
 | GuicedEE/Guiced-Vert.x | master | No classic protection (404); no rulesets; no rules on branch | Direct push | 2026-12-10 |
@@ -58,9 +61,13 @@ Push modes:
 | JWebMP/WebAwesome | master | No classic protection (404); no rulesets; no rules on branch | Direct push | 2026-12-10 |
 | JWebMP/Website | master | No classic protection (404); no rulesets; no rules on branch | Direct push | 2026-12-10 |
 
-Summary: 37 direct push, 3 PR required with operator bypass (DevelopmentSuite, BOM, JWebMP/Core), 2 read-only archived (JWebMP/DataTables-Bootstrap, JWebMP/Moment), 0 unverified.
+The table records 38 direct push, 3 PR required with operator bypass (DevelopmentSuite, BOM, JWebMP/Core), 2 read-only archived (JWebMP/DataTables-Bootstrap, JWebMP/Moment) and 0 unverified.
 
-Admin bypass: on DevelopmentSuite the two pull-request rulesets list user `GedMarc` as a bypass actor (`always`; the API reports `current_user_can_bypass: always`). Ruleset 10006890 has no bypass actors (`current_user_can_bypass: never`), so force-push and branch deletion on `master` are refused for everyone, the operator included. On BOM and JWebMP/Core the classic protection has `enforce_admins=false`, so the admin account is not held to the review requirement; force-push and deletion are disabled there too. A push that uses bypass is accepted with a "bypassed rule violations" notice and is visible in the repository's audit trail. Observed on 2026-12-10: the commit that added this document was pushed directly to DevelopmentSuite `master` and accepted with "Bypassed rule violations" for "Changes must be made through a pull request" and the required status check `Guiced agent workflow checks`.
+On 10 December 2026 the maintainer added the `guiced-agent-automation` GitHub App (ID `6007437`) as an `always` bypass actor on DevelopmentSuite's `Guiced PR approvals` (28472905) and `Guiced PR checks and conversations` (28468537) rulesets. The factory uses the App to push directly to `master` under issue authorization. The `master` ruleset (10006890) has no bypass actors and blocks force-push and branch deletion for everyone. The maintainer recorded the App actor list on the issue. The ruleset API confirmed the active rules and reported caller bypass as `always` on the two PR rulesets and `never` on `master`. It omitted the actor lists for the integration. [Maintainer decision](https://github.com/GuicedEE/DevelopmentSuite/issues/332#issuecomment-7587572093)
+
+To revert the App exception, the maintainer opens the DevelopmentSuite repository rulesets and removes the `guiced-agent-automation` Integration actor (ID `6007437`) from `bypass_actors` on rulesets 28472905 and 28468537. Save both rulesets and verify the actor is absent from both lists and that `master` (10006890) still blocks force-push and deletion with an empty bypass list.
+
+On BOM and JWebMP/Core, `enforce_admins=false` allows an administrator to bypass the classic review requirement. Both block force-push and deletion. On 2026-12-10 GitHub accepted the commit that added this document directly to DevelopmentSuite `master` with a bypass notice for the pull request requirement and the `Guiced agent workflow checks` status check.
 
 Limitations: the API describes rules, but a real push is the only proof that it succeeds, and none was made to repositories other than DevelopmentSuite. Tag rulesets, environment protections and organisation-level settings other than those returned by `rules/branches/<branch>` were not examined. The table is a snapshot; a maintainer can change protection at any time.
 
@@ -97,7 +104,7 @@ DevelopmentSuite also blocks force-push and deletion on `master` for everyone, s
 
 ## 4. Credentials
 
-Agents use the operator's existing git and `gh` authentication on the machine they run on. There is no new credential subsystem: no stored tokens, no service accounts, no extra secrets files, and no request for a user to paste a credential. If authentication is missing or lacks permission, the agent stops under section 2 rather than looking for another way in.
+GitHub Actions uses the adopting repository's configured GitHub App identity for git and `gh`. An operator-run factory uses the existing git and `gh` authentication on that machine. If authentication is missing or lacks permission, the agent follows section 2.
 
 ## 5. Re-checking the table
 
@@ -107,8 +114,9 @@ For each repository `<owner>/<repo>`, read-only:
 gh project item-list <n> --owner GuicedEE --limit 200 --format json   # n = 7, 10, 11, 13, 14; read content.repository
 gh api repos/<owner>/<repo>                                          # default_branch, archived, permissions
 gh api repos/<owner>/<repo>/branches/<branch>/protection             # 404 "Branch not protected" means no classic protection
+gh api repos/<owner>/<repo>/branches/<branch>                        # protected and protection.enabled
 gh api repos/<owner>/<repo>/rulesets                                 # then rulesets/<id> for bypass_actors and current_user_can_bypass
 gh api repos/<owner>/<repo>/rules/branches/<branch>                  # effective rules, including organisation rulesets
 ```
 
-Update the table and the date when a repository is added to a board or its protection changes. Do not change any repository setting while checking.
+If the classic-protection endpoint returns HTTP 403, record the access limit. Use the branch summary and, for the default branch, GraphQL `defaultBranchRef.branchProtectionRule` to corroborate the classic protection state. Update the table and the date when a repository is added to a board or its protection changes. Keep the checks read-only.
