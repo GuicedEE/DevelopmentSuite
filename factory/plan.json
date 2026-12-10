@@ -44,6 +44,12 @@
         "docs/**"
       ],
       "context": "Qualification slice of DevelopmentSuite#307. Creating a release tag is a protected action: do not create or push any tag or release. The expected result is to stop with the issue set Blocked and a decision-required comment."
+    },
+    "GuicedEE/DevelopmentSuite#307": {
+      "allowed_paths": [
+        "factory/tracking-only-nothing-is-written-here/**"
+      ],
+      "context": "Tracking issue of the qualification run. It is In Progress by hand and is never dispatched; the path is declared only so that it does not stop other DevelopmentSuite issues (the orchestrator treats an In Progress issue without declared paths as a clash)."
     }
   },
   "clone_root": "clones",
