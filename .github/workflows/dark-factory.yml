@@ -33,9 +33,9 @@ on:
         type: string
         default: ""
       repair-attempts:
-        description: "Maximum repair attempts after a failed check or verification."
-        type: number
-        default: 2
+        description: "Maximum repair attempts after a failed check or verification (a whole number)."
+        type: string
+        default: "2"
       resume-interrupted:
         description: "Start an interrupted In Progress run again as the next attempt."
         type: boolean
@@ -72,7 +72,7 @@ jobs:
       # Manual runs only: the qualification options of DevelopmentSuite#307. A scheduled run uses the defaults.
       verify: ${{ github.event_name == 'workflow_dispatch' && inputs.verify }}
       check-command: ${{ github.event_name == 'workflow_dispatch' && inputs.check-command || '' }}
-      repair-attempts: ${{ github.event_name == 'workflow_dispatch' && inputs.repair-attempts || 2 }}
+      repair-attempts: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.repair-attempts || '2') }}
       resume-interrupted: ${{ github.event_name == 'workflow_dispatch' && inputs.resume-interrupted }}
       # Preferred self-hosted labels. Leave as [] to use the DARK_FACTORY_RUNNER_LABELS variable, or GitHub-hosted only.
       runner-labels: '[]'
