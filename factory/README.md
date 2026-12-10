@@ -10,7 +10,7 @@ Written by `python -m darkfactory adopt init`; the full procedure, with every pr
 | Project board | 13 | `board:` in `.github/workflows/dark-factory.yml` |
 | Board owner | GuicedEE | `board-owner:` |
 | Tracking issue | 307 | `tracking-issue:` (receives the board status and Blocked comments; the label `factory-paused` on it pauses the board) |
-| Reusable workflow | `GuicedEE/DarkFactory@9906a1475f19775c981e11507c94d12042c994a2` | `uses:` and `darkfactory-ref:` |
+| Reusable workflow | `GuicedEE/DarkFactory@3f7d5ab78fbd57491b25c76cc642d8184c90e5ca` | `uses:` and `darkfactory-ref:` |
 | Runner labels | none: GitHub-hosted (`ubuntu-latest`) only | `runner-labels:` or the variable `DARK_FACTORY_RUNNER_LABELS` |
 | Pause switch | variable `DARK_FACTORY_PAUSED` = `true`, or the label `factory-paused` on the tracking issue | maintainer |
 
