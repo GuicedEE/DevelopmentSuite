@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "note": "Written by darkfactory adopt init. SHA-256 of each generated file as written (line endings normalised), so a re-run can tell an edited file from an untouched one.",
+  "files": {
+    ".github/ISSUE_TEMPLATE/dark-factory.md": "ea338d3d999cbd62219c838ff7bee307f4eaac39317d1c33588182da168151a9",
+    ".github/workflows/dark-factory.yml": "346c662b3d2731106a924ae1999a828f7d82cd446dadc2c01f6855acea5cbe71",
+    "factory/README.md": "ff78cc97ce2d407b9d30d66b531b63d6ac3f913d3af811f2bbae52a6c09ba2cc",
+    "factory/plan.json": "81efe718b9604d1dfc26ef6e00186dfbc7cde1d1de060bad624726bdfa9642c0",
+    "factory/routing.json": "ad52d50ea782980661b77aab3cce414cfe95090b9db5e0c1b0cacbb1c37a2c33"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "defaults": {
+    "agents_md": "AGENTS.md",
+    "skills": "none"
+  },
+  "repos": {},
+  "issues": {}
+}

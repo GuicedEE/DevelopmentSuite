@@ -1,0 +1,38 @@
+---
+name: Dark Factory issue
+about: A fully labelled specification a Dark Factory subagent can deliver without asking questions
+title: ""
+labels: dark-factory
+---
+<!--
+Also needed on the project board before the factory will start this issue (python -m darkfactory.validate BOARD checks it):
+one factory-* label, one `kind:` label, Workstream, Priority, Estimate (days), Forecast start and finish (working days),
+and native blocked-by links that match the Prerequisites below. Set Status to Ready to start it.
+-->
+## Outcome
+
+One or two sentences: what is true when this is done.
+
+## Scope
+
+What to build or change, and what not to touch.
+
+## Prerequisites
+
+None.
+
+## Acceptance and evidence
+
+- [ ] The specific, checkable result.
+- [ ] All existing tests pass.
+- [ ] Record exact revisions, commands, actual results and limitations on this issue, distinguishing local from CI evidence.
+
+## Delivery
+
+Owning repository: GuicedEE/DevelopmentSuite. Worked by a subagent in an isolated clone and pushed directly to the default branch of the owning
+repository. Evidence is posted as a comment on this issue and the agent moves the board status. No pull request is opened unless
+a repository's own rules require one. Release, publication, deployment, deletion and secrets stop for the maintainer.
+
+## Timeline
+
+Priority, workstream, estimate and forecast dates are set on the board.
