@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Starter routing policy written by darkfactory adopt init. Claude is unavailable here (providers.claude.enabled is false), so every role routes to Codex. The Codex delivery profile is approved: false until the maintainer decides (docs/routing.md); until then the factory reports Blocked instead of running. Model names are examples, not verified as available.",
+  "description": "Starter routing policy written by darkfactory adopt init. Claude is unavailable here (providers.claude.enabled is false), so every role routes to Codex. The Codex delivery profile was approved by the maintainer on 10 Dec 2026 (DevelopmentSuite#307): workspace-write sandbox, approval never, network access on. Model names are examples, not verified as available.",
   "providers": {
     "codex": {
       "cli": "codex",
@@ -26,7 +26,7 @@
         "note": "The allow-list of darkfactory/executor.py: explicit git and gh command prefixes, no force-push."
       },
       "codex": {
-        "approved": false,
+        "approved": true,
         "sandbox": "workspace-write",
         "approval_policy": "never",
         "network_access": true,

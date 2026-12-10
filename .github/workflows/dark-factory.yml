@@ -35,9 +35,10 @@ permissions:
 
 jobs:
   drive:
-    # Remove this condition in DevelopmentSuite#307 to let events and the poll start work
-    # (restore: if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'dark-factory'))
-    if: github.event_name == 'workflow_dispatch'
+    # Events and the board poll start work since DevelopmentSuite#307 began the qualification run (10 Dec 2026).
+    # An issue event only counts when the issue carries the dark-factory label. To hold the factory again, restore
+    # `if: github.event_name == 'workflow_dispatch'`, or use the factory-paused label on the tracking issue.
+    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'dark-factory')
     # The reusable workflow holds the single concurrency group for the board. Do not add a `concurrency:` here: a caller
     # and a called workflow that share a group name deadlock.
     uses: GuicedEE/DarkFactory/.github/workflows/drive-board.yml@9906a1475f19775c981e11507c94d12042c994a2

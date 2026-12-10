@@ -24,7 +24,9 @@ Written by `python -m darkfactory adopt init`; the full procedure, with every pr
 
 Only names are written here. No value is ever stored in this repository.
 
-## Held until DevelopmentSuite#307 starts the qualification run
+## Gate (lifted by DevelopmentSuite#307 on 10 Dec 2026)
+
+The text below describes the earlier hold. The condition was replaced by the dark-factory label filter when #307 started the qualification run; the Codex `delivery` profile is approved and `factory/plan.json` names the four qualification issues.
 
 The caller keeps every trigger the DarkFactory caller check requires (`issues`, the 15-minute `schedule` and `workflow_dispatch`), but
 the `drive` job carries `if: github.event_name == 'workflow_dispatch'`, so only a manual dispatch can start the factory. A manual
@@ -41,7 +43,7 @@ approved by the maintainer and that `factory/plan.json` names the allowed paths 
 - `.github/workflows/dark-factory.yml`: the caller. Merge it to the default branch (scheduled runs only start from there).
 - `.github/ISSUE_TEMPLATE/dark-factory.md`: the issue template.
 - `factory/routing.json`: the routing policy. Claude is unavailable; every role routes to Codex. The Codex `delivery` profile is
-  `approved: false`: **a maintainer decision** (docs/routing.md). Until it is `true`, the factory reports Blocked and runs nothing.
+  `approved: true` since 10 Dec 2026 (maintainer decision, DevelopmentSuite#307).
 - `factory/plan.json`: operator inputs per repository and issue (push mode, allowed paths). Empty: issues are held until it says
   where each may write.
 - `factory/.adopt-manifest.json`: hashes of the generated files, so a re-run can tell an edited file from an untouched one.

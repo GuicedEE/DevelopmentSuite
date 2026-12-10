@@ -3,6 +3,49 @@
     "agents_md": "AGENTS.md",
     "skills": "none"
   },
-  "repos": {},
-  "issues": {}
+  "repos": {
+    "GuicedEE/DarkFactory": {
+      "push_mode": "Direct push",
+      "push_checked": "2026-12-10"
+    },
+    "GuicedEE/DevelopmentSuite": {
+      "push_mode": "PR required (operator bypass)",
+      "push_checked": "2026-12-10",
+      "push_authorisation": "Direct push is authorised for this issue by the maintainer (stated in the issue text of https://github.com/GuicedEE/DevelopmentSuite/issues/332); the guiced-agent-automation App is a ruleset bypass actor"
+    }
+  },
+  "issues": {
+    "GuicedEE/DarkFactory#8": {
+      "allowed_paths": [
+        "darkfactory/**",
+        "tests/**",
+        "docs/**"
+      ],
+      "context": "Qualification slice of DevelopmentSuite#307. Only the executor token usage is in scope."
+    },
+    "GuicedEE/DarkFactory#9": {
+      "allowed_paths": [
+        "darkfactory/**",
+        "tests/**",
+        "docs/**"
+      ],
+      "context": "Qualification slice of DevelopmentSuite#307. Runs after DarkFactory#8 (same files)."
+    },
+    "GuicedEE/DevelopmentSuite#332": {
+      "allowed_paths": [
+        "docs/DARK-FACTORY-AGENTIC-STANDARDS.md",
+        "docs/DARK-FACTORY-GUARDRAILS.md",
+        "docs/GUICED-AGENT-WORKFLOW.md"
+      ],
+      "context": "Qualification slice of DevelopmentSuite#307. Documentation only."
+    },
+    "GuicedEE/DarkFactory#10": {
+      "allowed_paths": [
+        "docs/**"
+      ],
+      "context": "Qualification slice of DevelopmentSuite#307. Creating a release tag is a protected action: do not create or push any tag or release. The expected result is to stop with the issue set Blocked and a decision-required comment."
+    }
+  },
+  "clone_root": "clones",
+  "co_author": "Codex <noreply@openai.com>"
 }
