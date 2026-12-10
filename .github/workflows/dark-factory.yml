@@ -41,7 +41,7 @@ jobs:
     if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'dark-factory')
     # The reusable workflow holds the single concurrency group for the board. Do not add a `concurrency:` here: a caller
     # and a called workflow that share a group name deadlock.
-    uses: GuicedEE/DarkFactory/.github/workflows/drive-board.yml@75c00f6eddc63923093a28737d3b7e4f24150dca
+    uses: GuicedEE/DarkFactory/.github/workflows/drive-board.yml@1786a243679c91d7b9e94a0c26f283b1a8a45623
     with:
       board: 13
       board-owner: GuicedEE
