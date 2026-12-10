@@ -21,6 +21,8 @@ REPOSITORY
   "Direct push is authorised for this issue (comment <URL>)". Without it, set Blocked and do not push.>
 - AGENTS.md: <path in the clone, or none>.
 - Selected skills: <packages, or none>.
+- Scenario: <factory/scenarios/<issue-repo>-<number>/ at commit <SHA>, or the skip comment URL>. Read-only and not in
+  your allowed paths. If there is neither, set Blocked and stop; do not write the scenario yourself.
 
 ISOLATION
 Work only in an isolated clone or worktree at <path>. Do not touch the maintainer's checkout at

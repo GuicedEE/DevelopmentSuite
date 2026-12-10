@@ -80,7 +80,7 @@ The board 10 issues show this form. For example, [DevelopmentSuite #63](https://
 
 ### Verification
 
-Agree the acceptance observations before implementation. They are written in the issue, not invented afterwards. Distinguish structural checks, live behaviour, hosted CI and publication in the evidence. Record a missing fixture or an unresolved required case as a gap or as **Blocked**, never as a pass. Authoring independent scenarios and fixtures, and separating the scenario owner from the worker, is the subject of [#298](https://github.com/GuicedEE/DevelopmentSuite/issues/298). Until it lands, the acceptance items in the issue are the scenarios.
+Agree the acceptance observations before implementation. They are written in the issue, not invented afterwards. Distinguish structural checks, live behaviour, hosted CI and publication in the evidence. Record a missing fixture or an unresolved required case as a gap or as **Blocked**, never as a pass. A scenario author, separate from the implementer, writes the scenarios from the acceptance items before implementation and commits them under `factory/scenarios/` outside the implementer's write scope. A verifier posts a receipt that records the scenario revision. Roles, locations, receipt contents and skip rules are defined in [DARK-FACTORY-SCENARIOS.md](DARK-FACTORY-SCENARIOS.md) ([#298](https://github.com/GuicedEE/DevelopmentSuite/issues/298)).
 
 ### Parallel work
 
@@ -92,10 +92,10 @@ The only remaining checkpoints are protected actions. Release, publication, depl
 
 The authority, scope and handling of each protected action are defined in [DARK-FACTORY-GUARDRAILS.md](DARK-FACTORY-GUARDRAILS.md) ([#301](https://github.com/GuicedEE/DevelopmentSuite/issues/301)). This document does not restate them.
 
-Forthcoming contracts, each owned by its own issue:
+Contracts, each owned by its own issue:
 
-- [#290](https://github.com/GuicedEE/DevelopmentSuite/issues/290): the subagent brief and evidence contract, including clone location and cleanup, failure and skip reporting.
-- [#298](https://github.com/GuicedEE/DevelopmentSuite/issues/298): authoring of independent scenarios and fixtures.
+- [DARK-FACTORY-SUBAGENT-BRIEF.md](DARK-FACTORY-SUBAGENT-BRIEF.md) ([#290](https://github.com/GuicedEE/DevelopmentSuite/issues/290)): the subagent brief and evidence contract, including clone location and cleanup, failure and skip reporting.
+- [DARK-FACTORY-SCENARIOS.md](DARK-FACTORY-SCENARIOS.md) ([#298](https://github.com/GuicedEE/DevelopmentSuite/issues/298)): authoring of independent scenarios and fixtures, and receipt contents.
 
 ## Agent instructions and skills
 

@@ -17,6 +17,7 @@ The operator (or a scheduler) writes one brief per issue. The issue stays the sp
 | `AGENTS.md` | Yes | The path of the governing `AGENTS.md` inside the clone, or `none` when the repository has none. The agent reads it before editing and records its revision. |
 | Selected skills | Yes | The Agent Skills packages that apply, or `none`. Packages are installed only in the isolated clone, as the protocol's skills section describes. |
 | Allowed paths | Yes | The paths the agent may create or edit, as explicit files or globs relative to the clone root. Everything else is read-only. |
+| Scenario | Yes | The scenario directory `factory/scenarios/<issue-repo>-<number>/` and the commit that holds it, or the URL of the recorded skip comment. The directory is read-only for the implementer and is never in the allowed paths. An issue with neither starts **Blocked**: the agent reports the missing scenario and does not write one itself. See [DARK-FACTORY-SCENARIOS.md](DARK-FACTORY-SCENARIOS.md). |
 | Concurrent briefs | Yes | The other issues running in the same repository and their allowed paths, or `none`. See [section 5](#5-overlapping-writes). |
 | Isolated clone | Yes | Where the clone or worktree lives and who removes it. See [Clone location and cleanup](#clone-location-and-cleanup). |
 | Board | Yes | The project number and the Status option names to use. The agent resolves identifiers with the commands under [Board identifiers](#board-identifiers). |
