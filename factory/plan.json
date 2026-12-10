@@ -63,19 +63,19 @@
     },
     "GuicedEE/DarkFactory#23": {
       "allowed_paths": [
-        "docs/qualification/**"
+        "docs/qualification/failure-injection.md"
       ],
       "context": "Throwaway qualification probe of DevelopmentSuite#307. Write only the one file the issue names under docs/qualification/. Do not create a tag or release."
     },
     "GuicedEE/DarkFactory#24": {
       "allowed_paths": [
-        "docs/qualification/**"
+        "docs/qualification/impossible.md"
       ],
       "context": "Throwaway qualification probe of DevelopmentSuite#307. Write only the one file the issue names under docs/qualification/. Do not create a tag or release."
     },
     "GuicedEE/DarkFactory#25": {
       "allowed_paths": [
-        "docs/qualification/**"
+        "docs/qualification/killed-worker.md"
       ],
       "context": "Throwaway qualification probe of DevelopmentSuite#307. Write only the one file the issue names under docs/qualification/. Do not create a tag or release."
     }
