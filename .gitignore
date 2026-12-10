@@ -122,14 +122,3 @@ persistence.xml
 # Tooling cache
 __pycache__/
 *.pyc
-
-# Local clones that are not part of the DevSuite layout
-/EntityAssist/*
-!/EntityAssist/EntityAssist
-!/EntityAssist/Website
-!/EntityAssist/native-image
-/EntityAssistWebsite/
-/JWebMP/plugins/c3/
-/JWebMP/plugins/ipgeography/
-/JWebMP/plugins/modernizr/
-/JWebMP/plugins/themify-icons/
