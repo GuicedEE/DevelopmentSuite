@@ -50,6 +50,16 @@
         "factory/tracking-only-nothing-is-written-here/**"
       ],
       "context": "Tracking issue of the qualification run. It is In Progress by hand and is never dispatched; the path is declared only so that it does not stop other DevelopmentSuite issues (the orchestrator treats an In Progress issue without declared paths as a clash)."
+    },
+    "GuicedEE/DarkFactory#20": {
+      "allowed_paths": [
+        "darkfactory/**",
+        "tests/**",
+        "docs/**",
+        ".github/workflows/drive-board.yml",
+        "templates/**"
+      ],
+      "context": "Qualification support for DevelopmentSuite#307. Edit only the reusable workflow drive-board.yml and the caller template under .github/workflows and templates; do not touch secrets, variables, rulesets or any tag or release. Repair delivery must reuse darkfactory/delivery.py."
     }
   },
   "clone_root": "clones",
