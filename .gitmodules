@@ -547,3 +547,227 @@
 	path = JWebMP/plugins/vue
 	url = https://github.com/GedMarc/JWebMP-Vue.git
 
+[submodule "JWebMP/plugins/angular-animated-change"]
+	path = JWebMP/plugins/angular-animated-change
+	url = https://github.com/GedMarc/JWebMP-Angular-Animated-Change.git
+	branch = master
+[submodule "JWebMP/plugins/angular-auto-focus"]
+	path = JWebMP/plugins/angular-auto-focus
+	url = https://github.com/GedMarc/JWebMP-Angular-Auto-Focus.git
+	branch = master
+[submodule "JWebMP/plugins/angular-ion-slider"]
+	path = JWebMP/plugins/angular-ion-slider
+	url = https://github.com/GedMarc/JWebMP-Angular-Ion-Slider.git
+	branch = master
+[submodule "JWebMP/plugins/angular-pretty-checkboxes"]
+	path = JWebMP/plugins/angular-pretty-checkboxes
+	url = https://github.com/GedMarc/JWebMP-AngularPrettyCheckboxes.git
+	branch = master
+[submodule "JWebMP/plugins/angular-progress-button-styles"]
+	path = JWebMP/plugins/angular-progress-button-styles
+	url = https://github.com/GedMarc/JWebMP-Angular-Progress-Button-Styles.git
+	branch = master
+[submodule "JWebMP/plugins/angular-scroll-position"]
+	path = JWebMP/plugins/angular-scroll-position
+	url = https://github.com/GedMarc/JWebMP-Angular-Scroll-Position.git
+	branch = master
+[submodule "JWebMP/plugins/angular-slim-scroll"]
+	path = JWebMP/plugins/angular-slim-scroll
+	url = https://github.com/GedMarc/JWebMP-Angular-SlimScroll.git
+	branch = master
+[submodule "JWebMP/plugins/angular-track-width"]
+	path = JWebMP/plugins/angular-track-width
+	url = https://github.com/GedMarc/JWebMP-Angular-Track-Width.git
+	branch = master
+[submodule "JWebMP/plugins/angular-zoom-in-animation"]
+	path = JWebMP/plugins/angular-zoom-in-animation
+	url = https://github.com/GedMarc/JWebMP-Angular-Zoom-In-Animation.git
+	branch = master
+[submodule "JWebMP/plugins/bit6-platform"]
+	path = JWebMP/plugins/bit6-platform
+	url = https://github.com/GedMarc/JWebMP-Bit6Platform.git
+	branch = master
+[submodule "JWebMP/plugins/block-ui"]
+	path = JWebMP/plugins/block-ui
+	url = https://github.com/GedMarc/JWebMP-BlockUI.git
+	branch = master
+[submodule "JWebMP/plugins/blur-admin-theme"]
+	path = JWebMP/plugins/blur-admin-theme
+	url = https://github.com/GedMarc/JWebMP-BlurAdminTheme.git
+	branch = master
+[submodule "JWebMP/plugins/bootstrap-dialog"]
+	path = JWebMP/plugins/bootstrap-dialog
+	url = https://github.com/GedMarc/JWebMP-BootstrapDialog.git
+	branch = master
+[submodule "JWebMP/plugins/bootstrap-pro-sidebar"]
+	path = JWebMP/plugins/bootstrap-pro-sidebar
+	url = https://github.com/GedMarc/JWebMP-BootstrapProSidebar.git
+	branch = master
+[submodule "JWebMP/plugins/bootstrap-select"]
+	path = JWebMP/plugins/bootstrap-select
+	url = https://github.com/GedMarc/JWebMP-Bootstrap-Select.git
+	branch = master
+[submodule "JWebMP/plugins/bootstrap-switch"]
+	path = JWebMP/plugins/bootstrap-switch
+	url = https://github.com/GedMarc/JWebMP-Bootstrap-Switch.git
+	branch = master
+[submodule "JWebMP/plugins/bootstrap-switch4"]
+	path = JWebMP/plugins/bootstrap-switch4
+	url = https://github.com/GedMarc/JWebMP-Bootstrap-Switch4.git
+	branch = master
+[submodule "JWebMP/plugins/bootstrap-tags-input"]
+	path = JWebMP/plugins/bootstrap-tags-input
+	url = https://github.com/GedMarc/JWebMP-Bootstrap-Tags-Input.git
+	branch = master
+[submodule "JWebMP/plugins/bootswatch4"]
+	path = JWebMP/plugins/bootswatch4
+	url = https://github.com/GedMarc/JWebMP-Bootswatch4.git
+	branch = master
+[submodule "JWebMP/plugins/bs4-date-time-picker-plugin"]
+	path = JWebMP/plugins/bs4-date-time-picker-plugin
+	url = https://github.com/GedMarc/JWebMP-BS4DateTimePickerPlugin.git
+	branch = master
+[submodule "JWebMP/plugins/bsdate-time-picker-plugin"]
+	path = JWebMP/plugins/bsdate-time-picker-plugin
+	url = https://github.com/GedMarc/JWebMP-BSDateTimePickerPlugin.git
+	branch = master
+[submodule "JWebMP/plugins/bsnya-select"]
+	path = JWebMP/plugins/bsnya-select
+	url = https://github.com/GedMarc/JWebMP-BSNyaSelect.git
+	branch = master
+[submodule "JWebMP/plugins/bsquick-forms"]
+	path = JWebMP/plugins/bsquick-forms
+	url = https://github.com/GedMarc/JWebMP-BSQuickForms.git
+	branch = master
+[submodule "JWebMP/plugins/bsquick-forms4"]
+	path = JWebMP/plugins/bsquick-forms4
+	url = https://github.com/GedMarc/JWebMP-BSQuickForms4.git
+	branch = master
+[submodule "JWebMP/plugins/cordovify"]
+	path = JWebMP/plugins/cordovify
+	url = https://github.com/GedMarc/JWebMP-Cordovify.git
+	branch = master
+[submodule "JWebMP/plugins/counter-up"]
+	path = JWebMP/plugins/counter-up
+	url = https://github.com/GedMarc/JWebMP-CounterUp.git
+	branch = master
+[submodule "JWebMP/plugins/d3-reingold-telford-tree"]
+	path = JWebMP/plugins/d3-reingold-telford-tree
+	url = https://github.com/GedMarc/JWebMP-D3ReingoldTelfordTree.git
+	branch = master
+[submodule "JWebMP/plugins/data-tables-bootstrap"]
+	path = JWebMP/plugins/data-tables-bootstrap
+	url = https://github.com/JWebMP/DataTables-Bootstrap.git
+	branch = master
+[submodule "JWebMP/plugins/data-tables-default-theme"]
+	path = JWebMP/plugins/data-tables-default-theme
+	url = https://github.com/JWebMP/DataTables-DefaultTheme.git
+	branch = master
+[submodule "JWebMP/plugins/dynamic-source-code-viewer-plugin"]
+	path = JWebMP/plugins/dynamic-source-code-viewer-plugin
+	url = https://github.com/GedMarc/JWebMP-DynamicSourceCodeViewerPlugin.git
+	branch = master
+[submodule "JWebMP/plugins/fastclick"]
+	path = JWebMP/plugins/fastclick
+	url = https://github.com/GedMarc/JWebMP-Fastclick.git
+	branch = master
+[submodule "JWebMP/plugins/font-awesome-plugin"]
+	path = JWebMP/plugins/font-awesome-plugin
+	url = https://github.com/GedMarc/JWebMP-FontAwesomePlugin.git
+	branch = master
+[submodule "JWebMP/plugins/jqgradient-linear-plugin"]
+	path = JWebMP/plugins/jqgradient-linear-plugin
+	url = https://github.com/GedMarc/JWebMP-JQGradientLinearPlugin.git
+	branch = master
+[submodule "JWebMP/plugins/jqimage-heat-map-plugin"]
+	path = JWebMP/plugins/jqimage-heat-map-plugin
+	url = https://github.com/GedMarc/JWebMP-JQImageHeatMapPlugin.git
+	branch = master
+[submodule "JWebMP/plugins/jqmetro-plugin"]
+	path = JWebMP/plugins/jqmetro-plugin
+	url = https://github.com/GedMarc/JWebMP-JQMetroPlugin.git
+	branch = master
+[submodule "JWebMP/plugins/jqruler-plugin"]
+	path = JWebMP/plugins/jqruler-plugin
+	url = https://github.com/GedMarc/JWebMP-JQRulerPlugin.git
+	branch = master
+[submodule "JWebMP/plugins/jquery-uithemes-nestable-plugin"]
+	path = JWebMP/plugins/jquery-uithemes-nestable-plugin
+	url = https://github.com/GedMarc/JWebMP-JQueryUIThemesNestablePlugin.git
+	branch = master
+[submodule "JWebMP/plugins/jquery-uithemes-plugin"]
+	path = JWebMP/plugins/jquery-uithemes-plugin
+	url = https://github.com/GedMarc/JWebMP-JQueryUIThemesPlugin.git
+	branch = master
+[submodule "JWebMP/plugins/jquery-vertical-timeline"]
+	path = JWebMP/plugins/jquery-vertical-timeline
+	url = https://github.com/GedMarc/JWebMP-JQueryVerticalTimeline.git
+	branch = master
+[submodule "JWebMP/plugins/jqxwidgets-plugin"]
+	path = JWebMP/plugins/jqxwidgets-plugin
+	url = https://github.com/GedMarc/JWebMP-JQXWidgetsPlugin.git
+	branch = master
+[submodule "JWebMP/plugins/jweb-mpinterception"]
+	path = JWebMP/plugins/jweb-mpinterception
+	url = https://github.com/GedMarc/JWebMP-JWebMPInterception.git
+	branch = master
+[submodule "JWebMP/plugins/jweb-swing-smart-wizard-bootstrap4"]
+	path = JWebMP/plugins/jweb-swing-smart-wizard-bootstrap4
+	url = https://github.com/GedMarc/JWebSwing-SmartWizard-Bootstrap4.git
+	branch = master
+[submodule "JWebMP/plugins/malihu-custom-scroll-bar"]
+	path = JWebMP/plugins/malihu-custom-scroll-bar
+	url = https://github.com/GedMarc/JWebMP-MalihuCustomScrollBar.git
+	branch = master
+[submodule "JWebMP/plugins/minton-theme"]
+	path = JWebMP/plugins/minton-theme
+	url = https://github.com/GedMarc/JWebMP-MintonTheme.git
+	branch = main
+[submodule "JWebMP/plugins/moment"]
+	path = JWebMP/plugins/moment
+	url = https://github.com/JWebMP/Moment.git
+	branch = master
+[submodule "JWebMP/plugins/particles-js"]
+	path = JWebMP/plugins/particles-js
+	url = https://github.com/GedMarc/JWebMP-ParticlesJS.git
+	branch = master
+[submodule "JWebMP/plugins/pintura"]
+	path = JWebMP/plugins/pintura
+	url = https://github.com/GedMarc/JWebMP-Pintura.git
+	branch = master
+[submodule "JWebMP/plugins/radial-slider-gem-plugin"]
+	path = JWebMP/plugins/radial-slider-gem-plugin
+	url = https://github.com/GedMarc/JWebMP-RadialSliderGemPlugin.git
+	branch = master
+[submodule "JWebMP/plugins/sb2-admin-theme"]
+	path = JWebMP/plugins/sb2-admin-theme
+	url = https://github.com/GedMarc/JWebMP-SB2AdminTheme.git
+	branch = master
+[submodule "JWebMP/plugins/smart-wizard"]
+	path = JWebMP/plugins/smart-wizard
+	url = https://github.com/GedMarc/JWebMP-SmartWizard.git
+	branch = master
+[submodule "JWebMP/plugins/soft-history-change"]
+	path = JWebMP/plugins/soft-history-change
+	url = https://github.com/GedMarc/JWebMP-SoftHistoryChange.git
+	branch = master
+[submodule "JWebMP/plugins/spectrum-plugin"]
+	path = JWebMP/plugins/spectrum-plugin
+	url = https://github.com/GedMarc/JWebMP-SpectrumPlugin.git
+	branch = master
+[submodule "JWebMP/plugins/text-input-effects"]
+	path = JWebMP/plugins/text-input-effects
+	url = https://github.com/GedMarc/JWebMP-TextInputEffects.git
+	branch = master
+[submodule "JWebMP/plugins/vertical-timeline-gem-plugin"]
+	path = JWebMP/plugins/vertical-timeline-gem-plugin
+	url = https://github.com/GedMarc/JWebMP-VerticalTimelineGemPlugin.git
+	branch = master
+[submodule "JWebMP/plugins/web-log-appender"]
+	path = JWebMP/plugins/web-log-appender
+	url = https://github.com/GedMarc/JWebMP-WebLogAppender.git
+	branch = master
+[submodule "JWebMP/plugins/xeditable"]
+	path = JWebMP/plugins/xeditable
+	url = https://github.com/GedMarc/JWebMP-XEditable.git
+	branch = master
