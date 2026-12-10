@@ -60,6 +60,24 @@
         "templates/**"
       ],
       "context": "Qualification support for DevelopmentSuite#307. The workflow inputs and caller template were delivered in 68ac748; what remains is the Python work: darkfactory/orchestrate.py and darkfactory/repair.py (and tests) so a Codex repair attempt is delivered through darkfactory/delivery.py, and so resume-interrupted does not start a second attempt while one is active. These Python changes are in scope. The scenario fixtures under factory/scenarios/DarkFactory-20 must pass. Do not touch secrets, variables, rulesets or any tag or release."
+    },
+    "GuicedEE/DarkFactory#23": {
+      "allowed_paths": [
+        "docs/qualification/**"
+      ],
+      "context": "Throwaway qualification probe of DevelopmentSuite#307. Write only the one file the issue names under docs/qualification/. Do not create a tag or release."
+    },
+    "GuicedEE/DarkFactory#24": {
+      "allowed_paths": [
+        "docs/qualification/**"
+      ],
+      "context": "Throwaway qualification probe of DevelopmentSuite#307. Write only the one file the issue names under docs/qualification/. Do not create a tag or release."
+    },
+    "GuicedEE/DarkFactory#25": {
+      "allowed_paths": [
+        "docs/qualification/**"
+      ],
+      "context": "Throwaway qualification probe of DevelopmentSuite#307. Write only the one file the issue names under docs/qualification/. Do not create a tag or release."
     }
   },
   "clone_root": "clones",
