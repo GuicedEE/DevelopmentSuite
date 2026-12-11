@@ -184,7 +184,6 @@
                 <subproject>GuicedEE/services/JNI/nrjavaserial</subproject>
                 <subproject>GuicedEE/services/Libraries/jandex</subproject>
                 <subproject>GuicedEE/services/Libraries/cloudevents</subproject>
-                <subproject>GuicedEE/services/Libraries/resteasy-core</subproject>
                 <subproject>GuicedEE/services/Libraries/javassist</subproject>
                 <subproject>GuicedEE/services/Apache/httpcore</subproject>
                 <subproject>GuicedEE/services/Apache/httpclient</subproject>

@@ -74,6 +74,13 @@ DevSuite is organized into four primary component suites:
 
 ## 🏗️ Architecture
 
+Keep CDI integration opt-in. Guice-only services boot without a CDI implementation or
+RESTEasy. Keep the CDI API optional wherever the module graph permits it. The Jakarta
+Transactions API has its own JPMS requirement for the CDI API. Use `guiced.net:rest` for
+Vert.x routes and `guiced.net:rest-client` for outbound HTTP. The CDI compatibility
+test controllers opt in to RESTEasy through their TCK profiles. Keep TCK-specific
+providers and dependencies in those profiles.
+
 ### Component Overview
 
 ```
