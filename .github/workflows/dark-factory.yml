@@ -15,6 +15,10 @@ on:
         description: Print the queue and the chosen provider and model; change nothing.
         type: boolean
         default: true
+      auth-check:
+        description: Check the dedicated Codex access token with a live read-only request and skip the board.
+        type: boolean
+        default: false
       runner-mode:
         description: "Where to run: auto (self-hosted when one is online), self-hosted (never falls back), hosted (ubuntu-latest)."
         type: choice
@@ -57,15 +61,17 @@ jobs:
     if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'dark-factory')
     # The reusable workflow holds the single concurrency group for the board. Do not add a `concurrency:` here: a caller
     # and a called workflow that share a group name deadlock.
-    uses: GuicedEE/DarkFactory/.github/workflows/drive-board.yml@83dc99236ab314afa962c99a928df2c3cb0836a1
+    uses: GuicedEE/DarkFactory/.github/workflows/drive-board.yml@74708687060a821e1bd62be0faefbac80d52d867
     with:
       board: 13
       board-owner: GuicedEE
-      darkfactory-ref: 83dc99236ab314afa962c99a928df2c3cb0836a1
+      darkfactory-ref: 74708687060a821e1bd62be0faefbac80d52d867
       routing-policy: factory/routing.json
       plan: factory/plan.json
       # A scheduled run and an issue event are real runs; only a manual dispatch can be a dry run.
       dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
+      auth-check: ${{ github.event_name == 'workflow_dispatch' && inputs.auth-check }}
+      codex-auth: ${{ github.event_name == 'workflow_dispatch' && inputs.auth-check && 'access-token' || vars.DARK_FACTORY_CODEX_AUTH || 'api-key' }}
       # Where it runs (docs/actions.md#choosing-the-runner). auto: an online self-hosted runner that carries runner-labels,
       # else GitHub-hosted. self-hosted: always runner-labels, never falls back. hosted: always ubuntu-latest.
       runner-mode: ${{ github.event_name == 'workflow_dispatch' && inputs.runner-mode || 'auto' }}
@@ -88,3 +94,4 @@ jobs:
       DARK_FACTORY_APP_ID: ${{ vars.GUICED_AGENT_APP_ID }}
       DARK_FACTORY_APP_PRIVATE_KEY: ${{ secrets.GUICED_AGENT_APP_PRIVATE_KEY }}
       CODEX_API_KEY: ${{ secrets.CODEX_API_KEY }}
+      CODEX_ACCESS_TOKEN: ${{ secrets.CODEX_ACCESS_TOKEN }}
