@@ -1,7 +1,7 @@
 Set-Location $PSScriptRoot
 if ($args.Count -eq 0 -or $args[0] -ne '--central') {
-    $python = Get-Command python3 -ErrorAction SilentlyContinue
-    if (-not $python) { $python = Get-Command python -ErrorAction Stop }
+    $python = Get-Command python -ErrorAction SilentlyContinue
+    if (-not $python) { $python = Get-Command python3 -ErrorAction Stop }
     & $python.Source (Join-Path $PSScriptRoot 'deploy-guicednet.py') @args
     exit $LASTEXITCODE
 }
