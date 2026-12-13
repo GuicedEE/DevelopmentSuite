@@ -208,11 +208,23 @@ def main():
         run(evidence, f"validate-jpms-{lane}", ["java", "--validate-modules", "--module-path", module_path], env=env)
         shutil.copyfile(directory / "manifest.json", evidence / f"jpms-{lane}.json")
 
+    for lane, flags in (("inject", ()), ("config-with-cdi", ("--with-cdi",)),
+                        ("health-with-cdi", ("--with-cdi",)), ("rest-smoke", ("--rest-smoke",)),
+                        ("rest-smoke-with-cdi", ("--rest-smoke", "--with-cdi"))):
+        suite = "jakarta-rest" if lane.startswith("rest-smoke") else lane.removesuffix("-with-cdi")
+        tck_script(f"prepare-jpms-{lane}", "scripts/prepare_jpms.py", "--suite", suite, *flags)
+        shutil.copyfile(TCK / f"target/jpms-{lane}/manifest.json", evidence / f"jpms-{lane}.json")
+    try:
+        tck_script("bridge-boundary", "scripts/check_bridge.py")
+    finally:
+        for log in (TCK / "target").glob("jpms-*/boot.log"):
+            shutil.copyfile(log, evidence / f"{log.parent.name}-boot.log")
     for suite, fixture, port in (("config", "ArchiveIsolationIT", 41460),
                                  ("health", "CDIProducedProceduresTest", 41461)):
-        jvm_args = (TCK / "target" / f"jpms-{suite}" / "jvm.args").as_posix()
+        lane = "health-with-cdi" if suite == "health" else suite
+        jvm_args = (TCK / "target" / f"jpms-{lane}" / "jvm.args").as_posix()
         maven(f"fixture-{suite}", "-f", f"{suite}/pom.xml", "test", f"-Dtest={fixture}",
-              f"-Dtck.http.port={port}", f"-Dtck.jvm.args=@{jvm_args}", cwd=TCK)
+              f"-Dtck.withCdi={str(suite == 'health').lower()}", f"-Dtck.http.port={port}", f"-Dtck.jvm.args=@{jvm_args}", cwd=TCK)
         checks[suite] = record_reports(evidence, suite, f"TEST-*{fixture}.xml")
 
     record_artifacts(repository, evidence)
