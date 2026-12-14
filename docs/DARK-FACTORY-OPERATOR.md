@@ -1,0 +1,47 @@
+# Dark Factory operator guide
+
+Use one writer per project. The public Actions caller owns [Project 13](https://github.com/orgs/GuicedEE/projects/13). A private Metatron worker serves separately authorised boards. Never point both at the same queue.
+
+## Set up an empty board
+
+1. Create an organisation Projects v2 table. Add Status options Backlog, Ready, In Progress, In Review, Blocked, Done and No Action. Add single-select Workstream and Priority fields (start with Delivery and P1), a numeric Estimate (days), date fields Forecast start and Forecast finish, and display the built-in Repository field.
+2. Save an unfiltered table, a board grouped by Status, a Ready table filtered by status, a Blocked table and a roadmap using the forecast dates. Show the native dependencies in the tables.
+3. Create a tracking issue in the caller repository for run summaries. In each owning repository create labels dark-factory, factory-tooling and kind: implementation. Give each work issue dark-factory, exactly one factory category and one kind. Reserve factory-paused on the tracking issue to suspend pickup.
+4. Start with one reversible documentation issue in Backlog. Specify the outcome, exact file, forbidden changes, test command, expected output and an acceptance checkbox. Under Prerequisites write None or link every dependency and add the same native Blocked by relationships. Add the issue to the project. Fill Workstream, Priority and a positive estimate.
+5. Use South African working days. Start after every blocker finishes. Count the start as day one, round fractional estimates up and skip weekends and public holidays. For example, two days from 15 December 2026 finish on 17 December. Keep dependent work Blocked until prerequisites close.
+
+## Prepare the caller
+
+Use Git, authenticated GitHub CLI with project access and Python 3.11 or later. From a checkout of GuicedEE/DarkFactory at the reviewed revision, substitute the new board number, owner, tracking issue, repository and local target checkout below. Run init only for a new caller.
+
+~~~sh
+python -m darkfactory adopt init ../REPO --board NUMBER --board-owner OWNER --tracking-issue TRACKER --darkfactory-ref SHA --repo OWNER/REPO --secret-convention guiced-agent
+python -m darkfactory adopt check OWNER/REPO
+python -m darkfactory.validate NUMBER --owner OWNER
+python -m darkfactory.queue NUMBER --owner OWNER
+~~~
+
+Commit the generated caller only after reviewing the [adoption checklist](https://github.com/GuicedEE/DarkFactory/blob/master/docs/adopt.md). The maintainer installs the App, grants project and repository permissions, confirms default-branch authority and supplies credentials through Actions. Resolve FAIL and UNKNOWN results. Never paste credentials into an issue. Pin both workflow references to the same reviewed commit.
+
+In factory/plan.json declare the repository push mode and date checked, then key each issue by OWNER/REPO#NUMBER and restrict allowed_paths to its files. Use the [existing plan](../factory/plan.json) as a structural example. In factory/routing.json select available models for author, implementer and repair. Delivery starts disabled. A maintainer reviews permissions and approves the profile before use.
+
+## Run and accept one issue
+
+1. Keep automatic triggers disabled during setup. Run the caller manually with dry-run enabled. Confirm board identity, queue, routing and zero writes. Resolve validation errors and investigate warnings. On Project 13 the separate auth-check input makes a live model request without taking work.
+2. With one writer enabled, move the trial issue to Ready. Enable issue events and the schedule for unattended delivery. A status change alone does not emit an issue event. Check the next scheduled run for an actual claim. A green run with no-ready delivered nothing.
+3. Check the [independent scenario](DARK-FACTORY-SCENARIOS.md) at its recorded revision or an approved skip. Compare the pushed default-branch commit with the allowed paths. Read the verification receipt and repeat the stated test. Move In Review to Done only when the acceptance evidence matches. Recheck downstream blockers.
+4. Preserve run IDs, runner kind, revisions, checks, model, elapsed time, tokens, costs and interventions. For a saved event stream run the following command. Treat missing usage as unknown. Count manual restarts as interventions and separate protected decisions.
+
+~~~sh
+python -m darkfactory.ledger build --events run.jsonl --out run.md --strict
+~~~
+
+See the [protocol](DARK-FACTORY-AGENTIC-STANDARDS.md), [guardrails](DARK-FACTORY-GUARDRAILS.md), [brief](DARK-FACTORY-SUBAGENT-BRIEF.md) and [ledger format](https://github.com/GuicedEE/DarkFactory/blob/master/docs/ledger.md).
+
+## Recover safely
+
+Pause new claims with factory-paused on the tracking issue. Check the last marker, live job, remote tip and evidence before retrying. Reconcile any push already present. Resume an interrupted attempt only after the previous worker has stopped. For a failed author inspect the scenario directory and comments before raising the total author limit. Stop at the repair limit and document the decision needed. Secrets, releases, publication, deployment and destructive actions stay with the maintainer. Remove the pause only when the queue is safe.
+
+For [qualification](https://github.com/GuicedEE/DevelopmentSuite/issues/307), the hosted App delivered three changes without PRs and stopped at the release. The scheduled poll fired but picked up no work. Hosted token login failed on 14 December. After authentication is restored, isolate one probe at a time and prevent scheduled pickup during the manual test window. Set check-command to python factory/qualification/check.py for #23 and #24, with two repairs and three total author attempts. Run #23 before #24 because the impossible file affects later checks. For #25 interrupt only the dedicated test job after its start marker, then resume once and verify a single delivery. Re-enter manual inputs on each dispatch.
+
+The [private controller](https://github.com/GuicedEE/DarkFactoryController/blob/master/README.md) uses a signed-in local worker and disposable VM verification. An empty idle runner list is expected. Keep public workflows outside the private group. The [triage guide](https://github.com/GuicedEE/DarkFactoryController/blob/master/docs/operations/triage.md) covers that queue. This evidence leaves the original unattended two-runner qualification open. Symphony remains optional.
