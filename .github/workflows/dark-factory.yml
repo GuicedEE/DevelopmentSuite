@@ -59,10 +59,9 @@ permissions:
 
 jobs:
   drive:
-    # Events and the board poll start work since DevelopmentSuite#307 began the qualification run (10 Dec 2026).
-    # An issue event only counts when the issue carries the dark-factory label. To hold the factory again, restore
-    # `if: github.event_name == 'workflow_dispatch'`, or use the factory-paused label on the tracking issue.
-    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'dark-factory')
+    # Metatron owns Project 13 qualification. Keep the public caller manual-only
+    # so a scheduled poll or issue event cannot compete with its worker (#307).
+    if: github.event_name == 'workflow_dispatch'
     # The reusable workflow holds the single concurrency group for the board. Do not add a `concurrency:` here: a caller
     # and a called workflow that share a group name deadlock.
     uses: GuicedEE/DarkFactory/.github/workflows/drive-board.yml@6e37bbfee0a80dfe72adf56a1d9ac09cbb37e135
@@ -72,7 +71,7 @@ jobs:
       darkfactory-ref: 6e37bbfee0a80dfe72adf56a1d9ac09cbb37e135
       routing-policy: factory/routing.json
       plan: factory/plan.json
-      # A scheduled run and an issue event are real runs; only a manual dispatch can be a dry run.
+      # Manual dispatch defaults to a dry run.
       dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
       auth-check: ${{ github.event_name == 'workflow_dispatch' && inputs.auth-check }}
       codex-auth: ${{ github.event_name == 'workflow_dispatch' && inputs.auth-check && 'access-token' || vars.DARK_FACTORY_CODEX_AUTH || 'api-key' }}
