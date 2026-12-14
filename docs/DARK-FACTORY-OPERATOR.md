@@ -1,6 +1,6 @@
 # Dark Factory operator guide
 
-Use one writer per project. The public Actions caller owns [Project 13](https://github.com/orgs/GuicedEE/projects/13). A private Metatron worker serves separately authorised boards. Never point both at the same queue.
+Use one writer per project. [Project 13](https://github.com/orgs/GuicedEE/projects/13) uses Metatron for qualification. Keep its public caller paused with factory-paused on #307. The hosted setup below applies to other boards. A private Metatron worker serves separately authorised boards. Never point both at the same queue.
 
 ## Set up an empty board
 
@@ -42,6 +42,12 @@ See the [protocol](DARK-FACTORY-AGENTIC-STANDARDS.md), [guardrails](DARK-FACTORY
 
 Pause new claims with factory-paused on the tracking issue. Check the last marker, live job, remote tip and evidence before retrying. Reconcile any push already present. Resume an interrupted attempt only after the previous worker has stopped. For a failed author inspect the scenario directory and comments before raising the total author limit. Stop at the repair limit and document the decision needed. Secrets, releases, publication, deployment and destructive actions stay with the maintainer. Remove the pause only when the queue is safe.
 
-For [qualification](https://github.com/GuicedEE/DevelopmentSuite/issues/307), the hosted App delivered three changes without PRs and stopped at the release. The scheduled poll fired but picked up no work. Hosted token login failed on 14 December. After authentication is restored, isolate one probe at a time and prevent scheduled pickup during the manual test window. Set check-command to python factory/qualification/check.py for #23 and #24, with two repairs and three total author attempts. Run #23 before #24 because the impossible file affects later checks. For #25 interrupt only the dedicated test job after its start marker, then resume once and verify a single delivery. Re-enter manual inputs on each dispatch.
+## Project 13 on Metatron
 
-The [private controller](https://github.com/GuicedEE/DarkFactoryController/blob/master/README.md) uses a signed-in local worker and disposable VM verification. An empty idle runner list is expected. Keep public workflows outside the private group. The [triage guide](https://github.com/GuicedEE/DarkFactoryController/blob/master/docs/operations/triage.md) covers that queue. This evidence leaves the original unattended two-runner qualification open. Symphony remains optional.
+Probe #23 passed after one repair. Probe #24 escalated after two repair attempts were blocked because the required file was outside scope. Probe #25 resumed once after an interruption and suppressed a duplicate commit.
+
+The [run ledger](https://github.com/GuicedEE/DevelopmentSuite/issues/307#issuecomment-7701753508) separates operator actions from model work. The local worker used read-only Codex and independent Freehand review. Run the qualification check in an isolated clone with python factory/qualification/check.py. Keep the deliberately failing candidate off master. For interrupted work verify the approved digest, base and remote head before resuming. Repeating recovery must leave the same commit.
+
+For a read-only check, select board-preview in the [private controller](https://github.com/GuicedEE/DarkFactoryController/actions/workflows/dark-factory.yml). Inspect the [VM verification](https://github.com/GuicedEE/DarkFactoryController/actions/runs/49305685365) for guest isolation, queue and dispatch counts. An empty runner list between jobs is expected. Keep the private group restricted to the controller. See the [triage guide](https://github.com/GuicedEE/DarkFactoryController/blob/master/docs/operations/triage.md).
+
+The probes used an operator-started harness. The VM preview does not start workers. Neither establishes automatic pickup by a persistent Project 13 worker. Leave the release Blocked. Symphony remains optional.
