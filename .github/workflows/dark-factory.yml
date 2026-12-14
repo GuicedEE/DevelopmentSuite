@@ -36,6 +36,10 @@ on:
         description: "Qualification only: command run in a fresh clone of the default branch after an issue reaches In Review (POSIX quoting, no shell). Empty disables it."
         type: string
         default: ""
+      scenario-author-attempts:
+        description: "Total scenario author attempts per issue, including previous runs. Raise only after resolving the hold."
+        type: number
+        default: 2
       repair-attempts:
         description: "Maximum repair attempts after a failed check or verification (a whole number)."
         type: string
@@ -61,11 +65,11 @@ jobs:
     if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'dark-factory')
     # The reusable workflow holds the single concurrency group for the board. Do not add a `concurrency:` here: a caller
     # and a called workflow that share a group name deadlock.
-    uses: GuicedEE/DarkFactory/.github/workflows/drive-board.yml@74708687060a821e1bd62be0faefbac80d52d867
+    uses: GuicedEE/DarkFactory/.github/workflows/drive-board.yml@6e37bbfee0a80dfe72adf56a1d9ac09cbb37e135
     with:
       board: 13
       board-owner: GuicedEE
-      darkfactory-ref: 74708687060a821e1bd62be0faefbac80d52d867
+      darkfactory-ref: 6e37bbfee0a80dfe72adf56a1d9ac09cbb37e135
       routing-policy: factory/routing.json
       plan: factory/plan.json
       # A scheduled run and an issue event are real runs; only a manual dispatch can be a dry run.
@@ -78,6 +82,7 @@ jobs:
       # Manual runs only: the qualification options of DevelopmentSuite#307. A scheduled run uses the defaults.
       verify: ${{ github.event_name == 'workflow_dispatch' && inputs.verify }}
       check-command: ${{ github.event_name == 'workflow_dispatch' && inputs.check-command || '' }}
+      scenario-author-attempts: ${{ github.event_name == 'workflow_dispatch' && inputs.scenario-author-attempts || 2 }}
       repair-attempts: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.repair-attempts || '2') }}
       resume-interrupted: ${{ github.event_name == 'workflow_dispatch' && inputs.resume-interrupted }}
       # Preferred self-hosted labels. Leave as [] to use the DARK_FACTORY_RUNNER_LABELS variable, or GitHub-hosted only.
