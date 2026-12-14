@@ -38,8 +38,8 @@ on:
         default: ""
       scenario-author-attempts:
         description: "Total scenario author attempts per issue, including previous runs. Raise only after resolving the hold."
-        type: number
-        default: 2
+        type: string
+        default: "2"
       repair-attempts:
         description: "Maximum repair attempts after a failed check or verification (a whole number)."
         type: string
@@ -82,7 +82,7 @@ jobs:
       # Manual runs only: the qualification options of DevelopmentSuite#307. A scheduled run uses the defaults.
       verify: ${{ github.event_name == 'workflow_dispatch' && inputs.verify }}
       check-command: ${{ github.event_name == 'workflow_dispatch' && inputs.check-command || '' }}
-      scenario-author-attempts: ${{ github.event_name == 'workflow_dispatch' && inputs.scenario-author-attempts || 2 }}
+      scenario-author-attempts: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.scenario-author-attempts || '2') }}
       repair-attempts: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.repair-attempts || '2') }}
       resume-interrupted: ${{ github.event_name == 'workflow_dispatch' && inputs.resume-interrupted }}
       # Preferred self-hosted labels. Leave as [] to use the DARK_FACTORY_RUNNER_LABELS variable, or GitHub-hosted only.
