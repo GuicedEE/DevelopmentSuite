@@ -1,16 +1,66 @@
 # Dark Factory operator guide
 
-Use one writer per project. [Project 13](https://github.com/orgs/GuicedEE/projects/13) uses Metatron for qualification. Keep its public caller paused with factory-paused on #307. The hosted setup below applies to other boards. A private Metatron worker serves separately authorised boards. Never point both at the same queue.
+Use one writer per project. [Project 13](https://github.com/orgs/GuicedEE/projects/13) uses Metatron for qualification. Keep its public caller manual-only. The factory-paused label alone did not reliably stop automatic runs. The hosted setup below applies to other boards. A private Metatron worker serves separately authorised boards. Never point both at the same queue.
 
 ## Set up an empty board
 
 1. Create an organisation Projects v2 table. Add Status options Backlog, Ready, In Progress, In Review, Blocked, Done and No Action. Add single-select Workstream and Priority fields (start with Delivery and P1), a numeric Estimate (days), date fields Forecast start and Forecast finish, and display the built-in Repository field.
 2. Save an unfiltered table, a board grouped by Status, a Ready table filtered by status, a Blocked table and a roadmap using the forecast dates. Show the native dependencies in the tables.
-3. Create a tracking issue in the caller repository for run summaries. In each owning repository create labels dark-factory, factory-tooling and kind: implementation. Give each work issue dark-factory, exactly one factory category and one kind. Reserve factory-paused on the tracking issue to suspend pickup.
+3. For hosted setup, create a tracking issue in the caller repository for run summaries. In each owning repository create labels dark-factory, factory-tooling and kind: implementation. Give each work issue dark-factory, exactly one factory category and one kind. Reserve factory-paused on the tracking issue to suspend pickup.
 4. Start with one reversible documentation issue in Backlog. Specify the outcome, exact file, forbidden changes, test command, expected output and an acceptance checkbox. Under Prerequisites write None or link every dependency and add the same native Blocked by relationships. Add the issue to the project. Fill Workstream, Priority and a positive estimate.
 5. Use South African working days. Start after every blocker finishes. Count the start as day one, round fractional estimates up and skip weekends and public holidays. For example, two days from 15 December 2026 finish on 17 December. Keep dependent work Blocked until prerequisites close.
 
-## Prepare the caller
+## Qualify a new board on Metatron
+
+For a single documentation trial on a provisioned Metatron host, skip the hosted setup below. The work issue doubles as the receipt tracker. Use a private GuicedEE project, a GedMarc-authored issue in GuicedEE/DarkFactoryController and a new file. Projects 7 and 16 have separate workers and are excluded.
+
+The signed-in operator needs Git, Python 3.11+, GitHub CLI access to the project, issues and master, native Codex and Ubuntu WSL with the controller's Freehand setup. Use an empty working directory on Metatron.
+
+~~~powershell
+git clone https://github.com/GuicedEE/DarkFactory.git engine
+git -C engine checkout --detach ac3404b2b83bea637c1b04b00e3e837e9ea26369
+git clone https://github.com/GuicedEE/DarkFactoryController.git controller
+git -C controller checkout --detach 4070f7457c7aafb4444855e059c7e4b665a6075e
+$env:PYTHONPATH = (Resolve-Path engine).Path
+$env:QUAL_CODEX = (Get-Content "$env:LOCALAPPDATA/GuicedMetatron/board/codex.path" -Raw).Trim()
+~~~
+
+Use this issue body with a fresh lowercase filename. Keep the opening phrases and final periods for enrollment. Set the three labels and board fields above while the issue is in Backlog.
+
+~~~markdown
+## Outcome
+
+Explain how a first-time operator checks that Backlog is idle, Ready permits pickup only after blockers clear, and Done requires remote commit evidence.
+
+## Scope
+
+Create only docs/operations/first-queue.md. Write a short heading and three plain sentences. No links, commands, other files, releases or configuration changes. Use Metatron with independent Freehand review.
+
+## Prerequisites
+
+None.
+
+## Acceptance
+
+- [ ] Start listening before this item becomes Ready.
+- [ ] Publish one reviewed file on master. Verify git diff --check HEAD^ HEAD and record the commit and SHA-256 digest.
+~~~
+
+Replace NUMBER and ISSUE with the new project and issue numbers. Inspect the local plan before running the final command. Its contents authorize exactly one issue. Keep the plan and its state directory private.
+
+~~~powershell
+python -m darkfactory.validate NUMBER --owner GuicedEE
+python -m darkfactory.queue NUMBER --owner GuicedEE --json
+python controller/metatron/enroll.py NUMBER GuicedEE/DarkFactoryController ISSUE trial.json
+Get-Content trial.json
+python controller/metatron/qualification.py trial.json
+~~~
+
+Wait for the Backlog observation. Within 30 minutes move only this issue to Ready. The listener checks the board every 12 seconds while idle. Watch trial.state/ledger.jsonl for the claim, draft, independent approval, push and Done events. Compare the receipt with master and verify the changed path. The process exits after its enrolled delivery.
+
+Use one plan on one host per issue. A file lock excludes another supervisor on that plan. A PAUSED file inside the state directory stops pickup and the pre-push check. If interrupted, inspect the claim, local candidate and remote before restarting with the same plan. A matching remote commit is reconciled without another push. Investigate a changed tip or partial clone before proceeding. For a controlled recovery test only, add --interrupt-after-push to exit the child after the push and have the supervisor restart it before posting evidence.
+
+## Prepare the hosted caller for other boards
 
 Use Git, authenticated GitHub CLI with project access and Python 3.11 or later. From a checkout of GuicedEE/DarkFactory at the reviewed revision, substitute the new board number, owner, tracking issue, repository and local target checkout below. Run init only for a new caller.
 
@@ -50,4 +100,6 @@ The [run ledger](https://github.com/GuicedEE/DevelopmentSuite/issues/307#issueco
 
 For a read-only check, select board-preview in the [private controller](https://github.com/GuicedEE/DarkFactoryController/actions/workflows/dark-factory.yml). Inspect the [VM verification](https://github.com/GuicedEE/DarkFactoryController/actions/runs/49305685365) for guest isolation, queue and dispatch counts. An empty runner list between jobs is expected. Keep the private group restricted to the controller. See the [triage guide](https://github.com/GuicedEE/DarkFactoryController/blob/master/docs/operations/triage.md).
 
-The probes used an operator-started harness. The VM preview does not start workers. Neither establishes automatic pickup by a persistent Project 13 worker. Leave the release Blocked. Symphony remains optional.
+The [Project 13 pickup test](https://github.com/GuicedEE/DarkFactory/issues/27) observed Backlog before Ready, then delivered one commit. After a deliberate post-push exit, the replacement process matched the remote tip, posted one receipt and closed the issue. A further replay found Done. The [fresh-board trial](https://github.com/orgs/GuicedEE/projects/17) repeated the documented setup from an empty project and [delivered one guide](https://github.com/GuicedEE/DarkFactoryController/issues/2) without action after Ready.
+
+The worker is scoped to a single enrollment and runs on a signed-in Metatron host. It does not replace the continuously installed consumers. Leave the protected release Blocked. Symphony remains optional.
