@@ -36,6 +36,26 @@ Fill in and publish the following before enabling unattended pickup.
 - On rejection record the finding and SHA. For a correctable implementation defect, feed the finding and previous delivery into a bounded repair attempt. Default to two repairs. Preserve the count through restarts and deduplicate by revision. Exhausted repairs, protected work and unresolved gates go to Blocked with a specific reason, owner and next action. Never let a rejected marker silently strand work in review.
 - Keep deployment, publication, releases, destructive actions, credentials and branch protection under maintainer control. Track these explicitly in the forecast. Unattended implementation does not authorise them.
 
+## Browser and database acceptance
+
+Qualify the actual execution identities separately. A successful host test
+does not prove that an isolated implementation process can launch a browser
+or receive cross-session database notifications. Keep the agent sandbox
+enabled. When these capabilities are unavailable, report the limitation
+and hand the tested edits to the executor for host verification. Real
+assertion failures still require investigation.
+
+Use a trusted verifier with fixed commands on the verified default-branch
+revision. Never execute issue-supplied commands in a privileged worker.
+Use disposable local databases and synthetic users. Verify a second
+connection can wake a subscriber after commit, and exercise a real browser
+through disconnect, duplicate delivery, expired cursors and revocation.
+Require all expected check markers, a successful outer process, artifact
+identity, and cleanup before independent acceptance. Bound retries and
+record the failing stage. Recover a verified push by checking that revision
+again instead of replaying implementation. See the
+[Project 16 host procedure](https://github.com/GuicedEE/DarkFactoryController/blob/master/README.md#monitor-host-verification).
+
 ## Prove the board before scaling
 
 Use reversible, authorised work or an isolated fixture. Attach receipts to the board record. Check each row independently.

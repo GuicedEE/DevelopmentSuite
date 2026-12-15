@@ -23,6 +23,9 @@ Use the [unattended board checklist and rehearsal](DARK-FACTORY-AUTONOMY.md) for
 4. Start with one reversible documentation issue in Backlog. Specify the outcome, exact file, forbidden changes, test command, expected output and an acceptance checkbox. Under Prerequisites write None or link every dependency and add the same native Blocked by relationships. Add the issue to the project. Fill Workstream, Priority and a positive estimate.
 5. Use South African working days. Start after every blocker finishes. Count the start as day one, round fractional estimates up and skip weekends and public holidays. For example, two days from 15 December 2026 finish on 17 December. Keep dependent work Blocked until prerequisites close.
 
+For browser or database work, follow the [host acceptance rules](DARK-FACTORY-AUTONOMY.md#browser-and-database-acceptance).
+Prove Chromium startup and cross-session PostgreSQL delivery in the verification account before enabling the queue.
+
 ## Qualify a new board on Metatron
 
 For a single documentation trial on a provisioned Metatron host, skip the hosted setup below. The work issue doubles as the receipt tracker. Use a private GuicedEE project, a GedMarc-authored issue in GuicedEE/DarkFactoryController and a new file. Projects 7 and 16 have separate workers and are excluded.
