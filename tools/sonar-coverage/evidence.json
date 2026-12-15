@@ -1,0 +1,1155 @@
+{
+  "as_of": "2026-12-15T09:41:49+00:00",
+  "projects": [
+    {
+      "repo": "Client",
+      "key": "GuicedEE_Client",
+      "issue": "https://github.com/GuicedEE/Client/issues/3",
+      "branch": "master",
+      "sha": "6320fd5bc0bed9eb42e8e7e6ba3cc7a7f9c55f64",
+      "build": {
+        "sha": "6320fd5bc0bed9eb42e8e7e6ba3cc7a7f9c55f64",
+        "run": "https://github.com/GuicedEE/Client/actions/runs/49481101613",
+        "job": "https://github.com/GuicedEE/Client/actions/runs/49481101613/job/152324531569",
+        "conclusion": "success",
+        "receipt": {
+          "analysis_id": "5be6a7c3-9dcd-47f9-99b5-ca0b3ae8845b",
+          "analysis_revision": "6320fd5bc0bed9eb42e8e7e6ba3cc7a7f9c55f64",
+          "ce_task_id": "AaJ4blhjyICiwwmzjaT4",
+          "covered_lines": 513,
+          "failures": [],
+          "import": "verified",
+          "mapped_classes": 20,
+          "missed_lines": 40,
+          "processing": "SUCCESS",
+          "project_key": "GuicedEE_Client",
+          "quality_gate": "ERROR",
+          "revision": "6320fd5bc0bed9eb42e8e7e6ba3cc7a7f9c55f64",
+          "scanner_outcome": "success",
+          "status": "verified",
+          "test_counts": {
+            "errors": 0,
+            "executed": 173,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 173
+          },
+          "verify_outcome": "success",
+          "xml_path": "target/site/jacoco/jacoco.xml",
+          "xml_sha256": "b544fb14df30342d478cd4f51d6a057e83d69d9a2f8c3c6af0eff30903c657cb"
+        }
+      },
+      "sonar": {
+        "id": "5be6a7c3-9dcd-47f9-99b5-ca0b3ae8845b",
+        "sha": "6320fd5bc0bed9eb42e8e7e6ba3cc7a7f9c55f64",
+        "date": "2026-12-15T06:40:07+0000",
+        "measures": {
+          "coverage": "57.5",
+          "lines_to_cover": "1033",
+          "uncovered_conditions": "71",
+          "uncovered_lines": "520",
+          "new_coverage": "62.80107047279215",
+          "new_conditions_to_cover": "346",
+          "new_uncovered_lines": "348",
+          "new_uncovered_conditions": "69",
+          "conditions_to_cover": "358",
+          "new_lines_to_cover": "775"
+        }
+      }
+    },
+    {
+      "repo": "GuicedInjection",
+      "key": "GuicedEE_GuicedInjection",
+      "issue": "https://github.com/GuicedEE/GuicedInjection/issues/8",
+      "branch": "master",
+      "sha": "18bfe1ceba11aec3af50bda706376f66adbc6a32",
+      "build": {
+        "sha": "18bfe1ceba11aec3af50bda706376f66adbc6a32",
+        "run": "https://github.com/GuicedEE/GuicedInjection/actions/runs/49479106079",
+        "job": "https://github.com/GuicedEE/GuicedInjection/actions/runs/49479106079/job/152317906284",
+        "conclusion": "success",
+        "receipt": {
+          "analysis_id": "0f103b4d-388f-4e6c-a49c-a939ad1ffc0c",
+          "analysis_revision": "18bfe1ceba11aec3af50bda706376f66adbc6a32",
+          "ce_task_id": "AaJ4Y1CgO_w1hT2Qx1I9",
+          "covered_lines": 1659,
+          "failures": [],
+          "import": "verified",
+          "mapped_classes": 23,
+          "missed_lines": 204,
+          "processing": "SUCCESS",
+          "project_key": "GuicedEE_GuicedInjection",
+          "quality_gate": "OK",
+          "revision": "18bfe1ceba11aec3af50bda706376f66adbc6a32",
+          "scanner_outcome": "success",
+          "status": "verified",
+          "test_counts": {
+            "errors": 0,
+            "executed": 92,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 92
+          },
+          "verify_outcome": "success",
+          "xml_path": "target/site/jacoco/jacoco.xml",
+          "xml_sha256": "85baa2b3f8828477cf8192d2541df02e5a1999a1bb6d8d386600512e9e7e83ee"
+        }
+      },
+      "sonar": {
+        "id": "0f103b4d-388f-4e6c-a49c-a939ad1ffc0c",
+        "sha": "18bfe1ceba11aec3af50bda706376f66adbc6a32",
+        "date": "2026-12-15T06:28:00+0000",
+        "measures": {
+          "coverage": "86.4",
+          "lines_to_cover": "1863",
+          "uncovered_conditions": "134",
+          "uncovered_lines": "204",
+          "new_coverage": "88.09840425531915",
+          "new_conditions_to_cover": "368",
+          "new_uncovered_lines": "110",
+          "new_uncovered_conditions": "69",
+          "conditions_to_cover": "620",
+          "new_lines_to_cover": "1136"
+        }
+      }
+    },
+    {
+      "repo": "Guiced-Vert.x",
+      "key": "GuicedEE_Guiced-Vert.x",
+      "issue": "https://github.com/GuicedEE/Guiced-Vert.x/issues/8",
+      "branch": "master",
+      "sha": "882ad705fc279ea9c1b42da54b6de7bc0f9e5f28",
+      "build": {
+        "sha": "882ad705fc279ea9c1b42da54b6de7bc0f9e5f28",
+        "run": "https://github.com/GuicedEE/Guiced-Vert.x/actions/runs/49472303575",
+        "job": "https://github.com/GuicedEE/Guiced-Vert.x/actions/runs/49472303575/job/152295402839",
+        "conclusion": "success",
+        "receipt": {
+          "analysis_id": "8a85acfd-9979-47f5-a1b7-75044c57c4a7",
+          "analysis_revision": "882ad705fc279ea9c1b42da54b6de7bc0f9e5f28",
+          "ce_task_id": "AaJ4NgeecCOvdjZJr17y",
+          "covered_lines": 1712,
+          "failures": [],
+          "import": "verified",
+          "mapped_classes": 72,
+          "missed_lines": 898,
+          "processing": "SUCCESS",
+          "project_key": "GuicedEE_Guiced-Vert.x",
+          "quality_gate": "ERROR",
+          "revision": "882ad705fc279ea9c1b42da54b6de7bc0f9e5f28",
+          "scanner_outcome": "success",
+          "status": "verified",
+          "test_counts": {
+            "errors": 0,
+            "executed": 101,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 101
+          },
+          "verify_outcome": "success",
+          "xml_path": "target/site/jacoco/jacoco.xml",
+          "xml_sha256": "6e18ad20e49465175221fa12e201aacbf66c6c1aa7f1db93b6e04dce0cfad0ac"
+        }
+      },
+      "sonar": {
+        "id": "8a85acfd-9979-47f5-a1b7-75044c57c4a7",
+        "sha": "882ad705fc279ea9c1b42da54b6de7bc0f9e5f28",
+        "date": "2026-12-15T05:38:25+0000",
+        "measures": {
+          "coverage": "60.8",
+          "lines_to_cover": "2610",
+          "uncovered_conditions": "567",
+          "uncovered_lines": "898",
+          "new_coverage": "61.22887864823349",
+          "new_conditions_to_cover": "996",
+          "new_uncovered_lines": "759",
+          "new_uncovered_conditions": "503",
+          "conditions_to_cover": "1124",
+          "new_lines_to_cover": "2259"
+        }
+      }
+    },
+    {
+      "repo": "GuicedVertxPersistence",
+      "key": "GuicedEE_GuicedVertxPersistence",
+      "issue": "https://github.com/GuicedEE/GuicedVertxPersistence/issues/5",
+      "branch": "master",
+      "sha": "e6c5ffe4f999cfa83e95a5a0ee229adca1007338",
+      "build": {
+        "sha": "e6c5ffe4f999cfa83e95a5a0ee229adca1007338",
+        "run": "https://github.com/GuicedEE/GuicedVertxPersistence/actions/runs/49472609182",
+        "job": "https://github.com/GuicedEE/GuicedVertxPersistence/actions/runs/49472609182/job/152296445370",
+        "conclusion": "success",
+        "receipt": {
+          "analysis_id": "9956c9fb-0580-4fb6-a97f-cde8e19bd82a",
+          "analysis_revision": "e6c5ffe4f999cfa83e95a5a0ee229adca1007338",
+          "ce_task_id": "AaJ4QqPgcIpLuR_yZlMo",
+          "covered_lines": 1309,
+          "failures": [],
+          "import": "verified",
+          "mapped_classes": 51,
+          "missed_lines": 498,
+          "processing": "SUCCESS",
+          "project_key": "GuicedEE_GuicedVertxPersistence",
+          "quality_gate": "ERROR",
+          "revision": "e6c5ffe4f999cfa83e95a5a0ee229adca1007338",
+          "scanner_outcome": "success",
+          "status": "verified",
+          "test_counts": {
+            "errors": 0,
+            "executed": 109,
+            "failures": 0,
+            "skipped": 1,
+            "tests": 110
+          },
+          "verify_outcome": "success",
+          "xml_path": "target/site/jacoco/jacoco.xml",
+          "xml_sha256": "f56c411df4a4a7a4607bb9ddaafcc6f1905b36c7b9b1246ce75150f461be7af5"
+        }
+      },
+      "sonar": {
+        "id": "9956c9fb-0580-4fb6-a97f-cde8e19bd82a",
+        "sha": "e6c5ffe4f999cfa83e95a5a0ee229adca1007338",
+        "date": "2026-12-15T05:52:12+0000",
+        "measures": {
+          "coverage": "66.5",
+          "lines_to_cover": "1807",
+          "uncovered_conditions": "445",
+          "uncovered_lines": "498",
+          "new_coverage": "66.45321949484169",
+          "new_conditions_to_cover": "1004",
+          "new_uncovered_lines": "498",
+          "new_uncovered_conditions": "445",
+          "conditions_to_cover": "1004",
+          "new_lines_to_cover": "1807"
+        }
+      }
+    },
+    {
+      "repo": "Cerial",
+      "key": "GuicedEE_Cerial",
+      "issue": "https://github.com/GuicedEE/Cerial/issues/3",
+      "branch": "master",
+      "sha": "f3b5bf1d94467606b0239d348d2abf3c28019caf",
+      "build": {
+        "sha": "f3b5bf1d94467606b0239d348d2abf3c28019caf",
+        "run": "https://github.com/GuicedEE/Cerial/actions/runs/49484487132",
+        "job": "https://github.com/GuicedEE/Cerial/actions/runs/49484487132/job/152335752690",
+        "conclusion": "failure",
+        "receipt": {
+          "failures": [
+            "Maven verification did not succeed on the recorded revision.",
+            "JaCoCo import is missing. The scanner did not produce evidence."
+          ],
+          "import": "unverified",
+          "project_key": "GuicedEE_Cerial",
+          "quality_gate": "unavailable",
+          "revision": "f3b5bf1d94467606b0239d348d2abf3c28019caf",
+          "scanner_outcome": "skipped",
+          "status": "failed",
+          "verify_outcome": "failure",
+          "xml_path": "target/site/jacoco/jacoco.xml"
+        },
+        "maven_summary": {
+          "tests": 17,
+          "failures": 0,
+          "errors": 12,
+          "skipped": 4,
+          "executed": 13
+        },
+        "note": "Surefire stopped Maven verify with 12 test errors and four skips. The scanner was skipped."
+      },
+      "sonar": {
+        "id": "8d6347d9-66d0-45e1-9760-5f026fd03410",
+        "sha": "f894daad4525d4f1616e8c8e8afcf48976e9b4c8",
+        "date": "2026-03-14T02:26:40+0000",
+        "measures": {
+          "new_conditions_to_cover": "0",
+          "new_uncovered_lines": "0",
+          "new_uncovered_conditions": "0",
+          "new_lines_to_cover": "0"
+        }
+      }
+    },
+    {
+      "repo": "ExcelRepresentation",
+      "key": "GuicedEE_ExcelRepresentation",
+      "issue": "https://github.com/GuicedEE/ExcelRepresentation/issues/1",
+      "branch": "master",
+      "sha": "746a372d5aee2e68140c3877f7424b97322c81ed",
+      "build": {
+        "sha": "746a372d5aee2e68140c3877f7424b97322c81ed",
+        "run": "https://github.com/GuicedEE/ExcelRepresentation/actions/runs/49482333118",
+        "job": "https://github.com/GuicedEE/ExcelRepresentation/actions/runs/49482333118/job/152328632420",
+        "conclusion": "success",
+        "receipt": {
+          "analysis_id": "e7b91def-9649-41a2-83a9-568b530678d1",
+          "analysis_revision": "746a372d5aee2e68140c3877f7424b97322c81ed",
+          "ce_task_id": "AaJ4doAS1d6BL5UlgZU6",
+          "covered_lines": 79,
+          "failures": [],
+          "import": "verified",
+          "mapped_classes": 4,
+          "missed_lines": 70,
+          "processing": "SUCCESS",
+          "project_key": "GuicedEE_ExcelRepresentation",
+          "quality_gate": "ERROR",
+          "revision": "746a372d5aee2e68140c3877f7424b97322c81ed",
+          "scanner_outcome": "success",
+          "status": "verified",
+          "test_counts": {
+            "errors": 0,
+            "executed": 4,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 4
+          },
+          "verify_outcome": "success",
+          "xml_path": "target/site/jacoco/jacoco.xml",
+          "xml_sha256": "ad1ce1e03555a3bf4baa52b1cf8146c00986a210f8b669d91aef13b7c2b76363"
+        }
+      },
+      "sonar": {
+        "id": "e7b91def-9649-41a2-83a9-568b530678d1",
+        "sha": "746a372d5aee2e68140c3877f7424b97322c81ed",
+        "date": "2026-12-15T06:49:03+0000",
+        "measures": {
+          "coverage": "50.7",
+          "lines_to_cover": "149",
+          "uncovered_conditions": "35",
+          "uncovered_lines": "70",
+          "new_coverage": "56.33802816901409",
+          "new_conditions_to_cover": "64",
+          "new_uncovered_lines": "27",
+          "new_uncovered_conditions": "35",
+          "conditions_to_cover": "64",
+          "new_lines_to_cover": "78"
+        }
+      }
+    },
+    {
+      "repo": "FaultTolerance",
+      "key": "GuicedEE_FaultTolerance",
+      "issue": "https://github.com/GuicedEE/FaultTolerance/issues/3",
+      "branch": "master",
+      "sha": "0412ec2dae18973d029c1e234180427dce982886",
+      "build": {
+        "sha": "0412ec2dae18973d029c1e234180427dce982886",
+        "run": "https://github.com/GuicedEE/FaultTolerance/actions/runs/49485302667",
+        "job": "https://github.com/GuicedEE/FaultTolerance/actions/runs/49485302667/job/152338424665",
+        "conclusion": "failure",
+        "receipt": {
+          "covered_lines": 340,
+          "failures": [
+            "SonarCloud automatic analysis does not import JaCoCo XML."
+          ],
+          "import": "unverified",
+          "mapped_classes": 14,
+          "missed_lines": 74,
+          "project_key": "GuicedEE_FaultTolerance",
+          "quality_gate": "unavailable",
+          "revision": "0412ec2dae18973d029c1e234180427dce982886",
+          "scanner_outcome": "skipped",
+          "status": "failed",
+          "test_counts": {
+            "errors": 0,
+            "executed": 33,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 33
+          },
+          "verify_outcome": "success",
+          "xml_path": "target/site/jacoco/jacoco.xml",
+          "xml_sha256": "cdbabc1d87c1dc34432cf90ef785df4a23621a577f368bf575d958ed0ee6e6db"
+        }
+      },
+      "sonar": {
+        "id": "67f08279-17e8-431f-9e25-cdbdd4ccef64",
+        "sha": "0412ec2dae18973d029c1e234180427dce982886",
+        "date": "2026-12-15T07:08:27+0000",
+        "measures": {
+          "new_conditions_to_cover": "0",
+          "new_uncovered_lines": "0",
+          "new_uncovered_conditions": "0",
+          "new_lines_to_cover": "0"
+        }
+      }
+    },
+    {
+      "repo": "GraphQL",
+      "key": "GuicedEE_GraphQL",
+      "issue": "https://github.com/GuicedEE/GraphQL/issues/3",
+      "branch": "master",
+      "sha": "81c3e625c6e6e76323d61a1ef28efe06af796946",
+      "build": {
+        "sha": "81c3e625c6e6e76323d61a1ef28efe06af796946",
+        "run": "https://github.com/GuicedEE/GraphQL/actions/runs/49485315346",
+        "job": "https://github.com/GuicedEE/GraphQL/actions/runs/49485315346/job/152338466694",
+        "conclusion": "success",
+        "receipt": {
+          "analysis_id": "0bba9d7d-13b2-466d-97fc-dbe640144ef7",
+          "analysis_revision": "81c3e625c6e6e76323d61a1ef28efe06af796946",
+          "ce_task_id": "AaJ4inKGbumlkOZgiwtm",
+          "covered_lines": 202,
+          "failures": [],
+          "import": "verified",
+          "mapped_classes": 5,
+          "missed_lines": 150,
+          "processing": "SUCCESS",
+          "project_key": "GuicedEE_GraphQL",
+          "quality_gate": "ERROR",
+          "revision": "81c3e625c6e6e76323d61a1ef28efe06af796946",
+          "scanner_outcome": "success",
+          "status": "verified",
+          "test_counts": {
+            "errors": 0,
+            "executed": 12,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 12
+          },
+          "verify_outcome": "success",
+          "xml_path": "target/site/jacoco/jacoco.xml",
+          "xml_sha256": "f1e656a3dce413aa0b988fd48a2f82cb1dc5808cff32691ad85cf1c7a3c1a04e"
+        }
+      },
+      "sonar": {
+        "id": "0bba9d7d-13b2-466d-97fc-dbe640144ef7",
+        "sha": "81c3e625c6e6e76323d61a1ef28efe06af796946",
+        "date": "2026-12-15T07:10:49+0000",
+        "measures": {
+          "coverage": "52.3",
+          "lines_to_cover": "352",
+          "uncovered_conditions": "101",
+          "uncovered_lines": "150",
+          "new_coverage": "49.06832298136646",
+          "new_conditions_to_cover": "174",
+          "new_uncovered_lines": "145",
+          "new_uncovered_conditions": "101",
+          "conditions_to_cover": "174",
+          "new_lines_to_cover": "309"
+        }
+      }
+    },
+    {
+      "repo": "GuicedRabbit",
+      "key": "GuicedEE_GuicedRabbit",
+      "issue": "https://github.com/GuicedEE/GuicedRabbit/issues/2",
+      "branch": "master",
+      "sha": "e3c4c3c9cb7fbd9d99628bde782e1afcabf0c1a7",
+      "build": {
+        "sha": "e3c4c3c9cb7fbd9d99628bde782e1afcabf0c1a7",
+        "run": "https://github.com/GuicedEE/GuicedRabbit/actions/runs/49478471162",
+        "job": "https://github.com/GuicedEE/GuicedRabbit/actions/runs/49478471162/job/152315779502",
+        "conclusion": "success",
+        "receipt": {
+          "analysis_id": "091cfa3d-f1d5-4bed-aaa7-cc40b14b093e",
+          "analysis_revision": "e3c4c3c9cb7fbd9d99628bde782e1afcabf0c1a7",
+          "ce_task_id": "AaJ4XdpVcIpLuR_yZqzA",
+          "covered_lines": 434,
+          "failures": [],
+          "import": "verified",
+          "mapped_classes": 14,
+          "missed_lines": 231,
+          "processing": "SUCCESS",
+          "project_key": "GuicedEE_GuicedRabbit",
+          "quality_gate": "ERROR",
+          "revision": "e3c4c3c9cb7fbd9d99628bde782e1afcabf0c1a7",
+          "scanner_outcome": "success",
+          "status": "verified",
+          "test_counts": {
+            "errors": 0,
+            "executed": 10,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10
+          },
+          "verify_outcome": "success",
+          "xml_path": "target/site/jacoco/jacoco.xml",
+          "xml_sha256": "f8118d75ca311d12e30963cb9805a3f0bd31735d9c8256224ecb7763c5d54332"
+        }
+      },
+      "sonar": {
+        "id": "091cfa3d-f1d5-4bed-aaa7-cc40b14b093e",
+        "sha": "e3c4c3c9cb7fbd9d99628bde782e1afcabf0c1a7",
+        "date": "2026-12-15T06:22:04+0000",
+        "measures": {
+          "coverage": "60.4",
+          "lines_to_cover": "665",
+          "uncovered_conditions": "108",
+          "uncovered_lines": "231",
+          "new_coverage": "61.64817749603804",
+          "new_conditions_to_cover": "186",
+          "new_uncovered_lines": "138",
+          "new_uncovered_conditions": "104",
+          "conditions_to_cover": "192",
+          "new_lines_to_cover": "445"
+        }
+      }
+    },
+    {
+      "repo": "GuicedTelemetry",
+      "key": "GuicedEE_GuicedTelemetry",
+      "issue": "https://github.com/GuicedEE/GuicedTelemetry/issues/6",
+      "branch": "master",
+      "sha": "3db25a59b5d162979a99bccf7504aaeab4ec5320",
+      "build": {
+        "sha": "3db25a59b5d162979a99bccf7504aaeab4ec5320",
+        "run": "https://github.com/GuicedEE/GuicedTelemetry/actions/runs/49487942068",
+        "job": "https://github.com/GuicedEE/GuicedTelemetry/actions/runs/49487942068/job/152347184586",
+        "conclusion": "failure",
+        "receipt": {
+          "failures": [
+            "Maven verification did not succeed on the recorded revision.",
+            "JaCoCo import is missing. The scanner did not produce evidence."
+          ],
+          "import": "unverified",
+          "project_key": "GuicedEE_GuicedTelemetry",
+          "quality_gate": "unavailable",
+          "revision": "3db25a59b5d162979a99bccf7504aaeab4ec5320",
+          "scanner_outcome": "skipped",
+          "status": "failed",
+          "verify_outcome": "failure",
+          "xml_path": "target/site/jacoco/jacoco.xml"
+        },
+        "maven_summary": {
+          "tests": 23,
+          "failures": 3,
+          "errors": 0,
+          "skipped": 0,
+          "executed": 23
+        },
+        "note": "Surefire stopped Maven verify with three test failures. The scanner was skipped."
+      },
+      "sonar": {
+        "id": "c7c2a40c-847e-4013-9843-1c1a840b0085",
+        "sha": "aaeecd15e5e8855f8676dcba3c458c8feacbb12e",
+        "date": "2026-03-12T23:18:58+0000",
+        "measures": {
+          "coverage": "64.4",
+          "lines_to_cover": "305",
+          "uncovered_conditions": "67",
+          "uncovered_lines": "90",
+          "new_coverage": "66.66666666666667",
+          "new_conditions_to_cover": "0",
+          "new_uncovered_lines": "4",
+          "new_uncovered_conditions": "0",
+          "conditions_to_cover": "136",
+          "new_lines_to_cover": "12"
+        }
+      }
+    },
+    {
+      "repo": "GuicedVertxSockets",
+      "key": "GuicedEE_GuicedVertxSockets",
+      "issue": "https://github.com/GuicedEE/GuicedVertxSockets/issues/2",
+      "branch": "master",
+      "sha": "528bb53b5a78c5767fe793e916a4e377414134c7",
+      "build": {
+        "sha": "528bb53b5a78c5767fe793e916a4e377414134c7",
+        "run": "https://github.com/GuicedEE/GuicedVertxSockets/actions/runs/49485495743",
+        "job": "https://github.com/GuicedEE/GuicedVertxSockets/actions/runs/49485495743/job/152339072378",
+        "conclusion": "success",
+        "receipt": {
+          "analysis_id": "20ab61ba-6b3a-4db5-879b-6fc78b518885",
+          "analysis_revision": "528bb53b5a78c5767fe793e916a4e377414134c7",
+          "ce_task_id": "AaJ4ifIwcCOvdjZJsH4V",
+          "covered_lines": 161,
+          "failures": [],
+          "import": "verified",
+          "mapped_classes": 5,
+          "missed_lines": 43,
+          "processing": "SUCCESS",
+          "project_key": "GuicedEE_GuicedVertxSockets",
+          "quality_gate": "ERROR",
+          "revision": "528bb53b5a78c5767fe793e916a4e377414134c7",
+          "scanner_outcome": "success",
+          "status": "verified",
+          "test_counts": {
+            "errors": 0,
+            "executed": 5,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 5
+          },
+          "verify_outcome": "success",
+          "xml_path": "target/site/jacoco/jacoco.xml",
+          "xml_sha256": "fac1b41c47fd968ae9eb79f9cdeba49891ae64c6cd32eb1ee921d2d7ad6103f7"
+        }
+      },
+      "sonar": {
+        "id": "20ab61ba-6b3a-4db5-879b-6fc78b518885",
+        "sha": "528bb53b5a78c5767fe793e916a4e377414134c7",
+        "date": "2026-12-15T07:10:22+0000",
+        "measures": {
+          "coverage": "74.3",
+          "lines_to_cover": "204",
+          "uncovered_conditions": "28",
+          "uncovered_lines": "43",
+          "new_coverage": "76.47058823529412",
+          "new_conditions_to_cover": "58",
+          "new_uncovered_lines": "23",
+          "new_uncovered_conditions": "21",
+          "conditions_to_cover": "72",
+          "new_lines_to_cover": "129"
+        }
+      }
+    },
+    {
+      "repo": "GuicedVertxWeb",
+      "key": "GuicedEE_GuicedVertxWeb",
+      "issue": "https://github.com/GuicedEE/GuicedVertxWeb/issues/5",
+      "branch": "master",
+      "sha": "c6f8080eb300f852ad2bd21f357729ff994b1a18",
+      "build": {
+        "sha": "c6f8080eb300f852ad2bd21f357729ff994b1a18",
+        "run": "https://github.com/GuicedEE/GuicedVertxWeb/actions/runs/49487660540",
+        "job": "https://github.com/GuicedEE/GuicedVertxWeb/actions/runs/49487660540/job/152346251017",
+        "conclusion": "success",
+        "receipt": {
+          "analysis_id": "a968495d-8064-4b24-a04d-87d7d0015c38",
+          "analysis_revision": "c6f8080eb300f852ad2bd21f357729ff994b1a18",
+          "ce_task_id": "AaJ4l3JxO_w1hT2Qx_dB",
+          "covered_lines": 310,
+          "failures": [],
+          "import": "verified",
+          "mapped_classes": 7,
+          "missed_lines": 42,
+          "processing": "SUCCESS",
+          "project_key": "GuicedEE_GuicedVertxWeb",
+          "quality_gate": "ERROR",
+          "revision": "c6f8080eb300f852ad2bd21f357729ff994b1a18",
+          "scanner_outcome": "success",
+          "status": "verified",
+          "test_counts": {
+            "errors": 0,
+            "executed": 14,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 14
+          },
+          "verify_outcome": "success",
+          "xml_path": "target/site/jacoco/jacoco.xml",
+          "xml_sha256": "80a1620063fade26a0887222063699cbcb9cc6fe64a45f55afcb8855f8c84c20"
+        }
+      },
+      "sonar": {
+        "id": "a968495d-8064-4b24-a04d-87d7d0015c38",
+        "sha": "c6f8080eb300f852ad2bd21f357729ff994b1a18",
+        "date": "2026-12-15T07:24:58+0000",
+        "measures": {
+          "coverage": "76.7",
+          "lines_to_cover": "352",
+          "uncovered_conditions": "85",
+          "uncovered_lines": "42",
+          "new_coverage": "77.0",
+          "new_conditions_to_cover": "182",
+          "new_uncovered_lines": "34",
+          "new_uncovered_conditions": "81",
+          "conditions_to_cover": "192",
+          "new_lines_to_cover": "318"
+        }
+      }
+    },
+    {
+      "repo": "Health",
+      "key": "GuicedEE_Health",
+      "issue": "https://github.com/GuicedEE/Health/issues/3",
+      "branch": "master",
+      "sha": "8363b2331f04a235032ab53fd42c9d9350ba2f90",
+      "build": {
+        "sha": "8363b2331f04a235032ab53fd42c9d9350ba2f90",
+        "run": "https://github.com/GuicedEE/Health/actions/runs/49487691587",
+        "job": "https://github.com/GuicedEE/Health/actions/runs/49487691587/job/152346352105",
+        "conclusion": "failure",
+        "receipt": {
+          "failures": [
+            "Maven verification did not succeed on the recorded revision.",
+            "JaCoCo import is missing. The scanner did not produce evidence."
+          ],
+          "import": "unverified",
+          "project_key": "GuicedEE_Health",
+          "quality_gate": "unavailable",
+          "revision": "8363b2331f04a235032ab53fd42c9d9350ba2f90",
+          "scanner_outcome": "skipped",
+          "status": "failed",
+          "verify_outcome": "failure",
+          "xml_path": "target/site/jacoco/jacoco.xml"
+        },
+        "maven_summary": {
+          "tests": 17,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "executed": 17
+        },
+        "note": "Surefire stopped Maven verify with one test failure. The scanner was skipped."
+      },
+      "sonar": {
+        "id": "ccbe5580-2fae-44ad-abe0-e029f362086c",
+        "sha": "0814870440242cf10321950246a3a09bc9a43d9a",
+        "date": "2026-03-12T23:20:41+0000",
+        "measures": {
+          "coverage": "72.6",
+          "lines_to_cover": "141",
+          "uncovered_conditions": "23",
+          "uncovered_lines": "31",
+          "new_coverage": "100.0",
+          "new_conditions_to_cover": "0",
+          "new_uncovered_lines": "0",
+          "new_uncovered_conditions": "0",
+          "conditions_to_cover": "56",
+          "new_lines_to_cover": "16"
+        }
+      }
+    },
+    {
+      "repo": "JsonRepresentation",
+      "key": "GuicedEE_JsonRepresentation",
+      "issue": "https://github.com/GuicedEE/JsonRepresentation/issues/1",
+      "branch": "master",
+      "sha": "89b47accff1f116e383216098c047cadac7a15b5",
+      "build": {
+        "sha": "89b47accff1f116e383216098c047cadac7a15b5",
+        "run": "https://github.com/GuicedEE/JsonRepresentation/actions/runs/49477733179",
+        "job": "https://github.com/GuicedEE/JsonRepresentation/actions/runs/49477733179/job/152325684827",
+        "conclusion": "failure",
+        "receipt": {
+          "analysis_id": "f2cac887-721f-41a9-af77-c5a3969167c2",
+          "analysis_revision": "89b47accff1f116e383216098c047cadac7a15b5",
+          "ce_task_id": "AaJ4cdKyO_w1hT2Qx4sf",
+          "covered_lines": 399,
+          "failures": [],
+          "import": "verified",
+          "mapped_classes": 50,
+          "missed_lines": 308,
+          "processing": "SUCCESS",
+          "project_key": "GuicedEE_JsonRepresentation",
+          "quality_gate": "ERROR",
+          "revision": "89b47accff1f116e383216098c047cadac7a15b5",
+          "scanner_outcome": "success",
+          "status": "verified",
+          "test_counts": {
+            "errors": 0,
+            "executed": 39,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 39
+          },
+          "verify_outcome": "success",
+          "xml_path": "target/site/jacoco/jacoco.xml",
+          "xml_sha256": "eea51a22827e0c295d3f4792ffc47b80a7c4245150defce606e3616dcdfefa4e"
+        },
+        "note": "Coverage receipt verified before the separate Maven publish step failed with HTTP 503."
+      },
+      "sonar": {
+        "id": "f2cac887-721f-41a9-af77-c5a3969167c2",
+        "sha": "89b47accff1f116e383216098c047cadac7a15b5",
+        "date": "2026-12-15T06:43:53+0000",
+        "measures": {
+          "coverage": "50.7",
+          "lines_to_cover": "707",
+          "uncovered_conditions": "139",
+          "uncovered_lines": "308",
+          "new_coverage": "52.36220472440945",
+          "new_conditions_to_cover": "166",
+          "new_uncovered_lines": "134",
+          "new_uncovered_conditions": "108",
+          "conditions_to_cover": "200",
+          "new_lines_to_cover": "342"
+        }
+      }
+    },
+    {
+      "repo": "Metrics",
+      "key": "GuicedEE_Metrics",
+      "issue": "https://github.com/GuicedEE/Metrics/issues/4",
+      "branch": "master",
+      "sha": "3409808608108c47ea62a5f21a59e833af46dd4f",
+      "build": {
+        "sha": "3409808608108c47ea62a5f21a59e833af46dd4f",
+        "run": "https://github.com/GuicedEE/Metrics/actions/runs/49487437159",
+        "job": "https://github.com/GuicedEE/Metrics/actions/runs/49487437159/job/152345509490",
+        "conclusion": "success",
+        "maven_summary": {
+          "tests": 29,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "executed": 29
+        },
+        "note": "Scanner and receipt were skipped. Maven logged a JaCoCo report goal and bundle, but provides no fresh XML receipt.",
+        "scanner": "skipped",
+        "xml_observation": "report goal logged only"
+      },
+      "sonar": {
+        "id": "caae30c2-3e91-478a-903c-b199f801263e",
+        "sha": "ffcdc218697dd18edb89df13423859097c449bf1",
+        "date": "2026-03-12T23:19:44+0000",
+        "measures": {
+          "coverage": "43.7",
+          "lines_to_cover": "563",
+          "uncovered_conditions": "107",
+          "uncovered_lines": "291",
+          "new_conditions_to_cover": "0",
+          "new_uncovered_lines": "0",
+          "new_uncovered_conditions": "0",
+          "conditions_to_cover": "144",
+          "new_lines_to_cover": "0"
+        }
+      }
+    },
+    {
+      "repo": "microprofile-config",
+      "key": "GuicedEE_microprofile-config",
+      "issue": "https://github.com/GuicedEE/microprofile-config/issues/4",
+      "branch": "master",
+      "sha": "da746643f7b8f9bf7b774c84f4501c1c16874927",
+      "build": {
+        "sha": "da746643f7b8f9bf7b774c84f4501c1c16874927",
+        "run": "https://github.com/GuicedEE/microprofile-config/actions/runs/49490263441",
+        "job": "https://github.com/GuicedEE/microprofile-config/actions/runs/49490263441/job/152354940983",
+        "conclusion": "success",
+        "receipt": {
+          "analysis_id": "7a93bbd3-1cc9-4a54-a6fd-a3dcc8b47177",
+          "analysis_revision": "da746643f7b8f9bf7b774c84f4501c1c16874927",
+          "ce_task_id": "AaJ4p6f-FXuIZ-cYi21b",
+          "covered_lines": 202,
+          "failures": [],
+          "import": "verified",
+          "mapped_classes": 14,
+          "missed_lines": 132,
+          "processing": "SUCCESS",
+          "project_key": "GuicedEE_microprofile-config",
+          "quality_gate": "ERROR",
+          "revision": "da746643f7b8f9bf7b774c84f4501c1c16874927",
+          "scanner_outcome": "success",
+          "status": "verified",
+          "test_counts": {
+            "errors": 0,
+            "executed": 18,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 18
+          },
+          "verify_outcome": "success",
+          "xml_path": "target/site/jacoco/jacoco.xml",
+          "xml_sha256": "8d7eac7174ccdd31d4c2181975235a3131405a8e539d57d38c3b77bdc31a42c0"
+        }
+      },
+      "sonar": {
+        "id": "7a93bbd3-1cc9-4a54-a6fd-a3dcc8b47177",
+        "sha": "da746643f7b8f9bf7b774c84f4501c1c16874927",
+        "date": "2026-12-15T07:42:40+0000",
+        "measures": {
+          "coverage": "54.8",
+          "lines_to_cover": "334",
+          "uncovered_conditions": "120",
+          "uncovered_lines": "132",
+          "new_coverage": "53.83177570093458",
+          "new_conditions_to_cover": "224",
+          "new_uncovered_lines": "127",
+          "new_uncovered_conditions": "120",
+          "conditions_to_cover": "224",
+          "new_lines_to_cover": "311"
+        }
+      }
+    },
+    {
+      "repo": "OpenAPI",
+      "key": "GuicedEE_OpenAPI",
+      "issue": "https://github.com/GuicedEE/OpenAPI/issues/4",
+      "branch": "master",
+      "sha": "e2339b9fec14209821c6cdd1b1a2ca8f22992b35",
+      "build": {
+        "sha": "e2339b9fec14209821c6cdd1b1a2ca8f22992b35",
+        "run": "https://github.com/GuicedEE/OpenAPI/actions/runs/49490325880",
+        "job": "https://github.com/GuicedEE/OpenAPI/actions/runs/49490325880/job/152355151000",
+        "conclusion": "failure",
+        "receipt": {
+          "failures": [
+            "Maven verification did not succeed on the recorded revision.",
+            "JaCoCo import is missing. The scanner did not produce evidence."
+          ],
+          "import": "unverified",
+          "project_key": "GuicedEE_OpenAPI",
+          "quality_gate": "unavailable",
+          "revision": "e2339b9fec14209821c6cdd1b1a2ca8f22992b35",
+          "scanner_outcome": "skipped",
+          "status": "failed",
+          "verify_outcome": "failure",
+          "xml_path": "target/site/jacoco/jacoco.xml"
+        },
+        "maven_summary": {
+          "tests": 17,
+          "failures": 0,
+          "errors": 1,
+          "skipped": 0,
+          "executed": 17
+        },
+        "note": "Surefire stopped Maven verify with one test error. The scanner was skipped."
+      },
+      "sonar": {
+        "id": "8cb6c52a-f206-4cd5-9529-d5929a78e5a8",
+        "sha": "fcba9d7a11b182a8a30d78f5938ca5f485e1eab6",
+        "date": "2026-03-12T23:19:29+0000",
+        "measures": {
+          "coverage": "67.1",
+          "lines_to_cover": "141",
+          "uncovered_conditions": "22",
+          "uncovered_lines": "35",
+          "new_conditions_to_cover": "0",
+          "new_uncovered_lines": "0",
+          "new_uncovered_conditions": "0",
+          "conditions_to_cover": "32",
+          "new_lines_to_cover": "0"
+        }
+      }
+    },
+    {
+      "repo": "Rest-Client",
+      "key": "GuicedEE_Rest-Client",
+      "issue": "https://github.com/GuicedEE/Rest-Client/issues/3",
+      "branch": "master",
+      "sha": "1db41c30ae3432daa5f3d0a3b6ff7a06d1e46210",
+      "build": {
+        "sha": "1db41c30ae3432daa5f3d0a3b6ff7a06d1e46210",
+        "run": "https://github.com/GuicedEE/Rest-Client/actions/runs/49490989991",
+        "job": "https://github.com/GuicedEE/Rest-Client/actions/runs/49490989991/job/152357338872",
+        "conclusion": "success",
+        "receipt": {
+          "analysis_id": "f9132420-63fc-4de8-92c8-905cabdfac47",
+          "analysis_revision": "1db41c30ae3432daa5f3d0a3b6ff7a06d1e46210",
+          "ce_task_id": "AaJ4rHdBAfG1vyPIVE4W",
+          "covered_lines": 516,
+          "failures": [],
+          "import": "verified",
+          "mapped_classes": 32,
+          "missed_lines": 214,
+          "processing": "SUCCESS",
+          "project_key": "GuicedEE_Rest-Client",
+          "quality_gate": "ERROR",
+          "revision": "1db41c30ae3432daa5f3d0a3b6ff7a06d1e46210",
+          "scanner_outcome": "success",
+          "status": "verified",
+          "test_counts": {
+            "errors": 0,
+            "executed": 12,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 12
+          },
+          "verify_outcome": "success",
+          "xml_path": "target/site/jacoco/jacoco.xml",
+          "xml_sha256": "8a145e8a3661db7208e364da06921d0613a2bc1f6524fea72890f34f4418b143"
+        }
+      },
+      "sonar": {
+        "id": "f9132420-63fc-4de8-92c8-905cabdfac47",
+        "sha": "1db41c30ae3432daa5f3d0a3b6ff7a06d1e46210",
+        "date": "2026-12-15T07:47:54+0000",
+        "measures": {
+          "coverage": "61.0",
+          "lines_to_cover": "730",
+          "uncovered_conditions": "240",
+          "uncovered_lines": "214",
+          "new_coverage": "62.48612652608213",
+          "new_conditions_to_cover": "347",
+          "new_uncovered_lines": "156",
+          "new_uncovered_conditions": "182",
+          "conditions_to_cover": "433",
+          "new_lines_to_cover": "554"
+        }
+      }
+    },
+    {
+      "repo": "RestServices",
+      "key": "GuicedEE_RestServices",
+      "issue": "https://github.com/GuicedEE/RestServices/issues/5",
+      "branch": "master",
+      "sha": "0176ee4354be728ccaa9cab678419f97fa93e106",
+      "build": {
+        "sha": "0176ee4354be728ccaa9cab678419f97fa93e106",
+        "run": "https://github.com/GuicedEE/RestServices/actions/runs/49483138727",
+        "job": "https://github.com/GuicedEE/RestServices/actions/runs/49483138727/job/152331314632",
+        "conclusion": "failure",
+        "receipt": {
+          "failures": [
+            "Maven verification did not succeed on the recorded revision.",
+            "JaCoCo import is missing. The scanner did not produce evidence."
+          ],
+          "import": "unverified",
+          "project_key": "GuicedEE_RestServices",
+          "quality_gate": "unavailable",
+          "revision": "0176ee4354be728ccaa9cab678419f97fa93e106",
+          "scanner_outcome": "skipped",
+          "status": "failed",
+          "verify_outcome": "failure",
+          "xml_path": "target/site/jacoco/jacoco.xml"
+        },
+        "note": "Maven Enforcer rejected a dependency before tests. The scanner was skipped."
+      },
+      "sonar": {
+        "id": "6c59d6e2-9565-439e-88db-761882628095",
+        "sha": "e0a37a8c2c34a78ce0f6d2c6c5760b9bf302fa08",
+        "date": "2026-05-02T19:26:44+0000",
+        "measures": {
+          "coverage": "31.9",
+          "lines_to_cover": "820",
+          "uncovered_conditions": "382",
+          "uncovered_lines": "519",
+          "new_coverage": "31.948640483383684",
+          "new_conditions_to_cover": "504",
+          "new_uncovered_lines": "519",
+          "new_uncovered_conditions": "382",
+          "conditions_to_cover": "504",
+          "new_lines_to_cover": "820"
+        }
+      }
+    },
+    {
+      "repo": "SwaggerUI",
+      "key": "GuicedEE_SwaggerUI",
+      "issue": "https://github.com/GuicedEE/SwaggerUI/issues/3",
+      "branch": "master",
+      "sha": "9e78781a18c251327c5a82e1ed45d91a46972355",
+      "build": {
+        "sha": "9e78781a18c251327c5a82e1ed45d91a46972355",
+        "run": "https://github.com/GuicedEE/SwaggerUI/actions/runs/49490161130",
+        "job": "https://github.com/GuicedEE/SwaggerUI/actions/runs/49490161130/job/152354600805",
+        "conclusion": "success",
+        "receipt": {
+          "analysis_id": "5845c07e-6c9d-44fe-ad43-e4498f7e3602",
+          "analysis_revision": "9e78781a18c251327c5a82e1ed45d91a46972355",
+          "ce_task_id": "AaJ4p8gLFXuIZ-cYi213",
+          "covered_lines": 63,
+          "failures": [],
+          "import": "verified",
+          "mapped_classes": 2,
+          "missed_lines": 12,
+          "processing": "SUCCESS",
+          "project_key": "GuicedEE_SwaggerUI",
+          "quality_gate": "OK",
+          "revision": "9e78781a18c251327c5a82e1ed45d91a46972355",
+          "scanner_outcome": "success",
+          "status": "verified",
+          "test_counts": {
+            "errors": 0,
+            "executed": 3,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 3
+          },
+          "verify_outcome": "success",
+          "xml_path": "target/site/jacoco/jacoco.xml",
+          "xml_sha256": "4ee4425c3b47ba9c79cb3c1bef7ba258131b5af2cc2116ce9ff73e30c6e3082b"
+        }
+      },
+      "sonar": {
+        "id": "5845c07e-6c9d-44fe-ad43-e4498f7e3602",
+        "sha": "9e78781a18c251327c5a82e1ed45d91a46972355",
+        "date": "2026-12-15T07:42:52+0000",
+        "measures": {
+          "coverage": "84.7",
+          "lines_to_cover": "75",
+          "uncovered_conditions": "5",
+          "uncovered_lines": "12",
+          "new_coverage": "86.45833333333333",
+          "new_conditions_to_cover": "34",
+          "new_uncovered_lines": "8",
+          "new_uncovered_conditions": "5",
+          "conditions_to_cover": "36",
+          "new_lines_to_cover": "62"
+        }
+      }
+    },
+    {
+      "repo": "XMLRepresentation",
+      "key": "GuicedEE_XMLRepresentation",
+      "issue": "https://github.com/GuicedEE/XMLRepresentation/issues/1",
+      "branch": "master",
+      "sha": "543d71475f224b32f00fad9691abd318e380a7fb",
+      "build": {
+        "sha": "543d71475f224b32f00fad9691abd318e380a7fb",
+        "run": "https://github.com/GuicedEE/XMLRepresentation/actions/runs/49482327842",
+        "job": "https://github.com/GuicedEE/XMLRepresentation/actions/runs/49482327842/job/152328615498",
+        "conclusion": "failure",
+        "receipt": {
+          "analysis_id": "d81d228f-05b0-4011-aea5-4f3a3d7b5c1e",
+          "analysis_revision": "543d71475f224b32f00fad9691abd318e380a7fb",
+          "ce_task_id": "AaJ4dy631d6BL5UlgZfB",
+          "failures": [
+            "JaCoCo XML is missing.",
+            "JaCoCo import is missing. The scanner did not import the expected XML."
+          ],
+          "import": "unverified",
+          "processing": "SUCCESS",
+          "project_key": "GuicedEE_XMLRepresentation",
+          "quality_gate": "ERROR",
+          "revision": "543d71475f224b32f00fad9691abd318e380a7fb",
+          "scanner_outcome": "success",
+          "status": "failed",
+          "test_counts": {
+            "errors": 0,
+            "executed": 9,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 9
+          },
+          "verify_outcome": "success",
+          "xml_path": "target/site/jacoco/jacoco.xml"
+        }
+      },
+      "sonar": {
+        "id": "d81d228f-05b0-4011-aea5-4f3a3d7b5c1e",
+        "sha": "543d71475f224b32f00fad9691abd318e380a7fb",
+        "date": "2026-12-15T06:49:45+0000",
+        "measures": {
+          "coverage": "0.0",
+          "lines_to_cover": "74",
+          "uncovered_lines": "74",
+          "new_coverage": "0.0",
+          "new_conditions_to_cover": "0",
+          "new_uncovered_lines": "44",
+          "new_uncovered_conditions": "0",
+          "new_lines_to_cover": "44"
+        }
+      }
+    },
+    {
+      "repo": "GuicedCDI",
+      "key": "GuicedEE_GuicedCDI",
+      "issue": "https://github.com/GuicedEE/GuicedCDI/issues/9",
+      "read_only": true,
+      "branch": "master",
+      "sha": "877233a18d595c90f51bf65b468506cc765a889b",
+      "build": {
+        "sha": "877233a18d595c90f51bf65b468506cc765a889b",
+        "run": "https://github.com/GuicedEE/GuicedCDI/actions/runs/49267648737",
+        "job": "https://github.com/GuicedEE/GuicedCDI/actions/runs/49267648737/job/151577451169",
+        "conclusion": "success",
+        "maven_summary": {
+          "tests": 41,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "executed": 41
+        },
+        "note": "Automatic analysis. The legacy builder logged a JaCoCo report goal and bundle, but provides no fresh XML receipt.",
+        "scanner": "skipped",
+        "xml_observation": "report goal logged only"
+      },
+      "sonar": {
+        "id": "4788d0fd-d0bc-4c58-a3ba-201ab493864d",
+        "sha": "877233a18d595c90f51bf65b468506cc765a889b",
+        "date": "2026-12-14T10:41:53+0000",
+        "measures": {
+          "new_conditions_to_cover": "0",
+          "new_uncovered_lines": "0",
+          "new_uncovered_conditions": "0",
+          "new_lines_to_cover": "0"
+        }
+      }
+    }
+  ]
+}
