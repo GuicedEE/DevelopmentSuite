@@ -14,6 +14,9 @@ Project 18 permits four repositories per slice. The reporting work in [Parent #4
 
 ## Set up an empty board
 
+Use the [unattended board checklist and rehearsal](DARK-FACTORY-AUTONOMY.md) for autonomous operation. Record the acceptance owner and required checks in the board README. The documentation trial below tests one delivery. It does not exercise independent review, repair, parallel scheduling or automatic closure.
+
+
 1. Create an organisation Projects v2 table. Add Status options Backlog, Ready, In Progress, In Review, Blocked, Done and No Action. Add single-select Workstream and Priority fields (start with Delivery and P1), a numeric Estimate (days), date fields Forecast start and Forecast finish, and display the built-in Repository field.
 2. Save an unfiltered table, a board grouped by Status, a Ready table filtered by status, a Blocked table and a roadmap using the forecast dates. Show the native dependencies in the tables.
 3. For hosted setup, create a tracking issue in the caller repository for run summaries. In each owning repository create labels dark-factory, factory-tooling and kind: implementation. Give each work issue dark-factory, exactly one factory category and one kind. Reserve factory-paused on the tracking issue to suspend pickup.

@@ -29,6 +29,9 @@ None.
 
 ## Delivery
 
+<!-- For unattended boards specify the allowed paths, required checks, evidence files, acceptance owner and repair budget. Record true dependencies separately from parent links. -->
+The board's designated reviewer accepts verified work. The implementer never self-approves. On autonomous boards the controller records Done and closes as completed.
+
 Owning repository: GuicedEE/DevelopmentSuite. Worked by a subagent in an isolated clone and pushed directly to the default branch of the owning
 repository. Evidence is posted as a comment on this issue and the agent moves the board status. Never open a pull request or force-push. If direct delivery is rejected, record the rejection on the issue and set **Blocked**. Release, publication, deployment, deletion and secrets stop for the maintainer.
 

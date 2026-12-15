@@ -1,0 +1,52 @@
+# Unattended Dark Factory boards
+
+Use this checklist with the [board standard](DARK-FACTORY-AGENTIC-STANDARDS.md#new-board-checklist) and [operator guide](DARK-FACTORY-OPERATOR.md). For new GuicedEE boards intended for autonomous delivery, configure independent acceptance from the start. Preserve existing manual, qualification and protected-action policies unless explicitly changed.
+
+## Keep the rules current
+
+When a stall exposes a missing rule, fix the implementation and its regression test, update this checklist, and align affected issue templates, operator instructions and the controller runbook in the same change. Record which revisions reached the installed worker and which behaviours were actually observed. Do not copy project IDs, field option IDs, historical exceptions or machine paths into a new board.
+
+## Project README record
+
+Fill in and publish the following before enabling unattended pickup.
+
+| Decision | Record |
+| --- | --- |
+| Ownership | Organisation, project number, authorised writer, backup operator, pause control and recovery procedure |
+| Enrollment | Expected issue keys, owners, default branches, allowed and read-only paths, repository permissions and exclusions |
+| Delivery | Direct push to the existing default branch, isolated clones, maximum parallel jobs and the one controller responsible for status changes |
+| Acceptance | Independent reviewer, required checks per workstream, test commands, evidence locations, retention, repair budget and escalation owner |
+| Scheduling | Native dependency graph, parallel branches and joins, milestones, capacity, forecast, heartbeat interval and maximum expected wait per stage |
+| Operations | Runtime and model routes, CLI resolution, startup and reload instructions, logs, last successful rehearsal and protected manual steps |
+
+## Build the queue
+
+1. Use real issues. Keep native parent and child relationships for rollups. Add native blocked-by relationships only for actual prerequisites and mirror them in the body. Validate the graph for cycles, missing endpoints and external dependencies. A parent waiting for a child must never block that child.
+2. Model independent work as branches. For example, a contract releases storage and telemetry together. The snapshot requires both. Assign nonoverlapping write paths, including shared documentation, migrations and fixtures. Serialize conflicting paths. Reserve a separate integration check for the milestone.
+3. Keep unscheduled work in Backlog. Put authorised roots in Ready and dependent work in Blocked. Use Status for scheduling. Do not invent queue labels. Use REST where supported, paginate all results, verify option IDs on the target board and read back mutations. Never interpret a partial response as an empty queue.
+4. Register one writer for the board. Configure its issue allowlist, routes, workspaces, snapshot reader, dependency checks, promotion, execution, independent acceptance, closure and repair. Use one scheduling pass with enough parallel slots. A watch entry or a successful preview alone proves none of these steps.
+5. Preflight the installed service account. Test the configured executable and fallback with the actual launcher, check access to each repository and project, confirm one active supervisor and verify a pause blocks new claims. Restart only when idle. Confirm the running revision from a fresh startup and an observed claim.
+
+## Review and release of dependants
+
+- Use strict completion for unattended boards. Require **Done** and GitHub closure with reason **completed**. Reconcile a partial transition from the recorded acceptance decision and read back both states. Never treat a cancellation, archived item, manual hold or missing approval as completion. Preserve previously delivered commits across restarts.
+- Bind the issue, worker, attempt, base, delivered SHA and remote default-branch verification to one receipt. Preserve the exact command, outer exit code, test counts and per-case results. Retain safe reports and hashes of the tested artifact and test script before removing the clone. Distinguish expected negative cases from a failed suite. Exclude secrets, raw prompts, private payloads and unsanitised logs.
+- Separate local tests, hosted CI, SonarCloud analysis, publication and deployment. Wait for applicable checks on the delivered revision. Never demand a post-push result from a pre-push agent. Missing or ambiguous evidence stays unverified. On an evidence gap, recover the report or rerun verification against the same SHA before commissioning code changes.
+- A separate reviewer checks the scoped criteria. On approval link child evidence to the parent, set Done, close as completed and refresh dependencies. Promote every newly eligible issue with no hold or previous run. A milestone also needs its own integrated verification.
+- On rejection record the finding and SHA. For a correctable implementation defect, feed the finding and previous delivery into a bounded repair attempt. Default to two repairs. Preserve the count through restarts and deduplicate by revision. Exhausted repairs, protected work and unresolved gates go to Blocked with a specific reason, owner and next action. Never let a rejected marker silently strand work in review.
+- Keep deployment, publication, releases, destructive actions, credentials and branch protection under maintainer control. Track these explicitly in the forecast. Unattended implementation does not authorise them.
+
+## Prove the board before scaling
+
+Use reversible, authorised work or an isolated fixture. Attach receipts to the board record. Check each row independently.
+
+| Exercise | Required observation |
+| --- | --- |
+| Start and restart | One writer, working CLI, current heartbeat and one claim per attempt. Restart after push reconciles delivery without replaying it. |
+| Parallel work | Two independent leaves run together. A conflicting leaf waits. The join waits for both. |
+| Review | Independent review sees the actual test results. Pending checks wait. A rejected run reaches repair with the original finding. Repeated failure stops at the budget. |
+| Closure | Interrupt between Done and closure. Reconciliation repairs the mismatch and releases the next eligible work exactly once. |
+| Pause and recovery | Holds survive restart. Resuming the board preserves active work and does not start a second writer. |
+| Closeout | Child evidence is linked, integrated checks are recorded, and every remaining open item has an explicit reason. |
+
+For a stall, inspect the last heartbeat, active process, event log, latest review and live native dependency states before changing a card. Compare the installed worker with the published revision. Identify the last successful transition and verify its successor on GitHub. Record any untested step as pending.

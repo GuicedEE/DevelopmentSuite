@@ -128,7 +128,7 @@ The agent ends in one of two states.
 - **In Review**: the work is on the default branch, the push is verified on the remote, the satisfied acceptance boxes are ticked and the evidence comment is posted. The agent sets **In Review**.
 - **Blocked**: the stop comment is posted and the status is **Blocked**.
 
-The agent never sets **Done** and never closes the issue. The maintainer reviews the evidence and accepts. A subagent is finished when the status is set and the final report is returned.
+The agent never sets **Done** and never closes the issue. The maintainer or authorised independent controller reviews the evidence and accepts. Follow the [unattended evidence rules](DARK-FACTORY-AUTONOMY.md#review-and-release-of-dependants) before clone cleanup. A subagent is finished when the status is set and the final report is returned.
 
 The final report to the operator uses this form and nothing else. It is a pointer to the evidence, not a second copy of it.
 

@@ -1,6 +1,6 @@
 # GuicedEE Dark Factory delivery protocol
 
-A fully labelled GitHub issue is the specification. One subagent works each **Ready** issue in an isolated clone of the owning repository. The subagent records evidence on the issue and reports the board status. The subagent or its executor delivers the result directly to the default branch under the repository's push rules. The maintainer accepts the result. GitHub Actions is the default runtime for adopting repositories. See [DarkFactory's Actions guide](https://github.com/GuicedEE/DarkFactory/blob/master/docs/actions.md).
+A fully labelled GitHub issue is the specification. One subagent works each **Ready** issue in an isolated clone of the owning repository. The subagent records evidence on the issue and reports the board status. The subagent or its executor delivers the result directly to the default branch under the repository's push rules. The maintainer or an authorised independent reviewer accepts the result. GitHub Actions is the default runtime for adopting repositories. See [DarkFactory's Actions guide](https://github.com/GuicedEE/DarkFactory/blob/master/docs/actions.md).
 
 Boards [7 (Guiced MicroProfile TCK)](https://github.com/orgs/GuicedEE/projects/7) and [10 (Lifecycle: Destroy and Re-initialize)](https://github.com/orgs/GuicedEE/projects/10) exercised the direct-push delivery path. Project [13](https://github.com/orgs/GuicedEE/projects/13) tracks the factory design and qualification work, including orchestrated delivery. [AGENTS.md](https://agents.md/) · [Agent Skills specification](https://agentskills.io/specification) · [GuicedEE AI Rules](https://github.com/GuicedEE/ai-rules/tree/cb92b041980a3007b5310a28bd6f6646b5a903b5) · [Protocol work item](https://github.com/GuicedEE/DevelopmentSuite/issues/286)
 
@@ -8,9 +8,9 @@ Boards [7 (Guiced MicroProfile TCK)](https://github.com/orgs/GuicedEE/projects/7
 
 | Actor | Responsibility |
 | --- | --- |
-| Maintainer | Writes the issue, applies its labels and board fields, links native prerequisites, sets **Ready**, accepts the evidence and sets **Done**. Owns every protected action. |
+| Maintainer | Writes the issue, applies its labels and board fields, links native prerequisites, authorises pickup and designates the acceptance owner. Owns every protected action. |
 | Orchestrator | Evaluates prerequisites, promotes eligible **Blocked** issues to **Ready**, records run markers and starts subagents. Sets **In Progress** when it dispatches a run. |
-| Subagent | Works exactly one Ready issue in an isolated clone. Delivers directly if the brief assigns the push to the subagent. Ticks satisfied acceptance items, posts the evidence comment and sets **In Review** or **Blocked**. The maintainer owns **Done** and issue closure. |
+| Subagent | Works exactly one Ready issue in an isolated clone. Delivers directly if the brief assigns the push to the subagent. Ticks satisfied acceptance items, posts the evidence comment and sets **In Review** or **Blocked**. The independent acceptance owner controls Done and closure. |
 | Executor | Runs the subagent, reports provider token usage when available and delivers the files if the brief assigns the push to the executor. |
 
 ## The issue is the specification
@@ -26,6 +26,8 @@ A factory issue is ready to work when it carries all of the following. Use the [
 | Board fields | Project item | **Status**, **Priority**, **Workstream**, **Estimate (days)** and the forecast dates. |
 
 ## New board checklist
+
+For new autonomous boards, follow the [unattended board rules](DARK-FACTORY-AUTONOMY.md) throughout setup, operation and recovery. Update the rules and affected templates whenever a workflow change or incident alters the procedure.
 
 Use [Dark Factory #13](https://github.com/orgs/GuicedEE/projects/13) for the layout and [SonarCloud #18](https://github.com/orgs/GuicedEE/projects/18) for a multi-repository example. Check the saved views as well as the item data.
 
@@ -51,12 +53,12 @@ Backlog -> Ready -> In Progress -> In Review -> Done
 | Backlog | Maintainer | Not yet specified or not yet scheduled. |
 | Ready | Maintainer or orchestrator | The issue is fully labelled and its prerequisites are satisfied for scheduling. A subagent may start it. |
 | In Progress | Orchestrator or agent, at start | One agent is working the issue. A second agent does not start an issue that is already In Progress. |
-| In Review | Agent | The evidence comment is posted and the agent has finished its checks. If the executor handles the push, delivery follows the agent's report. The maintainer reviews the delivered work. |
-| Done | Maintainer | The maintainer accepted the evidence. The issue is closed. |
+| In Review | Agent | The evidence comment is posted and the agent has finished its checks. If the executor handles the push, delivery follows the agent's report. The acceptance owner reviews the delivered work. |
+| Done | Maintainer or authorised acceptance controller | Evidence accepted and issue closed as completed. |
 | Blocked | Agent or orchestrator | An unmet prerequisite, a failed check or a protected action stops the work. The comment says which. |
 | No Action | Maintainer | The item is out of scope. No agent works it. |
 
-For scheduling, an issue in **In Review** satisfies a dependency by default. With `--strict-done`, dependants wait until the prerequisite is **Done** or the issue is closed. Maintainer acceptance is recorded separately as **Done**. See [DarkFactory's orchestrator pass](https://github.com/GuicedEE/DarkFactory/blob/master/docs/orchestrate.md#one-pass-a-slice).
+Unattended boards require Done plus completed closure before promotion. Enforce both in the controller. The generic engine by itself accepts In Review by default. With `--strict-done`, dependants wait until the prerequisite is **Done** or the issue is closed. The flag alone does not enforce the two-part board rule. See [DarkFactory's orchestrator pass](https://github.com/GuicedEE/DarkFactory/blob/master/docs/orchestrate.md#one-pass-a-slice).
 
 The orchestrator promotes a **Blocked** issue to **Ready** and posts a comment when the issue has at least one native blocker, all its native blockers are now satisfied under the current scheduling rule, and it has never carried a run marker. **Backlog** stays under maintainer control. A run marker or the absence of native blockers leaves a **Blocked** issue for the maintainer to return to **Ready**.
 
@@ -77,7 +79,7 @@ Each step names its actor, the field or label it changes and the evidence it rec
 | 7 | Agent or executor | Commit with a clear message, run `git pull --rebase origin <default branch>`, then `git push origin HEAD:<default branch>`. Retry after rebasing if a concurrent push races. Never force-push. Follow the issue's delivery rule. If branch protection rejects the push, stop at **Blocked**. | The default branch of the owning repository. | The commit SHA. |
 | 8 | Agent or executor | Verify the pushed file or commit on the remote default branch. | None. | The remote revision that was read back. |
 | 9 | Agent | Tick satisfied acceptance items and post the evidence comment. When the executor handles delivery, the agent reports and exits first, leaving the edits uncommitted. The executor then performs steps 7 and 8, and the orchestrator records the delivery or sets **Blocked** if delivery fails. | Issue body checkboxes. Status **In Progress** to **In Review** when ready for review. | The evidence comment and the orchestrator's delivery record, when applicable. |
-| 10 | Maintainer | Review the comment against the acceptance items and accept. | Status **In Review** to **Done**. Closes the issue. | The accepted state of the board and issue. |
+| 10 | Maintainer or authorised acceptance controller | Review the comment against the acceptance items and accept. | Status **In Review** to **Done**. Closes the issue. | The accepted state of the board and issue. |
 
 ### Evidence comment
 
@@ -188,6 +190,9 @@ Native blocked-by links are authoritative.
 - [ ] Record exact revisions, commands, actual results and limitations on this issue, distinguishing local from CI evidence.
 
 ## Delivery
+
+<!-- For unattended boards specify the allowed paths, required checks, evidence files, acceptance owner and repair budget. Record true dependencies separately from parent links. -->
+The board's designated reviewer accepts verified work. The implementer never self-approves. On autonomous boards the controller records Done and closes as completed.
 
 Worked by a subagent in an isolated clone and pushed directly to the default branch of the owning repository. Evidence is posted as a comment on this issue and the agent moves the board status. Never open a pull request or force-push. If direct delivery is rejected, record the rejection on the issue and set **Blocked**. Release, publication, deployment, deletion and secrets stop for the maintainer.
 
