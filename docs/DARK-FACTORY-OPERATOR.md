@@ -4,7 +4,9 @@ Use one writer per project. [Project 13](https://github.com/orgs/GuicedEE/projec
 
 ## Existing Metatron board worker
 
-The Windows board supervisor polls projects 16, 7 and [18](https://github.com/orgs/GuicedEE/projects/18). For Project 18 use the [controller enrollment and recovery instructions](https://github.com/GuicedEE/DarkFactoryController/blob/master/README.md#project-18-on-the-existing-board-worker). Do not dispatch a hosted caller or a second local driver. The separate Project 13 qualification procedure below is for a single documentation trial.
+Use the [shared Metatron watch list](https://github.com/GuicedEE/DarkFactoryController/blob/master/README.md#watch-projects-on-metatron) to select enrolled projects. On the host run `python "$env:LOCALAPPDATA\GuicedMetatron\board\watches.py" list` in PowerShell. Replace `list` with `watch 18` or `unwatch 18` to change pickup on the next cycle. The workers skip closed projects automatically. Unwatch also prevents pickup after reopening.
+
+The Windows board supervisor handles 7, 16 and [18](https://github.com/orgs/GuicedEE/projects/18). Project 15 has its own worker and uses the same selection. For Project 18 use the [controller enrollment and recovery instructions](https://github.com/GuicedEE/DarkFactoryController/blob/master/README.md#project-18-on-the-existing-board-worker). Do not dispatch a hosted caller or a second local driver. The separate Project 13 qualification procedure below is for a single documentation trial.
 
 For a new board, first identify the current queue owner. A Ready status alone does not enroll the board. Follow the [board checklist](DARK-FACTORY-AGENTIC-STANDARDS.md#new-board-checklist), review the owning repositories, default branches, issue allowlist, permitted paths, dependency graph and routing policy, then validate the live board. Extend the existing worker with a bounded poll and test isolation, pause and blocker handling. Preview without writes, reload only while idle and verify actual pickup in the ledger and on GitHub. A successful preview alone does not prove delivery.
 
