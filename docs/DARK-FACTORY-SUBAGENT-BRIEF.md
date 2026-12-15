@@ -33,7 +33,7 @@ The brief states the push mode from the guardrails table and one of the followin
 - **Read-only (archived)**: no push is possible. The agent sets **Blocked**.
 - **Unverified**: the agent does not push until the operator has re-checked the repository by the steps in the guardrails document. It sets **Blocked** if no check is available.
 
-A pull request is opened only when the issue's own **Delivery** section says the repository requires one, and the brief then repeats that instruction.
+Never open a pull request or force-push. A legacy PR instruction in an issue does not authorize an alternative delivery path. If direct delivery is rejected, record the rejection on the issue and set **Blocked**.
 
 ### Clone location and cleanup
 

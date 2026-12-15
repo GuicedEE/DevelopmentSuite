@@ -8,7 +8,13 @@ On 10 December 2026 the maintainer added the `guiced-agent-automation` GitHub Ap
 
 To revert the exception, the maintainer removes the `guiced-agent-automation` Integration actor (ID `6007437`) from `bypass_actors` on rulesets 28472905 and 28468537 and saves both rulesets. Verify that both actor lists omit the App and that ruleset 10006890 still blocks force-push and deletion with an empty bypass list.
 
+## Setting up a Dark Factory board
+
+Follow the [new board checklist](DARK-FACTORY-AGENTIC-STANDARDS.md#new-board-checklist). Push tested changes directly to the owning repository's default branch. Never open a pull request. Record a rejected push as **Blocked**.
+
 ## Legacy pull request pilot
+
+The instructions below apply only to the legacy pilot. Do not use its labels, dispatcher or merge workflow for new Dark Factory boards.
 
 The earlier NE1.World pilot uses a separate pickup, isolated issue worker and pull request lifecycle. It reads the Guiced MicroProfile TCK (#7), Native Image and Examples (#8), and Guiced Browser WebAssembly (#9) projects. The pilot dispatcher and worker accept GuicedEE work from DevelopmentSuite issues created by `GedMarc`. The pilot requires onboarding for issues owned by child repositories, even when they appear on those projects.
 

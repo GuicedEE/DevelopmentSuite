@@ -25,7 +25,16 @@ A factory issue is ready to work when it carries all of the following. Use the [
 | Native blocked-by links | Issue dependencies | The authoritative prerequisites. The body repeats them under **Prerequisites** for readers, but the links decide. |
 | Board fields | Project item | **Status**, **Priority**, **Workstream**, **Estimate (days)** and the forecast dates. |
 
-The existing label `kind: implementation` still describes work that requires a validated pull request, which is the retired worker path. Board 13 issues use it for code changes that are pushed directly. Reconcile the label description separately.
+## New board checklist
+
+Use [Dark Factory #13](https://github.com/orgs/GuicedEE/projects/13) for the layout and [SonarCloud #18](https://github.com/orgs/GuicedEE/projects/18) for a multi-repository example. Check the saved views as well as the item data.
+
+1. Create real issues in the owning repositories using the [issue template](../.github/ISSUE_TEMPLATE/dark-factory.md). Resolve each repository's default branch. Deliver tested changes directly there. Never open a PR, even on rejection. Record the rejection and set **Blocked**.
+2. Verify label names, colors and descriptions in each repository. Apply `dark-factory` (2563EB), exactly one descriptive `factory-*` category and one of `kind: implementation` (1D76DB), `kind: verification` (0E8A16) or `kind: design` (5319E7). Implementation means direct delivery. Keep legacy pilot pickup labels off factory issues.
+3. Match the seven Status options and descriptions on #13, including **No Action**. Populate Workstream, Priority (P0 through P3), Estimate (days), Forecast start and Forecast finish. Leave Planned start and Planned finish unset until committed. State capacity and South African working-day assumptions. Mirror native dependencies in Prerequisites and schedule each dependent after its blockers finish.
+4. Save **All work** and **Delivery** with `is:issue`. Delivery is a board with Status columns. Save **Ready queue** and **Blocked** as open-issue tables filtered by the corresponding status. Group **By repository** and **By workstream** by their named fields. Add filtered workstream and closeout views. Show labels, repository, status, workstream, priority, estimate and both date pairs on tables and cards.
+5. Save **Timeline** as a roadmap using Forecast start and Forecast finish. Reopen the shared views and verify dates, filters, columns, grouping and card labels. Document scope, ordering, links and forecast assumptions in the project README.
+6. From a DarkFactory checkout run `python -m darkfactory.validate NUMBER --owner GuicedEE` against the live board. Reconcile the checked count with the intended issues and resolve errors and warnings. The validator does not check view settings or label descriptions. Leave new work in **Backlog** until the maintainer authorizes pickup.
 
 An issue whose body lacks an outcome, acceptance observations or the delivery section is not ready. The agent does not guess the missing parts. It sets **Blocked** and says what is missing.
 
@@ -95,7 +104,7 @@ Issues in the same repository run one after another unless their paths are disjo
 
 ## Protected actions
 
-The only remaining checkpoints are protected actions. Release, publication, deployment, deletion and secrets stop for the maintainer. The agent does not perform them, sets **Blocked**, and comments with the action it needs. Pull requests, routine approvals and claim leases are not part of the default path. A repository whose own rules require a pull request says so in the issue's **Delivery** section, and the agent follows the issue. If branch protection rejects a direct push and the issue does not say so, the agent stops at **Blocked** and does not open a pull request or change any setting.
+The only remaining checkpoints are protected actions. Release, publication, deployment, deletion and secrets stop for the maintainer. The agent does not perform them, sets **Blocked**, and comments with the action it needs. Never open a pull request or force-push. If direct delivery is rejected, record the rejection on the issue and set **Blocked**. Leave branch protection and repository settings unchanged. Verify the delivered commit against the remote default branch.
 
 The authority, scope and handling of each protected action are defined in [DARK-FACTORY-GUARDRAILS.md](DARK-FACTORY-GUARDRAILS.md) ([#301](https://github.com/GuicedEE/DevelopmentSuite/issues/301)). This document does not restate them.
 
@@ -180,7 +189,7 @@ Native blocked-by links are authoritative.
 
 ## Delivery
 
-Worked by a subagent in an isolated clone and pushed directly to the default branch of the owning repository. Evidence is posted as a comment on this issue and the agent moves the board status. No pull request is opened unless a repository's own rules require one. Release, publication, deployment, deletion and secrets stop for the maintainer.
+Worked by a subagent in an isolated clone and pushed directly to the default branch of the owning repository. Evidence is posted as a comment on this issue and the agent moves the board status. Never open a pull request or force-push. If direct delivery is rejected, record the rejection on the issue and set **Blocked**. Release, publication, deployment, deletion and secrets stop for the maintainer.
 
 ## Timeline
 
