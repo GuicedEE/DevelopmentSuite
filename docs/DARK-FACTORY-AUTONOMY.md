@@ -45,6 +45,18 @@ enabled. When these capabilities are unavailable, report the limitation
 and hand the tested edits to the executor for host verification. Real
 assertion failures still require investigation.
 
+For unattended host acceptance, retry once on the same revision. Compare
+sanitised diagnoses including the stage, failure class, fixture location
+and last passing marker. Only a repeated classified code or fixture fault
+may trigger repair. Recheck ownership, blockers, pause state, In Review
+status and current revision before returning to Ready. Include the failing
+revision and diagnosis in the repair task. Share a two-repair budget with
+review, then block. Block unresolved infrastructure, mixed or unclassified
+failures after retry. Require fresh verification and independent acceptance
+on the corrected revision. Preserve security controls and assertions.
+For licensed components verify rendered widgets with real local assets and
+exercise keyboard navigation in the same session.
+
 Use a trusted verifier with fixed commands on the verified default-branch
 revision. Never execute issue-supplied commands in a privileged worker.
 Use disposable local databases and synthetic users. Verify a second

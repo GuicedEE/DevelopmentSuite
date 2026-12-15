@@ -25,6 +25,10 @@ Use the [unattended board checklist and rehearsal](DARK-FACTORY-AUTONOMY.md) for
 
 For browser or database work, follow the [host acceptance rules](DARK-FACTORY-AUTONOMY.md#browser-and-database-acceptance).
 Prove Chromium startup and cross-session PostgreSQL delivery in the verification account before enabling the queue.
+Provision required licensed bundles under the verification account and run a clean checkout.
+Rehearse a repeatable fixture failure through Ready and a missing prerequisite through Blocked.
+Inspect the per-revision diagnosis and repair history. After restoring a host prerequisite,
+return the ticket to In Review for the same revision. Never bypass verification to release dependencies.
 
 ## Qualify a new board on Metatron
 
