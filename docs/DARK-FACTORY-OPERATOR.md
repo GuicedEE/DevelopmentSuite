@@ -10,7 +10,7 @@ The Windows board supervisor handles 7, 16 and [18](https://github.com/orgs/Guic
 
 For a new board, first identify the current queue owner. A Ready status alone does not enroll the board. Follow the [board checklist](DARK-FACTORY-AGENTIC-STANDARDS.md#new-board-checklist), review the owning repositories, default branches, issue allowlist, permitted paths, dependency graph and routing policy, then validate the live board. Extend the existing worker with a bounded poll and test isolation, pause and blocker handling. Preview without writes, reload only while idle and verify actual pickup in the ledger and on GitHub. A successful preview alone does not prove delivery.
 
-Project 18 permits four repositories per slice. Its 42 non-CDI issues precede CDI coverage, which precedes CDI findings. In Review does not satisfy prerequisites. Verify the remote default-branch commit and current SonarCloud evidence before accepting work. Never open a pull request.
+Project 18 permits four repositories per slice. The reporting work in [Parent #4](https://github.com/GuicedEE/Parent/issues/4) and [Workflows #2](https://github.com/GuicedEE/Workflows/issues/2) precedes [DevelopmentSuite #334](https://github.com/GuicedEE/DevelopmentSuite/issues/334). That reconciliation gates the remaining 17 non-CDI coverage issues. Findings remain independent. All 45 non-CDI issues precede CDI coverage, which precedes CDI findings. In Review does not satisfy prerequisites. Verify the remote default-branch commit and current SonarCloud evidence before accepting work. Never open a pull request.
 
 ## Set up an empty board
 
