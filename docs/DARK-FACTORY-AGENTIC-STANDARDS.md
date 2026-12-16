@@ -106,6 +106,11 @@ Issues in the same repository run one after another unless their paths are disjo
 
 ## Protected actions
 
+Every unattended board must declare its [watchdog policy](DARK-FACTORY-AUTONOMY.md#operational-ontology-and-watchdog).
+Bind recoveries to the existing writer and verified evidence. Keep pauses,
+manual decisions, native blockers and quality gates authoritative. Test
+restart deduplication and stale reads before enabling automatic action.
+
 For parent tickets define the report scope, evidence links, host verifier,
 independent reviewer and successor. Apply the [parent handoff rules](DARK-FACTORY-AUTONOMY.md#parent-acceptance-and-handoff)
 even when every child is Done. Keep the actual host result separate from
@@ -202,7 +207,7 @@ Native blocked-by links are authoritative.
 
 ## Delivery
 
-<!-- For unattended boards specify the allowed paths, required checks, evidence files, acceptance owner and repair limits per finding and per issue (defaults of two and six). For milestones name the report path, child receipts, integration checks, host handoff and successor. Record true dependencies separately from parent links. -->
+<!-- For unattended boards specify the allowed paths, required checks, evidence files, acceptance owner and repair limits per finding and per issue (defaults of two and six). Record the watchdog owner, work type, capabilities, evidence, stage deadlines and allowed recovery or escalation. For milestones name the report path, child receipts, integration checks, host handoff and successor. Record true dependencies separately from parent links. -->
 The board's designated reviewer accepts verified work. The implementer never self-approves. On autonomous boards the controller records Done and closes as completed.
 
 Worked by a subagent in an isolated clone and pushed directly to the default branch of the owning repository. Evidence is posted as a comment on this issue and the agent moves the board status. Never open a pull request or force-push. If direct delivery is rejected, record the rejection on the issue and set **Blocked**. Release, publication, deployment, deletion and secrets stop for the maintainer.

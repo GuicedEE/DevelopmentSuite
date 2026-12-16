@@ -19,6 +19,24 @@ Fill in and publish the following before enabling unattended pickup.
 | Scheduling | Native dependency graph, parallel branches and joins, milestones, capacity, forecast, heartbeat interval and maximum expected wait per stage |
 | Operations | Runtime and model routes, CLI resolution, startup and reload instructions, logs, last successful rehearsal and protected manual steps |
 
+## Operational ontology and watchdog
+
+Declare each work item by board, owning repository and issue, work type,
+capabilities, authorised handler, native blockers, stage, evidence identity,
+last progress, deadline, diagnosis and recovery operation. Use the
+[versioned controller policy](https://github.com/GuicedEE/DarkFactoryController/blob/master/metatron/ontology.py).
+Register a board adapter, status field, ownership checks and tests before
+enabling recovery. Watch membership never grants write authority.
+
+Start with observation thresholds of five minutes for pickup or missed
+promotion, 45 for execution, 20 for review and three for pending closure.
+Record first observation durably. Re-read the ticket, current claim, branch
+and holds as applicable. Never infer an abandoned claim from age. Keep
+reconciliation attempts separate from implementation repairs. Reserve before
+acting, limit to three per unchanged record, and escalate ambiguity or
+exhaustion. Track time to actual successor dispatch. A successful API call
+alone does not prove recovery.
+
 ## Build the queue
 
 1. Use real issues. Keep native parent and child relationships for rollups. Add native blocked-by relationships only for actual prerequisites and mirror them in the body. Validate the graph for cycles, missing endpoints and external dependencies. A parent waiting for a child must never block that child.

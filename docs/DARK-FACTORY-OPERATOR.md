@@ -40,6 +40,17 @@ SHA, command results, all child links, exclusions and independent approval.
 Verify the next issue reaches dispatch. For Project 16 see the
 [controller procedure](https://github.com/GuicedEE/DarkFactoryController/blob/master/README.md#milestone-acceptance).
 
+## Watchdog operations
+
+Follow the [factory watchdog runbook](https://github.com/GuicedEE/DarkFactoryController/blob/master/README.md#factory-watchdog).
+Check the observation timestamp and owner first. Separate true dependencies,
+protected actions, missing evidence, CI failures and lost handoffs. For each
+new adapter rehearse a dry scan, a successful recovery and a repeated scan
+after restart. Verify no duplicate claim, no movement during pause or an
+active lease, no closure on partial checks and no mutation outside enrollment.
+Treat a stale snapshot or held scan as unknown. Check the supervisor log
+before intervening. Never delete retry state to force progress.
+
 ## Qualify a new board on Metatron
 
 For a single documentation trial on a provisioned Metatron host, skip the hosted setup below. The work issue doubles as the receipt tracker. Use a private GuicedEE project, a GedMarc-authored issue in GuicedEE/DarkFactoryController and a new file. Projects 7 and 16 have separate workers and are excluded.
