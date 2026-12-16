@@ -37,6 +37,17 @@ acting, limit to three per unchanged record, and escalate ambiguity or
 exhaustion. Track time to actual successor dispatch. A successful API call
 alone does not prove recovery.
 
+### Interrupted implementations
+
+Use durable isolated worktrees. On the first idle post-boot scan, consider
+any unfinished dispatch before boot, including repair attempts. Verify the
+latest owner marker, attempt, base SHA, worktree identity, scope and current
+authority. Require positive reboot evidence. Age or a restarted worker alone
+is insufficient. Preserve tracked edits, deletions and nonignored new files
+before requeue. Require a digest, a clean next clone and a verified restore
+before implementation resumes. Stop on ambiguous ownership or drift. Retain
+the original and rerun tests, delivery checks and independent acceptance.
+
 ## Build the queue
 
 1. Use real issues. Keep native parent and child relationships for rollups. Add native blocked-by relationships only for actual prerequisites and mirror them in the body. Validate the graph for cycles, missing endpoints and external dependencies. A parent waiting for a child must never block that child.

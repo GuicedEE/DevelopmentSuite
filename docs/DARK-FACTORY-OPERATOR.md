@@ -51,6 +51,12 @@ active lease, no closure on partial checks and no mutation outside enrollment.
 Treat a stale snapshot or held scan as unknown. Check the supervisor log
 before intervening. Never delete retry state to force progress.
 
+For [reboot recovery](https://github.com/GuicedEE/DarkFactoryController/blob/master/README.md#reboot-recovery)
+rehearse an interrupted second attempt within a minute of boot. Verify tracked
+and untracked file contents, deletions, single dispatch, restored receipt and
+acceptance. Test a same-boot claim, branch change, manual hold, stale receipt
+and corrupt checkpoint. Keep private recovery files on the host.
+
 ## Qualify a new board on Metatron
 
 For a single documentation trial on a provisioned Metatron host, skip the hosted setup below. The work issue doubles as the receipt tracker. Use a private GuicedEE project, a GedMarc-authored issue in GuicedEE/DarkFactoryController and a new file. Projects 7 and 16 have separate workers and are excluded.

@@ -29,7 +29,7 @@ None.
 
 ## Delivery
 
-<!-- For unattended boards specify the allowed paths, required checks, evidence files, acceptance owner and repair limits per finding and per issue (defaults of two and six). Record the watchdog owner, work type, capabilities, evidence, stage deadlines and allowed recovery or escalation. For milestones name the report path, child receipts, integration checks, host handoff and successor. Record true dependencies separately from parent links. -->
+<!-- For unattended boards specify the allowed paths, required checks, evidence files, acceptance owner and repair limits per finding and per issue (defaults of two and six). Record the watchdog owner, work type, capabilities, evidence, stage deadlines and allowed recovery or escalation. Identify the durable worktree and post-boot checkpoint owner for implementation tasks. For milestones name the report path, child receipts, integration checks, host handoff and successor. Record true dependencies separately from parent links. -->
 The board's designated reviewer accepts verified work. The implementer never self-approves. On autonomous boards the controller records Done and closes as completed.
 
 Owning repository: GuicedEE/DevelopmentSuite. Worked by a subagent in an isolated clone and pushed directly to the default branch of the owning
