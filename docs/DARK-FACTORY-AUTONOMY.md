@@ -33,7 +33,7 @@ Fill in and publish the following before enabling unattended pickup.
 - Bind the issue, worker, attempt, base, delivered SHA and remote default-branch verification to one receipt. Preserve the exact command, outer exit code, test counts and per-case results. Retain safe reports and hashes of the tested artifact and test script before removing the clone. Distinguish expected negative cases from a failed suite. Exclude secrets, raw prompts, private payloads and unsanitised logs.
 - Separate local tests, hosted CI, SonarCloud analysis, publication and deployment. Wait for applicable checks on the delivered revision. Never demand a post-push result from a pre-push agent. Missing or ambiguous evidence stays unverified. On an evidence gap, recover the report or rerun verification against the same SHA before commissioning code changes.
 - A separate reviewer checks the scoped criteria. On approval link child evidence to the parent, set Done, close as completed and refresh dependencies. Promote every newly eligible issue with no hold or previous run. A milestone also needs its own integrated verification.
-- On rejection record the finding and SHA. For a correctable implementation defect, feed the finding and previous delivery into a bounded repair attempt. Default to two repairs. Preserve the count through restarts and deduplicate by revision. Exhausted repairs, protected work and unresolved gates go to Blocked with a specific reason, owner and next action. Never let a rejected marker silently strand work in review.
+- On rejection record the finding and SHA. For a correctable implementation defect, feed the finding and previous delivery into a bounded repair attempt. Default to two repairs per distinct finding and six total per ticket. Preserve the count through restarts and deduplicate by revision. Exhausted repairs, protected work and unresolved gates go to Blocked with a specific reason, owner and next action. Never let a rejected marker silently strand work in review.
 - Keep deployment, publication, releases, destructive actions, credentials and branch protection under maintainer control. Track these explicitly in the forecast. Unattended implementation does not authorise them.
 
 ## Browser and database acceptance
@@ -50,8 +50,12 @@ sanitised diagnoses including the stage, failure class, fixture location
 and last passing marker. Only a repeated classified code or fixture fault
 may trigger repair. Recheck ownership, blockers, pause state, In Review
 status and current revision before returning to Ready. Include the failing
-revision and diagnosis in the repair task. Share a two-repair budget with
-review, then block. Block unresolved infrastructure, mixed or unclassified
+revision and diagnosis in the repair task. Share the six-repair ceiling with review.
+Count matching findings across revisions, including nonconsecutive repeats.
+Match host stage, exit, failure class, fixture and last passing functional
+marker, ignoring revision IDs and line movement. Compare review findings
+by normalised text. A new finding can use the remaining overall budget.
+Block on the third matching finding or when a seventh repair would be needed. Block unresolved infrastructure, mixed or unclassified
 failures after retry. Require fresh verification and independent acceptance
 on the corrected revision. Preserve security controls and assertions.
 For licensed components verify rendered widgets with real local assets and

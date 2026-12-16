@@ -27,7 +27,10 @@ For browser or database work, follow the [host acceptance rules](DARK-FACTORY-AU
 Prove Chromium startup and cross-session PostgreSQL delivery in the verification account before enabling the queue.
 Provision required licensed bundles under the verification account and run a clean checkout.
 Rehearse a repeatable fixture failure through Ready and a missing prerequisite through Blocked.
-Inspect the per-revision diagnosis and repair history. After restoring a host prerequisite,
+Inspect the per-revision diagnosis and repair history. Rehearse A, B, A, A.
+The first three findings should return to Ready and the final A should block.
+Also test six distinct repair requests followed by a seventh, which must block.
+Replaying the latest SHA must consume no additional attempt. After restoring a host prerequisite,
 return the ticket to In Review for the same revision. Never bypass verification to release dependencies.
 
 ## Qualify a new board on Metatron

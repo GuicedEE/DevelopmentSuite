@@ -106,6 +106,12 @@ Issues in the same repository run one after another unless their paths are disjo
 
 ## Protected actions
 
+For unattended acceptance, follow the [repair rules](DARK-FACTORY-AUTONOMY.md#browser-and-database-acceptance).
+Keep a durable per-issue history keyed by revision. Allow two repair attempts
+per distinct finding and six overall by default. A new diagnosis may proceed
+within the overall limit. A recurring diagnosis retains its prior count.
+Require fresh checks and independent review before releasing dependencies.
+
 The only remaining checkpoints are protected actions. Release, publication, deployment, deletion and secrets stop for the maintainer. The agent does not perform them, sets **Blocked**, and comments with the action it needs. Never open a pull request or force-push. If direct delivery is rejected, record the rejection on the issue and set **Blocked**. Leave branch protection and repository settings unchanged. Verify the delivered commit against the remote default branch.
 
 The authority, scope and handling of each protected action are defined in [DARK-FACTORY-GUARDRAILS.md](DARK-FACTORY-GUARDRAILS.md) ([#301](https://github.com/GuicedEE/DevelopmentSuite/issues/301)). This document does not restate them.
@@ -191,7 +197,7 @@ Native blocked-by links are authoritative.
 
 ## Delivery
 
-<!-- For unattended boards specify the allowed paths, required checks, evidence files, acceptance owner and repair budget. Record true dependencies separately from parent links. -->
+<!-- For unattended boards specify the allowed paths, required checks, evidence files, acceptance owner and repair limits per finding and per issue (defaults of two and six). Record true dependencies separately from parent links. -->
 The board's designated reviewer accepts verified work. The implementer never self-approves. On autonomous boards the controller records Done and closes as completed.
 
 Worked by a subagent in an isolated clone and pushed directly to the default branch of the owning repository. Evidence is posted as a comment on this issue and the agent moves the board status. Never open a pull request or force-push. If direct delivery is rejected, record the rejection on the issue and set **Blocked**. Release, publication, deployment, deletion and secrets stop for the maintainer.
