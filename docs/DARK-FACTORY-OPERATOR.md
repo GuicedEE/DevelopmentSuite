@@ -33,6 +33,13 @@ Also test six distinct repair requests followed by a seventh, which must block.
 Replaying the latest SHA must consume no additional attempt. After restoring a host prerequisite,
 return the ticket to In Review for the same revision. Never bypass verification to release dependencies.
 
+For each parent, rehearse a clean report delivery, an interrupted report after
+a verified push, and a manual hold. Confirm a blocked sandbox capability
+reaches host verification without repeating the child work. Check the exact
+SHA, command results, all child links, exclusions and independent approval.
+Verify the next issue reaches dispatch. For Project 16 see the
+[controller procedure](https://github.com/GuicedEE/DarkFactoryController/blob/master/README.md#milestone-acceptance).
+
 ## Qualify a new board on Metatron
 
 For a single documentation trial on a provisioned Metatron host, skip the hosted setup below. The work issue doubles as the receipt tracker. Use a private GuicedEE project, a GedMarc-authored issue in GuicedEE/DarkFactoryController and a new file. Projects 7 and 16 have separate workers and are excluded.

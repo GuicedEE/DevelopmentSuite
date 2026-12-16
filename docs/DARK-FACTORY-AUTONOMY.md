@@ -36,6 +36,23 @@ Fill in and publish the following before enabling unattended pickup.
 - On rejection record the finding and SHA. For a correctable implementation defect, feed the finding and previous delivery into a bounded repair attempt. Default to two repairs per distinct finding and six total per ticket. Preserve the count through restarts and deduplicate by revision. Exhausted repairs, protected work and unresolved gates go to Blocked with a specific reason, owner and next action. Never let a rejected marker silently strand work in review.
 - Keep deployment, publication, releases, destructive actions, credentials and branch protection under maintainer control. Track these explicitly in the forecast. Unattended implementation does not authorise them.
 
+## Parent acceptance and handoff
+
+Model each milestone explicitly. Record its native children, true blockers,
+allowed report path, executor, verifier, required suites and next eligible work.
+Require completed children and their verified delivery links before integration.
+Verify the parent once on its delivered revision. Delegate checks unavailable
+in the sandbox to a qualified host through In Review. Preserve the actual
+sandbox result. Genuine defects and protected actions remain distinct.
+
+Recover an interrupted handoff only for an authenticated report-only delivery
+bound to the latest attempt and an explicit host verification request.
+Respect holds, pauses and subsequent operator intervention. Never infer a pass
+from a process exit. Post host evidence before independent review. Recheck
+child evidence and blockers before closing. Verify the successor dispatch.
+Measure time waiting for pickup, verification and review separately from
+implementation time, and track the oldest eligible undelivered handoff.
+
 ## Browser and database acceptance
 
 Qualify the actual execution identities separately. A successful host test

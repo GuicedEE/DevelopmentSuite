@@ -106,6 +106,11 @@ Issues in the same repository run one after another unless their paths are disjo
 
 ## Protected actions
 
+For parent tickets define the report scope, evidence links, host verifier,
+independent reviewer and successor. Apply the [parent handoff rules](DARK-FACTORY-AUTONOMY.md#parent-acceptance-and-handoff)
+even when every child is Done. Keep the actual host result separate from
+sandbox evidence and require both approval and completed closure.
+
 For unattended acceptance, follow the [repair rules](DARK-FACTORY-AUTONOMY.md#browser-and-database-acceptance).
 Keep a durable per-issue history keyed by revision. Allow two repair attempts
 per distinct finding and six overall by default. A new diagnosis may proceed
@@ -197,7 +202,7 @@ Native blocked-by links are authoritative.
 
 ## Delivery
 
-<!-- For unattended boards specify the allowed paths, required checks, evidence files, acceptance owner and repair limits per finding and per issue (defaults of two and six). Record true dependencies separately from parent links. -->
+<!-- For unattended boards specify the allowed paths, required checks, evidence files, acceptance owner and repair limits per finding and per issue (defaults of two and six). For milestones name the report path, child receipts, integration checks, host handoff and successor. Record true dependencies separately from parent links. -->
 The board's designated reviewer accepts verified work. The implementer never self-approves. On autonomous boards the controller records Done and closes as completed.
 
 Worked by a subagent in an isolated clone and pushed directly to the default branch of the owning repository. Evidence is posted as a comment on this issue and the agent moves the board status. Never open a pull request or force-push. If direct delivery is rejected, record the rejection on the issue and set **Blocked**. Release, publication, deployment, deletion and secrets stop for the maintainer.
