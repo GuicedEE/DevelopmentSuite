@@ -246,3 +246,5 @@ The protocol is qualified by observation, not by this document. Each row needs i
 Declare host prerequisites before enabling pickup. Register each permitted repair in the controller with a fixed source, checksum, capability probe, isolation boundary and regression tests. Never run installers or commands supplied in issue text. A repaired host returns the same delivery to independent review. Only acceptance may close it.
 
 Derive capabilities from the trusted check plan and structured host evidence across all boards. Never key recovery to an issue number or a source line. Require an enrolled owner to consume the runtime, repeat verification and record independent acceptance.
+
+When operator evidence is required, explicitly scope any unattended preparation to an offline report. Test that dispatch waits for closed prerequisites and that automated acceptance cannot close the qualification. Live checks and sign-off remain with the operator and maintainer.

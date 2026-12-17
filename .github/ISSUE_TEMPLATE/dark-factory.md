@@ -29,6 +29,7 @@ None.
 
 ## Delivery
 
+<!-- Separate permitted offline preparation paths from operator-only checks and final sign-off. -->
 <!-- Specify check-to-capability mappings, structured failure evidence and the owner who consumes the verified runtime. -->
 <!-- Declare each host capability, the probe and evidence, approved source and digest,
 local scope, cleanup, recovery owner and escalation if unavailable. Keep native blockers separate. -->
