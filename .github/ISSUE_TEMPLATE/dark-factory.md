@@ -29,6 +29,8 @@ None.
 
 ## Delivery
 
+<!-- Declare each host capability, the probe and evidence, approved source and digest,
+local scope, cleanup, recovery owner and escalation if unavailable. Keep native blockers separate. -->
 <!-- For unattended boards specify the allowed paths, required checks, evidence files, acceptance owner and repair limits per finding and per issue (defaults of two and six). Record the watchdog owner, work type, capabilities, evidence, stage deadlines and allowed recovery or escalation. Identify the durable worktree and post-boot checkpoint owner for implementation tasks. For milestones name the report path, child receipts, integration checks, host handoff and successor. Record true dependencies separately from parent links. -->
 The board's designated reviewer accepts verified work. The implementer never self-approves. On autonomous boards the controller records Done and closes as completed.
 

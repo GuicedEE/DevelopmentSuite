@@ -132,3 +132,7 @@ Use reversible, authorised work or an isolated fixture. Attach receipts to the b
 | Closeout | Child evidence is linked, integrated checks are recorded, and every remaining open item has an explicit reason. |
 
 For a stall, inspect the last heartbeat, active process, event log, latest review and live native dependency states before changing a card. Compare the installed worker with the published revision. Identify the last successful transition and verify its successor on GitHub. Record any untested step as pending.
+
+## Host prerequisite recovery
+
+Test a missing capability, corrupt download, changed hold and successful recovery on the intended runner. Map known diagnoses to bounded owner operations. Preserve native blockers and the original SHA. Require fresh host evidence or a matching complete receipt. Unrecognised failures, privileged changes, credentials and missing licensed assets require escalation. Test successor dispatch after closure.

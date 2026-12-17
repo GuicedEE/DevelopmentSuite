@@ -150,3 +150,7 @@ For a read-only check, select board-preview in the [private controller](https://
 The [Project 13 pickup test](https://github.com/GuicedEE/DarkFactory/issues/27) observed Backlog before Ready, then delivered one commit. After a deliberate post-push exit, the replacement process matched the remote tip, posted one receipt and closed the issue. A further replay found Done. The [fresh-board trial](https://github.com/orgs/GuicedEE/projects/17) repeated the documented setup from an empty project and [delivered one guide](https://github.com/GuicedEE/DarkFactoryController/issues/2) without action after Ready.
 
 The worker is scoped to a single enrollment and runs on a signed-in Metatron host. It does not replace the continuously installed consumers. Leave the protected release Blocked. Symphony remains optional.
+
+## Host prerequisite recovery
+
+Inspect the installed watchdog/PROJECT.json for missing capabilities, attempts and escalation. For Project 16, grafana-loopback uses a pinned per-user archive for #26 and milestones #6 through #9. Check the receipt for upgrade26.grafana_query and cleanup. Confirm Grafana has stopped. If recovery exhausts its budget, inspect disk space, download access and the vendor digest before retrying. Keep factoryguiced.net independent of Grafana.
