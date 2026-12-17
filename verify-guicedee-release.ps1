@@ -44,7 +44,7 @@ $reactor = Join-Path $releaseOutput $reactorName
 $reactorXml = @"
 <project xmlns="http://maven.apache.org/POM/4.1.0">
   <modelVersion>4.1.0</modelVersion>
-  <groupId>guiced.net.build</groupId>
+  <groupId>com.guicedee.build</groupId>
   <artifactId>release-verification</artifactId>
   <version>$releaseVersion</version>
   <packaging>pom</packaging>

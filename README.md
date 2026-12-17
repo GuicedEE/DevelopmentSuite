@@ -76,8 +76,8 @@ DevSuite is organized into four primary component suites:
 
 Keep CDI integration opt-in. Guice-only services boot without a CDI implementation or
 RESTEasy. Keep the CDI API optional wherever the module graph permits it. The Jakarta
-Transactions API has its own JPMS requirement for the CDI API. Use `guiced.net:rest` for
-Vert.x routes and `guiced.net:rest-client` for outbound HTTP. The CDI compatibility
+Transactions API has its own JPMS requirement for the CDI API. Use `com.guicedee:rest` for
+Vert.x routes and `com.guicedee:rest-client` for outbound HTTP. The CDI compatibility
 test controllers opt in to RESTEasy through their TCK profiles. Keep TCK-specific
 providers and dependencies in those profiles.
 
@@ -440,7 +440,7 @@ DevSuite includes helper scripts for common operations:
 
 ### Guiced Maven packages
 
-Consumers import `guiced.net:bom:2.7.0-SNAPSHOT` and select modules such as `guiced.net:inject` and `guiced.net:telemetry`. Guiced artifacts and Maven plugins resolve through the public [snapshot repository](https://maven.guiced.net/snapshots/) and [release repository](https://maven.guiced.net/releases/).
+Consumers import `com.guicedee:bom:2.7.0` and select modules such as `com.guicedee:inject` and `com.guicedee:telemetry`. Guiced 2.7.0 artifacts and build plugins are available from [Maven Central](https://repo.maven.apache.org/maven2/com/guicedee/).
 
 Guiced submodule Actions publish snapshots on pushes to the main branch. The modular Guiced flatten plugin is published by the Services workflow. Publish it before rolling out builds that resolve it from the new repository.
 

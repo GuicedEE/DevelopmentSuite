@@ -1,6 +1,6 @@
 # Optional native-image support
 
-`guiced.net:native-image` supplies the explicitly enabled `com.guicedee.nativeimage.GuiceNativeFeature`.
+`com.guicedee:native-image` supplies the explicitly enabled `com.guicedee.nativeimage.GuiceNativeFeature`.
 Guiced core has no dependency on this module or GraalVM. JVM applications keep ordinary Guice
 construction and interception.
 

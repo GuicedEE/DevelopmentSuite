@@ -81,7 +81,7 @@ elif [[ $lane == jcache ]]; then
 elif [[ $lane == kafka ]]; then
     options+=(-H:+UnlockExperimentalVMOptions -H:-AOTTrivialInline -H:-UnlockExperimentalVMOptions)
 elif [[ $lane == excel ]]; then
-    formats="$root/GuicedEE/examples/Representations/Formats/src/main/resources/META-INF/native-image/guiced.net.examples/representations-example/reachability-metadata.json"
+    formats="$root/GuicedEE/examples/Representations/Formats/src/main/resources/META-INF/native-image/com.guicedee.examples/representations-example/reachability-metadata.json"
     mkdir poi-metadata
     python3 - "$formats" poi-metadata/reachability-metadata.json <<'PY'
 import json

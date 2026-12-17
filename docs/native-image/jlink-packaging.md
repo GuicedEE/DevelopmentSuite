@@ -43,8 +43,8 @@ examples=$candidate/GuicedEE/examples
   "${maven[@]}" -pl Inject/Basic/JLink,Vertx/Grpc/JLink -am clean package
 )
 tools/jlink-verification/check-images.sh \
-  "$examples/Inject/Basic/JLink/target/inject-basic-jlink-2.7.0-SNAPSHOT.zip" \
-  "$examples/Vertx/Grpc/JLink/target/vertx-grpc-jlink-2.7.0-SNAPSHOT.zip" \
+  "$examples/Inject/Basic/JLink/target/inject-basic-jlink-2.7.0.zip" \
+  "$examples/Vertx/Grpc/JLink/target/vertx-grpc-jlink-2.7.0.zip" \
   jlink-evidence
 ```
 

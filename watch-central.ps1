@@ -16,22 +16,22 @@ $out = Join-Path $PSScriptRoot '_central_status.txt'
 $targets = [ordered]@{
     # NOTE: the leading comma is required - it stops PowerShell unrolling a
     # single-element list of pairs into a flat 2-element array.
-    'w1 versioner' = @(, @('guiced/net', 'versioner'))
+    'w1 versioner' = @(, @('com/guicedee', 'versioner'))
     'w2 boms'      = @(
-        @('guiced/net','standalone-bom'), @('guiced/net','tests-bom'),
-        @('guiced/net','swagger-bom'),    @('guiced/net','jboss-bom'),
-        @('guiced/net','jakarta-bom'),    @('guiced/net','hibernate-bom'),
-        @('guiced/net','google-bom'),     @('guiced/net','fasterxml-bom'),
-        @('guiced/net','apache-bom'),     @('guiced/net','apache-cxf-bom'),
-        @('guiced/net','smallrye-bom'),   @('guiced/net','vertx-bom'),
-        @('guiced/net','bom')
+        @('com/guicedee','standalone-bom'), @('com/guicedee','tests-bom'),
+        @('com/guicedee','swagger-bom'),    @('com/guicedee','jboss-bom'),
+        @('com/guicedee','jakarta-bom'),    @('com/guicedee','hibernate-bom'),
+        @('com/guicedee','google-bom'),     @('com/guicedee','fasterxml-bom'),
+        @('com/guicedee','apache-bom'),     @('com/guicedee','apache-cxf-bom'),
+        @('com/guicedee','smallrye-bom'),   @('com/guicedee','vertx-bom'),
+        @('com/guicedee','bom')
     )
-    'w2 parent'    = @(, @('guiced/net', 'parent'))
+    'w2 parent'    = @(, @('com/guicedee', 'parent'))
     'w3 modules'   = @(
-        @('guiced/net','inject'),  @('guiced/net','client'),
-        @('guiced/net','vertx'),   @('guiced/net','rest'),
-        @('guiced/net','persistence'), @('guiced/net','web'),
-        @('guiced/net','telemetry')
+        @('com/guicedee','inject'),  @('com/guicedee','client'),
+        @('com/guicedee','vertx'),   @('com/guicedee','rest'),
+        @('com/guicedee','persistence'), @('com/guicedee','web'),
+        @('com/guicedee','telemetry')
     )
 }
 

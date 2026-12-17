@@ -17,14 +17,14 @@ git -C "$stage/JWebMP/parent" checkout --detach 15ae5933a59be363a0b8fbc52175f790
 gen="$stage/JWebMP/plugins/java-generator"
 gh repo clone JWebMP/JavaGenerator "$gen"
 git -C "$gen" checkout --detach d180887e36f20ab7ac238469c955b2b6c9d1d963
-mvn -B -ntp -Dguiced.version=2.7.0-SNAPSHOT -f "$gen/pom.xml" clean verify
+mvn -B -ntp -Dguiced.version=2.7.0 -f "$gen/pom.xml" clean verify
 ```
 
 If publication is outstanding, run these two commands. The launcher chooses the snapshot destination from the project version and uses Angeloft's existing publisher identity. This approval covers the generator module alone.
 
 ```bash
 ~/bin/mvn-guicednet --connection-test
-~/bin/mvn-guicednet -f "$gen/pom.xml" -Dguiced.version=2.7.0-SNAPSHOT
+~/bin/mvn-guicednet -f "$gen/pom.xml" -Dguiced.version=2.7.0
 ```
 
 ## 2. Verify the public download and update PR #67

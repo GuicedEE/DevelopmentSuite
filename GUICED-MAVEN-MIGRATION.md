@@ -1,6 +1,10 @@
-# Guiced Maven migration continuity
+# Guiced Maven coordinates for 2.7.0
 
-The workspace uses the approved Maven group `guiced.net`. The migration lands on each repository's default `main` or `master` branch, with DevelopmentSuite pinning the reviewed submodule commits on `master`. The `guiced-net-migration` branches preserve the review snapshot. The migration commits skip push-triggered GitHub Actions because some repositories publish packages or deploy websites on push.
+The Guiced group is now `com.guicedee`. Replace the `guiced.net` prefix on Maven groups and keep each suffix, including `.services`, `.representations` and `.maven`. Keep the existing artifact IDs, including `bom` and `telemetry`. The snapshot BOM is `com.guicedee:bom:2.7.0`. Repository hostnames and JPMS names remain unchanged.
+
+## Historical migration to guiced.net
+
+The workspace previously used the approved Maven group `guiced.net`. The migration lands on each repository's default `main` or `master` branch, with DevelopmentSuite pinning the reviewed submodule commits on `master`. The `guiced-net-migration` branches preserve the review snapshot. The migration commits skip push-triggered GitHub Actions because some repositories publish packages or deploy websites on push.
 
 ## Coordinate rules
 
@@ -50,9 +54,9 @@ The Maven checks used an isolated repository seeded from the local dependency ca
 
 The pre-existing untracked `.idea/jsonSchemas.xml` stays local. The default branches carry the source changes. Maven and website publication are outside this migration push.
 
-## 2.7.0-SNAPSHOT development line
+## 2.7.0 development line
 
-- The Guiced platform, BOMs, wrapper modules, flatten plugin, examples, website and backend, and IntelliJ templates use `2.7.0-SNAPSHOT`. Downstream builds consume the new platform version while retaining their own artifact versions. The TCK harness keeps its own fixture version and tests the new Guiced runtime. The old BOM entries without local producers remain pinned to their prior versions.
+- The Guiced platform, BOMs, wrapper modules, flatten plugin, examples, website and backend, and IntelliJ templates use `2.7.0`. Downstream builds consume the new platform version while retaining their own artifact versions. The TCK harness keeps its own fixture version and tests the new Guiced runtime. The old BOM entries without local producers remain pinned to their prior versions.
 - **Batch Central Publishing** defaults to GitHub Packages mode on this line. It publishes the snapshot flatten plugin first, then Versioner and the BOMs, followed by the runtime and downstream snapshots. Snapshot mode packages the websites without publishing site images. The production Guiced website workflow and generated builds read snapshots from the public `guiced.net` repository or authenticated GitHub Packages. Its 2.6.0-era build pins are removed.
 - The shared publishing workflows add the `guiced.net` upload for configured projects. All 111 platform binary JARs in the local deployment contain module descriptors. The flatten plugin remains on GitHub Packages because it lacks a descriptor required by the public server.
 - The backend and its Linux jlink image use the same snapshot. `build-backend.sh` builds both from the checkout and validates the linked modules. The native PowerShell build retains its 2.6.0-specific byte lock. Use the jlink build for snapshots.
@@ -61,13 +65,13 @@ The pre-existing untracked `.idea/jsonSchemas.xml` stays local. The default bran
 
 ## Generated project repository setup
 
-The website's project generator and copyable build examples share the same Maven and Gradle configuration. IntelliJ generates the same public `https://maven.guiced.net/releases/` and `https://maven.guiced.net/snapshots/` endpoints with distinct version policies. Both import `guiced.net:bom:2.7.0-SNAPSHOT`. The site publishes the repository guidance through `llms.txt`, `llms-full.txt`, and the developer reference.
+The website's project generator and copyable build examples share the same Maven and Gradle configuration. IntelliJ generates the same public `https://maven.guiced.net/releases/` and `https://maven.guiced.net/snapshots/` endpoints with distinct version policies. Both import `guiced.net:bom:2.7.0`. The site publishes the repository guidance through `llms.txt`, `llms-full.txt`, and the developer reference.
 
 The Maven version property is now `guiced.version`. Use `-Dguiced.version=<version>` for command-line overrides.
 
 ## Guiced website snapshot deployment
 
-- Website `master` includes the `2.7.0-SNAPSHOT` header details and BOM link, the styled native-image setup dialog, and the public Guiced Maven repositories for CI plugin resolution. These changes are in `d550bc4` and `795b04f`.
+- Website `master` includes the `2.7.0` header details and BOM link, the styled native-image setup dialog, and the public Guiced Maven repositories for CI plugin resolution. These changes are in `d550bc4` and `795b04f`.
 - Azure Container Apps first served this snapshot from revision `guicedee-website--sha-795b04f-local-20261129024412` and image digest `sha256:95170c07220625e771117c5e60495dcbbe9cfb439ae1abb530109339fdbbe31f`. The image packaged the locally verified Angular build and the Nginx configuration from website `master`.
 - Browser checks on `guicedee.com` and `www.guiced.net` passed for the snapshot button and popover, the native-image dialog with Maven and Gradle guides, and the mobile header. Both hosts served the expected bundle on the homepage, releases page, and builder, and returned the snapshot guidance in `llms.txt`. The old Maven snapshot path redirects to `maven.guiced.net`.
 - GitHub Actions resolved the snapshot dependencies after the Maven settings change. The clean runner still fails in `VertxEventRegistry` because the Angular generator cannot load ClassGraph's `ClassInfoList$ClassInfoFilter`. Production was deployed directly from the verified local build. [GitHub Actions run](https://github.com/GuicedEE/Website/actions/runs/46217061992)

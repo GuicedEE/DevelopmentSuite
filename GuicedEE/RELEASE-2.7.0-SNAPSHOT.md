@@ -1,4 +1,4 @@
-# Guiced 2.7.0-SNAPSHOT native qualification
+# Guiced 2.7.0 native qualification
 
 The qualified DevelopmentSuite candidate is `19e8c82b88f4b1e1ec654e213c666a918fc95710`. The verification used Linux x86-64, GraalVM CE JDK 25.0.5.1, Maven 4.0.0-rc-7 and GCC 16.2.1. The report records commands, toolchains, fixture images, artifact digests, assertions and cleanup. [Frozen source](https://github.com/GuicedEE/DevelopmentSuite/commit/19e8c82b88f4b1e1ec654e213c666a918fc95710) · [Verification report](../docs/native-image/verification/cross-product.json)
 

@@ -35,7 +35,7 @@ Verified Maven group prefixes:
 
 | Family | Allowed groups |
 | --- | --- |
-| Guiced | `guiced.net` and subgroups, legacy `com.guicedee` |
+| Guiced | `com.guicedee` and subgroups, legacy `guiced.net` |
 | ActivityMaster | `com.activity-master` and subgroups |
 | JWebMP | `com.jwebmp` and subgroups |
 | Entity Assist | `com.entityassist`, `com.entity-assist` and subgroups |

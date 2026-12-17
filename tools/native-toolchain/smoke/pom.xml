@@ -1,6 +1,6 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>guiced.net.verification</groupId>
+    <groupId>com.guicedee.verification</groupId>
     <artifactId>candidate-smoke</artifactId>
     <version>1</version>
 
@@ -12,9 +12,9 @@
 
     <dependencies>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>client</artifactId>
-            <version>2.7.0-SNAPSHOT</version>
+            <version>2.7.0</version>
         </dependency>
         <dependency>
             <groupId>com.jwebmp</groupId>

@@ -1,24 +1,24 @@
 <project xmlns="http://maven.apache.org/POM/4.1.0">
     <modelVersion>4.1.0</modelVersion>
-    <groupId>guiced.net.tck</groupId>
+    <groupId>com.guicedee.tck</groupId>
     <artifactId>jakarta-core-profile-10-runtime</artifactId>
     <version>1</version>
 
     <properties>
-        <guiced.version>2.7.0-SNAPSHOT</guiced.version>
+        <guiced.version>2.7.0</guiced.version>
     </properties>
 
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>jakarta-core-profile-10-bom</artifactId>
                 <version>${guiced.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>bom</artifactId>
                 <version>${guiced.version}</version>
                 <type>pom</type>
@@ -29,77 +29,77 @@
 
     <dependencies>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>client</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>inject</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>cdi</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>vertx</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>web</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>rest</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>config</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>health</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>fault-tolerance</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>jwt</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>openapi</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>rest-client</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>telemetry</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net.representations</groupId>
+            <groupId>com.guicedee.representations</groupId>
             <artifactId>json-representation</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net.representations</groupId>
+            <groupId>com.guicedee.representations</groupId>
             <artifactId>xml-representation</artifactId>
             <scope>runtime</scope>
         </dependency>
