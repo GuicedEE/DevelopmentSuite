@@ -164,3 +164,5 @@ For integrated comparisons, retain and post the measured windows and individual 
 ## Delegated release acceptance
 
 When the maintainer explicitly delegates unattended completion for a particular release, record the host, candidate SHA, authorisation scope, actual staging and production observations, source exclusions and rollback result. Require a pinned, independently verified receipt before automated acceptance of qualification and closeout. Retain native blockers and independent review. An issue label or offline checklist alone never grants deployment authority. Test missing and altered receipts, stable invocation identity, protected journal delivery and successor pickup. Project 16 uses factory.guiced.net and keeps Grafana local.
+
+Preserve controlled worksheet assertion markers and the outer exit separately from operational receipts. For scoped access qualification, verify anonymous export denial, grant-specific cursor isolation and a positive delivery control after revocation.

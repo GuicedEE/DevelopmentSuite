@@ -29,6 +29,7 @@ None.
 
 ## Delivery
 
+<!-- Record worksheet assertion markers separately from measured deployment evidence. -->
 <!-- Identify any explicit release delegation, candidate, target, receipt digest and independent acceptance owner. -->
 <!-- List required measurements by profile and phase, regression counts, digests and the receipt publisher for integrated checks. -->
 <!-- Separate permitted offline preparation paths from operator-only checks and final sign-off. -->
