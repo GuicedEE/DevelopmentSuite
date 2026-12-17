@@ -153,4 +153,6 @@ The worker is scoped to a single enrollment and runs on a signed-in Metatron hos
 
 ## Host prerequisite recovery
 
-Inspect the installed watchdog/PROJECT.json for missing capabilities, attempts and escalation. For Project 16, grafana-loopback uses a pinned per-user archive for #26 and milestones #6 through #9. Check the receipt for upgrade26.grafana_query and cleanup. Confirm Grafana has stopped. If recovery exhausts its budget, inspect disk space, download access and the vendor digest before retrying. Keep factoryguiced.net independent of Grafana.
+Inspect the installed watchdog/PROJECT.json for missing capabilities, attempts and escalation. For Project 16, grafana-loopback uses a pinned per-user archive for comparison, recovery and milestone checks. Check the receipt for upgrade26.grafana_query and cleanup. Confirm Grafana has stopped. If recovery exhausts its budget, inspect disk space, download access and the vendor digest before retrying. Keep factoryguiced.net independent of Grafana.
+
+Use the controller runbook to map trusted checks per repository in watchdog/capabilities.json. Inspect the matching diagnosis and ready receipt under the board host directory. A ready receipt confirms provisioning only. Verify the owner reruns checks before allowing closure.

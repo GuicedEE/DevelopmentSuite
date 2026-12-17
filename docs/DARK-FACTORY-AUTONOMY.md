@@ -136,3 +136,5 @@ For a stall, inspect the last heartbeat, active process, event log, latest revie
 ## Host prerequisite recovery
 
 Test a missing capability, corrupt download, changed hold and successful recovery on the intended runner. Map known diagnoses to bounded owner operations. Preserve native blockers and the original SHA. Require fresh host evidence or a matching complete receipt. Unrecognised failures, privileged changes, credentials and missing licensed assets require escalation. Test successor dispatch after closure.
+
+Exercise a new check name, moved failure location, unknown provider, stale receipt and cross-board isolation. Confirm the owner consumes the handoff once and preserves blockers. Require browser evidence for both Grafana states on monitor recovery runs.
