@@ -140,3 +140,5 @@ Test a missing capability, corrupt download, changed hold and successful recover
 Exercise a new check name, moved failure location, unknown provider, stale receipt and cross-board isolation. Confirm the owner consumes the handoff once and preserves blockers. Require browser evidence for both Grafana states on monitor recovery runs.
 
 When operator evidence is required, explicitly scope any unattended preparation to an offline report. Test that dispatch waits for closed prerequisites and that automated acceptance cannot close the qualification. Live checks and sign-off remain with the operator and maintainer.
+
+For integrated comparisons, retain and post the measured windows, scoped regression counts, required markers and artifact digests against the exact delivery. Reject incomplete receipts and unexpected measurement fields before publication.

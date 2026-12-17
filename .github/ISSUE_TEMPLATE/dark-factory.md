@@ -29,6 +29,7 @@ None.
 
 ## Delivery
 
+<!-- List required measurements, regression counts, digests and the receipt publisher for integrated checks. -->
 <!-- Separate permitted offline preparation paths from operator-only checks and final sign-off. -->
 <!-- Specify check-to-capability mappings, structured failure evidence and the owner who consumes the verified runtime. -->
 <!-- Declare each host capability, the probe and evidence, approved source and digest,

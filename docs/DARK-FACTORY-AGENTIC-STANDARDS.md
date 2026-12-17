@@ -248,3 +248,5 @@ Declare host prerequisites before enabling pickup. Register each permitted repai
 Derive capabilities from the trusted check plan and structured host evidence across all boards. Never key recovery to an issue number or a source line. Require an enrolled owner to consume the runtime, repeat verification and record independent acceptance.
 
 When operator evidence is required, explicitly scope any unattended preparation to an offline report. Test that dispatch waits for closed prerequisites and that automated acceptance cannot close the qualification. Live checks and sign-off remain with the operator and maintainer.
+
+For integrated comparisons, retain and post the measured windows, scoped regression counts, required markers and artifact digests against the exact delivery. Reject incomplete receipts and unexpected measurement fields before publication.

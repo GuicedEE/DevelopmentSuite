@@ -158,3 +158,5 @@ Inspect the installed watchdog/PROJECT.json for missing capabilities, attempts a
 Use the controller runbook to map trusted checks per repository in watchdog/capabilities.json. Inspect the matching diagnosis and ready receipt under the board host directory. A ready receipt confirms provisioning only. Verify the owner reruns checks before allowing closure.
 
 When operator evidence is required, explicitly scope any unattended preparation to an offline report. Test that dispatch waits for closed prerequisites and that automated acceptance cannot close the qualification. Live checks and sign-off remain with the operator and maintainer.
+
+For integrated comparisons, retain and post the measured windows, scoped regression counts, required markers and artifact digests against the exact delivery. Reject incomplete receipts and unexpected measurement fields before publication.
