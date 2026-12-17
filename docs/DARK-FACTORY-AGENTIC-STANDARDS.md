@@ -250,3 +250,7 @@ Derive capabilities from the trusted check plan and structured host evidence acr
 When operator evidence is required, explicitly scope any unattended preparation to an offline report. Test that dispatch waits for closed prerequisites and that automated acceptance cannot close the qualification. Live checks and sign-off remain with the operator and maintainer.
 
 For integrated comparisons, retain and post the measured windows and individual phase results per profile, scoped regression counts, required markers and machine-validated artifact digests against the exact delivery. Reject incomplete receipts and unexpected measurement fields before publication.
+
+## Delegated release acceptance
+
+When the maintainer explicitly delegates unattended completion for a particular release, record the host, candidate SHA, authorisation scope, actual staging and production observations, source exclusions and rollback result. Require a pinned, independently verified receipt before automated acceptance of qualification and closeout. Retain native blockers and independent review. An issue label or offline checklist alone never grants deployment authority. Test missing and altered receipts, stable invocation identity, protected journal delivery and successor pickup. Project 16 uses factory.guiced.net and keeps Grafana local.

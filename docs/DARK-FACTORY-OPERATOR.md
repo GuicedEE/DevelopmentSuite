@@ -153,10 +153,14 @@ The worker is scoped to a single enrollment and runs on a signed-in Metatron hos
 
 ## Host prerequisite recovery
 
-Inspect the installed watchdog/PROJECT.json for missing capabilities, attempts and escalation. For Project 16, grafana-loopback uses a pinned per-user archive for comparison, recovery and milestone checks. Check the receipt for upgrade26.grafana_query and cleanup. Confirm Grafana has stopped. If recovery exhausts its budget, inspect disk space, download access and the vendor digest before retrying. Keep factoryguiced.net independent of Grafana.
+Inspect the installed watchdog/PROJECT.json for missing capabilities, attempts and escalation. For Project 16, grafana-loopback uses a pinned per-user archive for comparison, recovery and milestone checks. Check the receipt for upgrade26.grafana_query and cleanup. Confirm Grafana has stopped. If recovery exhausts its budget, inspect disk space, download access and the vendor digest before retrying. Keep factory.guiced.net independent of Grafana.
 
 Use the controller runbook to map trusted checks per repository in watchdog/capabilities.json. Inspect the matching diagnosis and ready receipt under the board host directory. A ready receipt confirms provisioning only. Verify the owner reruns checks before allowing closure.
 
 When operator evidence is required, explicitly scope any unattended preparation to an offline report. Test that dispatch waits for closed prerequisites and that automated acceptance cannot close the qualification. Live checks and sign-off remain with the operator and maintainer.
 
 For integrated comparisons, retain and post the measured windows and individual phase results per profile, scoped regression counts, required markers and machine-validated artifact digests against the exact delivery. Reject incomplete receipts and unexpected measurement fields before publication.
+
+## Delegated release acceptance
+
+When the maintainer explicitly delegates unattended completion for a particular release, record the host, candidate SHA, authorisation scope, actual staging and production observations, source exclusions and rollback result. Require a pinned, independently verified receipt before automated acceptance of qualification and closeout. Retain native blockers and independent review. An issue label or offline checklist alone never grants deployment authority. Test missing and altered receipts, stable invocation identity, protected journal delivery and successor pickup. Project 16 uses factory.guiced.net and keeps Grafana local.
