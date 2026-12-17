@@ -159,4 +159,4 @@ Use the controller runbook to map trusted checks per repository in watchdog/capa
 
 When operator evidence is required, explicitly scope any unattended preparation to an offline report. Test that dispatch waits for closed prerequisites and that automated acceptance cannot close the qualification. Live checks and sign-off remain with the operator and maintainer.
 
-For integrated comparisons, retain and post the measured windows, scoped regression counts, required markers and artifact digests against the exact delivery. Reject incomplete receipts and unexpected measurement fields before publication.
+For integrated comparisons, retain and post the measured windows and individual phase results per profile, scoped regression counts, required markers and machine-validated artifact digests against the exact delivery. Reject incomplete receipts and unexpected measurement fields before publication.
