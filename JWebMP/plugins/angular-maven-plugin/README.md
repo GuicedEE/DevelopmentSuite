@@ -621,11 +621,11 @@ The plugin itself depends on:
 | `org.apache.maven:maven-plugin-api` | provided | Maven plugin API. |
 | `org.apache.maven:maven-core` | provided | Maven project model and lifecycle. |
 | `org.apache.maven.plugin-tools:maven-plugin-annotations` | provided | `@Mojo`, `@Parameter` annotations. |
-| `guiced.net:inject` | compile | Guice dependency injection context (`IGuiceContext`). |
-| `guiced.net:vertx` | compile | Vert.x integration (used by the compiler). |
-| `guiced.net:web` | compile | Web infrastructure support. |
+| `com.guicedee:inject` | compile | Guice dependency injection context (`IGuiceContext`). |
+| `com.guicedee:vertx` | compile | Vert.x integration (used by the compiler). |
+| `com.guicedee:web` | compile | Web infrastructure support. |
 
-All transitive versions are managed by the `guiced.net:bom` (imported in `<dependencyManagement>`).
+All transitive versions are managed by the `com.guicedee:bom` (imported in `<dependencyManagement>`).
 
 ## Examples
 
@@ -750,7 +750,7 @@ mvn install -Djwebmp.angular.skip=true
 There is deliberately no `maven-invoker-plugin` integration test: the invoker plugin and its dependencies are not available from an offline local repository, so such a test cannot be deterministic in an offline build. The unit tests (`mvn test`) cover the module layer (`AngularRuntimeTest`, which builds real JPMS modules and runs the real `TypeScriptCompiler`) and the goals' helpers. To check a real Maven run, use a throw-away project:
 
 1. `mvn install` this plugin (and have `com.jwebmp.plugins:angular` and the GuicedEE snapshot installed).
-2. Create a project with `module-info.java` (`open module demo.it { requires com.jwebmp.core.angular; exports demo; }`), one `@NgApp` class with a `bootComponent`, and a `@NgComponent` class; depend on `com.jwebmp.plugins:angular` and `guiced.net:inject`, import the GuicedEE and JWebMP BOMs, and add this plugin without configuration.
+2. Create a project with `module-info.java` (`open module demo.it { requires com.jwebmp.core.angular; exports demo; }`), one `@NgApp` class with a `bootComponent`, and a `@NgComponent` class; depend on `com.jwebmp.plugins:angular` and `com.guicedee:inject`, import the GuicedEE and JWebMP BOMs, and add this plugin without configuration.
 3. Run `mvn -DHTTP_ENABLED=false install` (or `process-classes`). Expect `Using JPMS module layer for the Angular TypeScript build (project module 'demo.it', ...)` and the framework line `Serving Angular TS for defined @NgApp ...`, then the generated TypeScript below `target/webroot/<app>`.
 4. Add `-Djwebmp.angular.install=true` / `-Djwebmp.angular.build=true` / `-Djwebmp.angular.docker=true` (and `-Djwebmp.angular.ensureToolchain=true`) to exercise npm, the Angular CLI and Docker; each of these needs the tool on the machine (network for npm, a running daemon for Docker) and fails with its own message when it is missing.
 

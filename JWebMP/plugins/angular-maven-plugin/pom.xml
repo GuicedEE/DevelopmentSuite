@@ -46,7 +46,7 @@
         <flatten.plugin.version>2.0</flatten.plugin.version>
 
         <jwebmp.version>2.0.3-SNAPSHOT</jwebmp.version>
-        <guiced.version>2.7.0-SNAPSHOT</guiced.version>
+        <guiced.version>2.7.0</guiced.version>
     </properties>
 
     <dependencies>
@@ -74,15 +74,15 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>inject</artifactId>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>vertx</artifactId>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>web</artifactId>
         </dependency>
 
@@ -104,7 +104,7 @@
                 <version>${plexus.utils.version}</version>
             </dependency>
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>bom</artifactId>
                 <version>${guiced.version}</version>
                 <type>pom</type>
@@ -163,7 +163,7 @@
                 </executions>
             </plugin>
             <plugin>
-                <groupId>guiced.net.maven</groupId>
+                <groupId>com.guicedee.maven</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
                 <version>${flatten.plugin.version}</version>
             </plugin>
