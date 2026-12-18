@@ -7,7 +7,7 @@ labels: dark-factory
 <!--
 Also needed on the project board before the factory will start this issue (python -m darkfactory.validate BOARD checks it):
 one factory-* label, one `kind:` label, Workstream, Priority, Estimate (days), Forecast start and finish (working days),
-and native blocked-by links that match the Prerequisites below. Set Status to Ready to start it.
+and native blocked-by links that match the Prerequisites below. Confirm the active pickup owner before setting Ready. The retired Metatron Python worker cannot pick up issues.
 -->
 ## Outcome
 

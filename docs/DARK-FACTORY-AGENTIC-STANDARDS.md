@@ -1,5 +1,7 @@
 # GuicedEE Dark Factory delivery protocol
 
+> **Retired on 18 December 2026.** The GuicedEE Python worker on Metatron and the Project 16 monitor and journal are offline. Treat their setup, pickup and recovery instructions below as historical. Do not restart them or assign work to the replacement while it is under development.
+
 A fully labelled GitHub issue is the specification. One subagent works each **Ready** issue in an isolated clone of the owning repository. The subagent records evidence on the issue and reports the board status. The subagent or its executor delivers the result directly to the default branch under the repository's push rules. The maintainer or an authorised independent reviewer accepts the result. GitHub Actions is the default runtime for adopting repositories. See [DarkFactory's Actions guide](https://github.com/GuicedEE/DarkFactory/blob/master/docs/actions.md).
 
 Boards [7 (Guiced MicroProfile TCK)](https://github.com/orgs/GuicedEE/projects/7) and [10 (Lifecycle: Destroy and Re-initialize)](https://github.com/orgs/GuicedEE/projects/10) exercised the direct-push delivery path. Project [13](https://github.com/orgs/GuicedEE/projects/13) tracks the factory design and qualification work, including orchestrated delivery. [AGENTS.md](https://agents.md/) · [Agent Skills specification](https://agentskills.io/specification) · [GuicedEE AI Rules](https://github.com/GuicedEE/ai-rules/tree/cb92b041980a3007b5310a28bd6f6646b5a903b5) · [Protocol work item](https://github.com/GuicedEE/DevelopmentSuite/issues/286)
@@ -253,6 +255,6 @@ For integrated comparisons, retain and post the measured windows and individual 
 
 ## Delegated release acceptance
 
-When the maintainer explicitly delegates unattended completion for a particular release, record the host, candidate SHA, authorisation scope, actual staging and production observations, source exclusions and rollback result. Require a pinned, independently verified receipt before automated acceptance of qualification and closeout. Retain native blockers and independent review. An issue label or offline checklist alone never grants deployment authority. Test missing and altered receipts, stable invocation identity, protected journal delivery and successor pickup. Project 16 uses factory.guiced.net and keeps Grafana local.
+When the maintainer explicitly delegates unattended completion for a particular release, record the host, candidate SHA, authorisation scope, actual staging and production observations, source exclusions and rollback result. Require a pinned, independently verified receipt before automated acceptance of qualification and closeout. Retain native blockers and independent review. An issue label or offline checklist alone never grants deployment authority. Test missing and altered receipts, stable invocation identity, protected journal delivery and successor pickup.
 
 Preserve controlled worksheet assertion markers and the outer exit separately from operational receipts. For scoped access qualification, verify anonymous export denial, grant-specific cursor isolation and a positive delivery control after revocation.

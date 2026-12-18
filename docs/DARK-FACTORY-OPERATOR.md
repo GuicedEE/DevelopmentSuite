@@ -1,8 +1,14 @@
 # Dark Factory operator guide
 
-Use one writer per project. [Project 13](https://github.com/orgs/GuicedEE/projects/13) uses Metatron for qualification. Keep its public caller manual-only. The factory-paused label alone did not reliably stop automatic runs. The hosted setup below applies to other boards. A private Metatron worker serves separately authorised boards. Never point both at the same queue.
+> **Retired on 18 December 2026.** The GuicedEE Python worker on Metatron and the Project 16 monitor and journal are offline. Treat their setup, pickup and recovery instructions below as historical. Do not restart them or assign work to the replacement while it is under development.
 
-## Existing Metatron board worker
+Use one writer per project.
+
+### Historical assignments
+
+[Project 13](https://github.com/orgs/GuicedEE/projects/13) uses Metatron for qualification. Keep its public caller manual-only. The factory-paused label alone did not reliably stop automatic runs. The hosted setup below applies to other boards. A private Metatron worker serves separately authorised boards. Never point both at the same queue.
+
+## Retired Metatron board worker
 
 Use the [shared Metatron watch list](https://github.com/GuicedEE/DarkFactoryController/blob/master/README.md#watch-projects-on-metatron) to select enrolled projects. On the host run `python "$env:LOCALAPPDATA\GuicedMetatron\board\watches.py" list` in PowerShell. Replace `list` with `watch 18` or `unwatch 18` to change pickup on the next cycle. The workers skip closed projects automatically. Unwatch also prevents pickup after reopening.
 
@@ -153,7 +159,7 @@ The worker is scoped to a single enrollment and runs on a signed-in Metatron hos
 
 ## Host prerequisite recovery
 
-Inspect the installed watchdog/PROJECT.json for missing capabilities, attempts and escalation. For Project 16, grafana-loopback uses a pinned per-user archive for comparison, recovery and milestone checks. Check the receipt for upgrade26.grafana_query and cleanup. Confirm Grafana has stopped. If recovery exhausts its budget, inspect disk space, download access and the vendor digest before retrying. Keep factory.guiced.net independent of Grafana.
+Inspect the installed watchdog/PROJECT.json for missing capabilities, attempts and escalation. For Project 16, grafana-loopback uses a pinned per-user archive for comparison, recovery and milestone checks. Check the receipt for upgrade26.grafana_query and cleanup. Confirm Grafana has stopped. If recovery exhausts its budget, inspect disk space, download access and the vendor digest before retrying.
 
 Use the controller runbook to map trusted checks per repository in watchdog/capabilities.json. Inspect the matching diagnosis and ready receipt under the board host directory. A ready receipt confirms provisioning only. Verify the owner reruns checks before allowing closure.
 
@@ -163,6 +169,6 @@ For integrated comparisons, retain and post the measured windows and individual 
 
 ## Delegated release acceptance
 
-When the maintainer explicitly delegates unattended completion for a particular release, record the host, candidate SHA, authorisation scope, actual staging and production observations, source exclusions and rollback result. Require a pinned, independently verified receipt before automated acceptance of qualification and closeout. Retain native blockers and independent review. An issue label or offline checklist alone never grants deployment authority. Test missing and altered receipts, stable invocation identity, protected journal delivery and successor pickup. Project 16 uses factory.guiced.net and keeps Grafana local.
+When the maintainer explicitly delegates unattended completion for a particular release, record the host, candidate SHA, authorisation scope, actual staging and production observations, source exclusions and rollback result. Require a pinned, independently verified receipt before automated acceptance of qualification and closeout. Retain native blockers and independent review. An issue label or offline checklist alone never grants deployment authority. Test missing and altered receipts, stable invocation identity, protected journal delivery and successor pickup.
 
 Preserve controlled worksheet assertion markers and the outer exit separately from operational receipts. For scoped access qualification, verify anonymous export denial, grant-specific cursor isolation and a positive delivery control after revocation.
