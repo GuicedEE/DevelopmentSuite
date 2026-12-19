@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module com.guicedee.acceptance.providers {
     requires com.guicedee.guicedinjection;
     requires org.hibernate.validator;

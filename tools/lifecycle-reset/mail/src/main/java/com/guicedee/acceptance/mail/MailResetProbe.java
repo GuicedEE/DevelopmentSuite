@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.acceptance.mail;
 
 import com.google.inject.Injector;

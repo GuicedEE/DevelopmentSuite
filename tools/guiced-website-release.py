@@ -13,6 +13,14 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'GuicedEE/website'
+if os.environ.get('GUICED_WEBSITE_WORKTREE'):
+    candidate = Path(os.environ['GUICED_WEBSITE_WORKTREE']).resolve()
+    def common_dir(path):
+        return subprocess.check_output(
+            ['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'], cwd=path, text=True).strip()
+    if candidate.parent != SITE.parent or common_dir(candidate) != common_dir(SITE):
+        raise SystemExit('Expected a sibling worktree of the Guiced Website repository.')
+    SITE = candidate
 AUDIT = Path.home() / '.codex/skills/guicedee-dependency-refresh/scripts/standard-audit.py'
 
 
@@ -87,10 +95,12 @@ def verify(image, site):
             'benchmarks': [ROOT / 'benchmarks'],
             'site-discovery': ['--image', image],
             'code-examples': ['--url', base, '--all-downloads'],
+            'languages': [site / 'target/webroot/guicedee-website/dist/jwebmp/browser'],
         }
         for name in 'external-links java-formatter jlink-builder runtime-properties'.split():
             checks[name] = []
-        for name in 'capabilities cloud end-to-end-guide home-cards mermaid modules version-selector'.split():
+        for name in ('capabilities cloud content-loading end-to-end-guide home-cards marketplace-card '
+                     'mermaid module-documentation modules navigation-path version-selector').split():
             checks[name] = [base]
         for name in ('apm-builder builder-templates guide-index home-examples module-highlighting '
                      'module-selection page-navigation project-download scroll-behavior site-previews').split():

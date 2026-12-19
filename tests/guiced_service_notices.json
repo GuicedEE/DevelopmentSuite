@@ -1,0 +1,200 @@
+{
+  "licenses": {
+    "Apache/CXF/apache-cxf-rest-openapi/pom.xml": {
+      "Apache License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+    },
+    "Apache/CXF/apache-cxf-rest/pom.xml": {
+      "Apache License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+    },
+    "Apache/CXF/apache-cxf-rt-security/pom.xml": {
+      "Apache License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+    },
+    "Apache/CXF/apache-cxf-rt-transports-http/pom.xml": {
+      "Apache License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+    },
+    "Apache/CXF/apache-cxf/pom.xml": {
+      "Apache License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "Common Public License 1.0 (WSDL4J)": "https://opensource.org/license/cpl-1-0"
+    },
+    "Database/msal4j/pom.xml": {
+      "Apache License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0",
+      "MIT License": "https://opensource.org/license/mit"
+    },
+    "Database/mssql-jdbc/pom.xml": {
+      "MIT License": "https://opensource.org/license/mit"
+    },
+    "Database/postgresql/pom.xml": {
+      "BSD 2-Clause License": "https://opensource.org/license/bsd-2-clause",
+      "MIT License": "https://opensource.org/license/mit"
+    },
+    "Hibernate/hibernate-core/pom.xml": {
+      "Apache License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0",
+      "GNU Lesser General Public License 2.1 or later (relocated legacy Hibernate sources)": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html"
+    },
+    "JCache/hazelcast-hibernate/pom.xml": {
+      "Hazelcast Community License": "https://hazelcast.com/hazelcast-community-license/"
+    },
+    "JCache/hazelcast/pom.xml": {
+      "Apache License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0",
+      "Hazelcast Community License": "https://hazelcast.com/hazelcast-community-license/"
+    },
+    "JNI/nrjavaserial/pom.xml": {
+      "Apache License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0",
+      "GNU Lesser General Public License 2.1 or later with RXTX linking exception (RXTX sources)": "https://github.com/NeuronRobotics/nrjavaserial"
+    },
+    "Jakarta/jakarta-security-jacc/pom.xml": {
+      "Eclipse Public License 2.0": "https://www.eclipse.org/legal/epl-2.0/",
+      "GNU General Public License 2.0 with the Classpath Exception (secondary license subject to EPL terms)": "https://www.gnu.org/software/classpath/license.html"
+    },
+    "Libraries/bson-record-codec/pom.xml": {
+      "The Apache Software License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "Libraries/bson/pom.xml": {
+      "The Apache Software License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "Libraries/graphql-java/pom.xml": {
+      "BSD 3-Clause License (ANTLR runtime)": "https://opensource.org/license/bsd-3-clause",
+      "MIT License": "https://opensource.org/license/mit"
+    },
+    "Libraries/ibm-mq/pom.xml": {
+      "Apache License, Version 2.0 (relocation POM)": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "Libraries/java-dataloader/pom.xml": {
+      "The Apache Software License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "Libraries/json/pom.xml": {
+      "Public Domain": "https://github.com/stleary/JSON-java/blob/20260814/LICENSE"
+    },
+    "Libraries/kafka-client/pom.xml": {
+      "Apache License, Version 2.0": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+    },
+    "Libraries/keycloak/pom.xml": {
+      "Apache License, Version 2.0": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+    },
+    "Libraries/mongodb-driver-core/pom.xml": {
+      "The Apache Software License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "Libraries/mongodb-driver-reactivestreams/pom.xml": {
+      "The Apache Software License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "Libraries/oauth2-oidc-sdk/pom.xml": {
+      "The Apache Software License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "Libraries/openpdf/pom.xml": {
+      "GNU General Public License 2.0 or later (juniversalchardet option)": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+      "GNU Lesser General Public License 2.1 or later (OpenPDF option)": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html",
+      "GNU Lesser General Public License 2.1 or later (juniversalchardet option)": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html",
+      "Mozilla Public License 1.1 (juniversalchardet option)": "https://www.mozilla.org/MPL/1.1/",
+      "Mozilla Public License 2.0 (OpenPDF option)": "https://www.mozilla.org/MPL/2.0/"
+    },
+    "Libraries/rabbitmq-client/pom.xml": {
+      "Apache License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0",
+      "GNU General Public License 2.0 (alternative)": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+      "Mozilla Public License 2.0 (alternative)": "https://www.mozilla.org/MPL/2.0/"
+    },
+    "Libraries/reactive-streams/pom.xml": {
+      "MIT-0": "https://spdx.org/licenses/MIT-0.html"
+    },
+    "Libraries/reactor-core/pom.xml": {
+      "The Apache Software License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "Libraries/testcontainers/pom.xml": {
+      "Apache License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0",
+      "MIT License": "https://opensource.org/license/mit"
+    },
+    "Libraries/uadetector-core/pom.xml": {
+      "Apache License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0",
+      "Creative Commons Attribution-ShareAlike 3.0 Unported (NaturalOrderComparator)": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "Libraries/uadetector-resources/pom.xml": {
+      "Apache License, Version 2.0": "https://www.apache.org/licenses/LICENSE-2.0",
+      "Creative Commons Attribution 3.0 Unported (UAS data)": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "Libraries/zstd-jni/pom.xml": {
+      "BSD 2-Clause License": "https://opensource.org/license/bsd-2-clause"
+    },
+    "Maven/flatten-maven-plugin/pom.xml": {
+      "Apache Software License": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+    },
+    "Vert.x/vertx-mutiny/pom.xml": {
+      "Apache License, Version 2.0": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+    }
+  },
+  "notices": {
+    "Apache/CXF/apache-cxf/LICENSE-WSDL4J.txt": "3433c13e6581b8bb57b55d71ee7a1d81462cdc696ae14f13066ff33b000867dd",
+    "Apache/CXF/apache-cxf/NOTICE-WSDL4J.txt": "11effa9f54e7e21e9b648e4888f335baf66bd15fc8c87af3328d0eef5aaf22a4",
+    "Apache/Commons/commons-beanutils/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Apache/Commons/commons-beanutils/NOTICE": "9bd93beb7632492e3ce6bb42c327278e0f550a8900eb8d2e42d923a604821b80",
+    "Apache/Commons/commons-collections/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Apache/Commons/commons-collections/NOTICE": "9bd93beb7632492e3ce6bb42c327278e0f550a8900eb8d2e42d923a604821b80",
+    "Apache/Commons/commons-csv/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Apache/Commons/commons-csv/NOTICE": "9bd93beb7632492e3ce6bb42c327278e0f550a8900eb8d2e42d923a604821b80",
+    "Apache/Commons/commons-fileupload/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Apache/Commons/commons-fileupload/NOTICE": "9bd93beb7632492e3ce6bb42c327278e0f550a8900eb8d2e42d923a604821b80",
+    "Apache/Commons/commons-math/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Apache/Commons/commons-math/NOTICE": "9bd93beb7632492e3ce6bb42c327278e0f550a8900eb8d2e42d923a604821b80",
+    "Apache/POI/apache-poi-ooxml/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Apache/POI/apache-poi-ooxml/NOTICE": "9bd93beb7632492e3ce6bb42c327278e0f550a8900eb8d2e42d923a604821b80",
+    "Apache/POI/apache-poi/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Apache/POI/apache-poi/NOTICE": "9bd93beb7632492e3ce6bb42c327278e0f550a8900eb8d2e42d923a604821b80",
+    "Database/mssql-jdbc/LICENSE": "54da19312287f40163b398b8db7fec03a279b212465b5225364f5ffd75fe0abd",
+    "Database/mssql-jdbc/LICENSE-ANTLR.txt": "b1c166b71cb5918c7b539f67c1f4e8115825c0d9da2513cbe8b323be29936b4f",
+    "Google/aop/LICENSE": "76c8b7df400135b6021cccd43864dd9741403bd4ecf0416a7b12282362761f01",
+    "Google/guice-core/COPYING": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Hibernate/hibernate-core/LICENSE-ANTLR.txt": "b1c166b71cb5918c7b539f67c1f4e8115825c0d9da2513cbe8b323be29936b4f",
+    "Hibernate/hibernate-core/LICENSE-LGPL-2.1.txt": "9e7df50286c060ead381bf33a6fdd95e73ce566ff6233e03fe23f11b25dcfd64",
+    "Hibernate/hibernate-jcache/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Hibernate/hibernate-reactive/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "JCache/cache-annotations-ri-common/LICENSE.txt": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "JCache/cache-annotations-ri-guice/LICENSE.txt": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "JCache/cache-api/LICENSE.txt": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "JCache/ehcache/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "JCache/hazelcast-hibernate/LICENSE": "27a1579607edbeb8b687d9651f9629bc451733180277bf0c7c9b9c68ebe2736f",
+    "JCache/hazelcast-hibernate/NOTICE-HAZELCAST-COMMUNITY.txt": "561e77ec6079ded2318a58230f5df0551304ea4f2bb2b1aceabefba84f21b652",
+    "JCache/hazelcast/LICENSE-HAZELCAST-COMMUNITY": "27a1579607edbeb8b687d9651f9629bc451733180277bf0c7c9b9c68ebe2736f",
+    "JCache/hazelcast/NOTICE-HAZELCAST-COMMUNITY.txt": "561e77ec6079ded2318a58230f5df0551304ea4f2bb2b1aceabefba84f21b652",
+    "JNI/jna-platform-bridge/LICENSE.txt": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "JNI/jna-platform/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "JNI/nrjavaserial/LICENSE-LGPL-2.1.txt": "9e7df50286c060ead381bf33a6fdd95e73ce566ff6233e03fe23f11b25dcfd64",
+    "JNI/nrjavaserial/NOTICE-RXTX.txt": "ceb5b09fbcb634496e283e25251793eb1c4bc72f3a01abba6c7caba73f50bc2e",
+    "Jakarta/jakarta-security-jacc/LICENSE": "63ec643a5d94c35b585eb510ed42ec46bee3be72ff9c77f9d233cc9b65c36783",
+    "Libraries/bson-record-codec/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Libraries/bson/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Libraries/cloudevents/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Libraries/commercetools/src/main/resources/META-INF/LICENSE-commercetools": "16b34f37ed1fac01fac064c4691c82f743f86775f57db7ecf4f9e0809fd6e1c6",
+    "Libraries/graphql-java/LICENSE-ANTLR.txt": "b1c166b71cb5918c7b539f67c1f4e8115825c0d9da2513cbe8b323be29936b4f",
+    "Libraries/graphql-java/LICENSE-MIT.md": "6b969c1e37e26d52e18367ecc9c0754e4e09b58fa9051ec91355ea0124ba00a9",
+    "Libraries/jandex/LICENSE.txt": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Libraries/java-dataloader/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Libraries/javassist/License.html": "4779d5ecbf381fa05786819f2f0d41129105f953c1b282936c41681824dd954a",
+    "Libraries/json/src/main/resources/META-INF/LICENSE": "4f4818fa3aa8ab77fe3d22998ad7f9f59ee727fac9564da9d315b6d473eb476c",
+    "Libraries/json/src/main/resources/META-INF/NOTICE": "e2ee011176156df368e8863338dca79971bc8509ae36b7358668e915692d4fdd",
+    "Libraries/keycloak/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Libraries/mapstruct/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Libraries/mongodb-driver-core/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Libraries/mongodb-driver-reactivestreams/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Libraries/oauth2-oidc-sdk/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Libraries/okio/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Libraries/openpdf/LICENSE-juniversalchardet-MPL-1.1.txt": "b957a03888cfde894f40dcec0573c9b6bbe880a17c0969aff6a6ef7d1ff752cf",
+    "Libraries/openpdf/MPL-1.1.txt": "6eb4c11bffcc07cc691a11d3956b2184200a4786fff8ea916152ebfef63c83ce",
+    "Libraries/openpdf/apache_license.txt": "c9e3271dbe8813312682f17c4ed127f2445eaaa7e73b48814bba1d9a52b0866a",
+    "Libraries/openpdf/lgpl.txt": "9013635c690aba1727f9a23341b2a077f0a40b90bf09bdb94712e210f45d4d52",
+    "Libraries/rabbitmq-client/LICENSE.txt": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Libraries/reactive-streams/LICENSE": "abea0a23fb2ee43eccf62ac9c47c89ef72c775904d4591db1e166aceb22805aa",
+    "Libraries/uadetector-core/LICENSE.alphanum.txt": "a7d85bc7adba6d454dcb419718f0642f0c31233e68eb7d27db2d89f0ea8f2d57",
+    "Libraries/uadetector-core/LICENSE.txt": "ac55a11af2f17faf8bf551c9d2a551225955b14f33bef29a528c7c359494a52f",
+    "Libraries/uadetector-core/LICENSE.uas.txt": "3d695e102cf688f2d92d2d2ecce0a8d97b4347b8e5795bbb0ac0b0d1541b1cae",
+    "Libraries/uadetector-resources/LICENSE.txt": "ac55a11af2f17faf8bf551c9d2a551225955b14f33bef29a528c7c359494a52f",
+    "Libraries/uadetector-resources/LICENSE.uas.txt": "3d695e102cf688f2d92d2d2ecce0a8d97b4347b8e5795bbb0ac0b0d1541b1cae",
+    "Libraries/zstd-jni/LICENSE": "2ef367a7877f953639d4b3c3265c99b321b7213c91dd9399e53caa2520096d9a",
+    "Libraries/zstd-jni/LICENSE-ZSTD": "d535c32f483881c9e429b3dddaec3e8c280cc13e0561b1afa574781730c0af67",
+    "Maven/flatten-maven-plugin/LICENSE.txt": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "MicroProfile/metrics-core/LICENSE.txt": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "MicroProfile/telemetry-core/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Vert.x/vertx-cassandra/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Vert.x/vertx-hazelcast/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Vert.x/vertx-kafka/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Vert.x/vertx-mutiny/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992",
+    "Vert.x/vertx-rabbitmq/LICENSE": "ddacef491153f45022f5619519bb2016374a8c36e75153768493f45fb38d7992"
+  }
+}

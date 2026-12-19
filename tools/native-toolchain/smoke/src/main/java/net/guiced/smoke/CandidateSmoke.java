@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package net.guiced.smoke;
 
 import com.entityassist.enumerations.OrderByType;

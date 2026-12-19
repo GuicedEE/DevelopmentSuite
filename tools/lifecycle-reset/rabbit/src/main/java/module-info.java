@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 import com.guicedee.client.services.IGuiceDiscovery;
 import com.guicedee.nativeimage.GuiceNativeConfiguration;
 import com.guicedee.acceptance.rabbit.RabbitResetProbe;

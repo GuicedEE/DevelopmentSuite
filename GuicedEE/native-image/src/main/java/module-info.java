@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module com.guicedee.nativeimage {
     requires transitive com.google.guice;
     requires static org.graalvm.nativeimage;

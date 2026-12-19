@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module com.guicedee.acceptance.jcache {
     requires com.guicedee.guicedinjection;
     requires com.guicedee.guicedhazelcast;

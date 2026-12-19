@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.acceptance.providers;
 
 import com.guicedee.client.IGuiceContext;
