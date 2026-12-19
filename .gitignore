@@ -122,3 +122,4 @@ persistence.xml
 # Tooling cache
 __pycache__/
 *.pyc
+GuicedEE/.website-*
