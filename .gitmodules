@@ -771,3 +771,7 @@
 	path = JWebMP/plugins/xeditable
 	url = https://github.com/GedMarc/JWebMP-XEditable.git
 	branch = master
+[submodule "JWebMP/plugins/webassembly"]
+	path = JWebMP/plugins/webassembly
+	url = https://github.com/JWebMP/WebAssembly.git
+	branch = master
