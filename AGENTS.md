@@ -1,3 +1,19 @@
+# Shared checkout and default branches
+
+Always work in the existing shared checkout of DevSuite and each owning
+repository, including submodules. Use each repository's actual default branch.
+Verify it with `git ls-remote --symref origin HEAD` when local information is
+missing or stale. Do not create linked worktrees, separate development clones,
+task branches or detached checkouts.
+
+Check the branch, status and diffs before editing and again before committing.
+Coordinate overlapping edits with other contributors and share changes in place.
+Preserve their work. Never reset, clean, stash or overwrite someone else's changes.
+If switching to the default branch would disturb existing work, coordinate first.
+Stage only your own files or hunks and verify the staged diff. Keep deliveries
+isolated by scope on the shared branch. Use separate build output directories
+when needed. All publication and acceptance checks below still apply.
+
 # Guiced website publication
 
 Before every Guiced website publication or deployment, including a Website master push,
