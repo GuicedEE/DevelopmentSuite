@@ -30,13 +30,9 @@ fi
 IMAGE_NAME_AND_TAG="${POM_IMAGE#*/}"
 PUSH_IMAGE="$DOCKERHUB_USERNAME/$IMAGE_NAME_AND_TAG"
 
+python_bin=python3
+if command -v python >/dev/null 2>&1; then python_bin=python; fi
+"$python_bin" "$ROOT_DIR/tools/guiced-website-release.py" --tag "$PUSH_IMAGE" || exit $?
 "$LOGIN_SCRIPT"
 
-mvn -f "$POM_FILE" -DskipTests install
-
-if [ "$POM_IMAGE" != "$PUSH_IMAGE" ]; then
-  docker tag "$POM_IMAGE" "$PUSH_IMAGE"
-fi
-
 docker push "$PUSH_IMAGE"
-

@@ -5,8 +5,6 @@ $ErrorActionPreference = 'Stop'
 
 $RootDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $PomFile = Join-Path $RootDir 'GuicedEE\website\pom.xml'
-$WebRoot = Join-Path $RootDir 'GuicedEE\website\target\webroot\guicedee-website'
-
 if (-not (Test-Path $PomFile)) {
     Write-Error "Could not find $PomFile"
     exit 1
@@ -38,19 +36,11 @@ if (-not $DOCKERHUB_PAT) {
     Write-Error "DOCKERHUB_PAT environment variable is not set."
     exit 1
 }
+& python (Join-Path $RootDir 'tools/guiced-website-release.py') --tag $PushImage --tag "${DOCKERHUB_USERNAME}/${ImageName}:latest"
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 $DOCKERHUB_PAT | docker login --username $DOCKERHUB_USERNAME --password-stdin
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-# Build Docker image from the webroot
-Write-Host "Building Docker image from $WebRoot ..." -ForegroundColor Cyan
-docker build -t $PomImage -t "${DOCKERHUB_USERNAME}/${ImageName}:latest" $WebRoot
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-# Tag for push if needed
-if ($PomImage -ne $PushImage) {
-    docker tag $PomImage $PushImage
-    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-}
 
 # Push
 Write-Host "Pushing $PushImage ..." -ForegroundColor Cyan

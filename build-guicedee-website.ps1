@@ -42,6 +42,16 @@ if ($Tag) {
 }
 Write-Host "Target image: $image" -ForegroundColor Cyan
 
+if ($Push) {
+    if ($AngularOnly) { throw 'Publishing requires a full build. Remove -AngularOnly.' }
+    & python (Join-Path $root 'tools/guiced-website-release.py') --tag $image
+    if ($LASTEXITCODE -ne 0) { throw 'Website release checks failed' }
+    & docker push $image
+    if ($LASTEXITCODE -ne 0) { throw "docker push failed (exit $LASTEXITCODE)" }
+    Write-Host "Pushed $image" -ForegroundColor Green
+    return
+}
+
 # ---------------------------------------------------------------- maven / angular
 if (-not $AngularOnly) {
     Write-Host "---- mvn install (drives angular-maven-plugin:build)" -ForegroundColor Cyan
@@ -83,14 +93,4 @@ Write-Host "---- docker build $image" -ForegroundColor Cyan
 & docker build -t $image $webroot
 if ($LASTEXITCODE -ne 0) { throw "docker build failed (exit $LASTEXITCODE)" }
 
-if ($Push) {
-    # Docker Desktop's credential store already holds the Docker Hub login, so an
-    # explicit docker login (and DOCKERHUB_USERNAME/PAT) is not required.
-    Write-Host "---- docker push $image" -ForegroundColor Cyan
-    & docker push $image
-    if ($LASTEXITCODE -ne 0) { throw "docker push failed (exit $LASTEXITCODE)" }
-    Write-Host "Pushed $image" -ForegroundColor Green
-} else {
-    Write-Host "Built $image (not pushed - re-run with -Push)" -ForegroundColor Green
-}
-
+Write-Host "Built $image (not pushed - re-run with -Push)" -ForegroundColor Green
