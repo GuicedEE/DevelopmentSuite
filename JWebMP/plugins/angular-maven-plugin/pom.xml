@@ -46,7 +46,7 @@
         <flatten.plugin.version>2.0</flatten.plugin.version>
 
         <jwebmp.version>2.0.3-SNAPSHOT</jwebmp.version>
-        <guiced.version>2.7.0</guiced.version>
+        <guiced.version>2.8.0-SNAPSHOT</guiced.version>
     </properties>
 
     <dependencies>
