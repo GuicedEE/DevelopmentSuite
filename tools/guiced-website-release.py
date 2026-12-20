@@ -100,7 +100,7 @@ def verify(image, site):
         for name in 'external-links java-formatter jlink-builder runtime-properties'.split():
             checks[name] = []
         for name in ('capabilities cloud content-loading end-to-end-guide home-cards marketplace-card '
-                     'mermaid module-documentation modules navigation-path version-selector').split():
+                     'mermaid module-documentation modules navigation-path usage-guides version-selector').split():
             checks[name] = [base]
         for name in ('apm-builder builder-templates guide-index home-examples module-highlighting '
                      'module-selection page-navigation project-download scroll-behavior site-previews').split():
