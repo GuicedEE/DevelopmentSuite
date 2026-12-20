@@ -143,6 +143,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='.website-', dir=SITE.parent) as folder:
         site = Path(folder)
         shutil.copy(SITE / 'pom.xml', site)
+        shutil.copy(SITE / 'LICENSE', site)
         for name in ('src', 'docs', 'tools'):
             shutil.copytree(SITE / name, site / name)
         build(image, site)
