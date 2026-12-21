@@ -24,7 +24,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '2.6.0'
+VERSION = '2.8.0'
 OUT = ROOT / ('target/release-' + VERSION) / 'production'
 BATCHES = ('versioner', 'boms', 'services', 'modules')
 RELEASE_PROFILES = ('guicedee-boms', 'services', 'guicedee', 'guicedee-native')
