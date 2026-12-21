@@ -14,9 +14,9 @@ Guiced wires together [Google Guice](https://github.com/google/guice), [Vert.x 5
 
 > **Website:** [https://guicedee.com](https://guicedee.com)
 > **Organization:** [https://github.com/GuicedEE](https://github.com/GuicedEE)
-> **Guiced 2.6.0:** [Modular SDKs, shared dependencies and application-linked benchmarks](RELEASE-2.6.0.md)
+> **Guiced 2.8.0:** [Published to Maven Central](RELEASE-2.8.0.md)
 
-2.6.0 includes grouped Firebase Admin and Commercetools GraphQL client modules, modular Zstd/Okio wrappers, corrected SDK Javadocs, and full application jlink benchmarks. Commercetools shares external modular dependencies and uses Jackson 3 core/databind only. See the release notes for validation and publication status.
+2.8.0 is on Maven Central and maven.guiced.net (130 components, signed and verified). Development continues as 2.9.0-SNAPSHOT. See the [release notes](RELEASE-2.8.0.md) for the publication record and known issues; [RELEASE-2.6.0](RELEASE-2.6.0.md) describes the modular SDK work.
 
 ---
 

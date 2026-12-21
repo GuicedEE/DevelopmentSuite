@@ -59,6 +59,16 @@ GitHub organization-wide secret management returned HTTP 403, so the explicitly 
 Disposable snapshot POMs were deployed through Maven from Angeloft for all five effective group prefixes and retrieved via public HTTPS. The CI forwarding and namespace isolation checks also passed. The exact reusable BOM workflow publication step executed locally with its dedicated CI identity, published a disposable snapshot, and verified public HTTPS metadata; test artifacts were cleaned up. A GitHub-hosted, manual, no-publish connectivity check also passed: https://github.com/GuicedEE/Workflows/actions/runs/46201710107 (commit `b2b34ce`). It verified private SSH connectivity, scoped authentication and HTTP 413 rejection of an oversized upload declaration. No real project release was published, and no Azure changes were made.
 
 
+## Maven Central releases
+
+Releases are published to Maven Central after they are on guiced.net, using `publish-guicedee-release.py` (commands `audit`, `prepare`, `run`, `upload`, `status`, `verify`). It signs with the release GPG key, builds four bundles (versioner, boms, services, modules), uploads them to the Central Publisher API with automatic publishing, and re-reads the published bytes from Central.
+
+1. Build and publish the release to guiced.net first. If the install step was skipped, stage the built `flatter.pom`, jar, sources and javadoc into `~/.m2` so Central receives the same bytes.
+2. Run `python publish-guicedee-release.py audit`, then `prepare` from PowerShell with `MAVEN_GPG_PASSPHRASE` set (Git Bash has no signing keys).
+3. Run `run`, then `verify`. Receipts are written to `target/release-<version>/production/`.
+
+Guiced 2.8.0 was published this way on 22 December 2026: 130 components in four deployments, all verified. See [RELEASE-2.8.0](GuicedEE/RELEASE-2.8.0.md) for the deployment IDs and caveats. If Central reports an organization size quota, stop and wait for the reset, as happened for 2.6.0.
+
 ## Website and repository hostnames
 
 - `guiced.net` and `www.guiced.net` are bound to the same Azure Container Apps website as `guicedee.com`, with Azure-managed TLS certificates.
