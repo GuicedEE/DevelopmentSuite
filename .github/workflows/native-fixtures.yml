@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   fixtures:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.GUICED_CI_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 15
     steps:
       - name: Check out fixture tools

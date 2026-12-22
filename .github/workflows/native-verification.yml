@@ -20,7 +20,7 @@ permissions:
 jobs:
   controls:
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.GUICED_CI_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: ${{ inputs.shared_examples && 75 || 30 }}
     steps:
       - name: Check out verification tools

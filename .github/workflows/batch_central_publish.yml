@@ -64,7 +64,7 @@ env:
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GUICED_CI_RUNNER || 'ubuntu-latest' }}
     name: Batch Central Publishing
     env:
       GUICED_GOAL: ${{ inputs.centralRelease && 'deploy' || 'install' }}
