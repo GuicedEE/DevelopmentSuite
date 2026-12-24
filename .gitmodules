@@ -775,3 +775,7 @@
 	path = JWebMP/plugins/webassembly
 	url = https://github.com/JWebMP/WebAssembly.git
 	branch = master
+[submodule "GuicedEE/microprofile-openapi"]
+	path = GuicedEE/microprofile-openapi
+	url = https://github.com/GuicedEE/microprofile-openapi.git
+	branch = master
