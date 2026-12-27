@@ -17,6 +17,10 @@ A comprehensive, modular full-stack development suite combining reactive backend
 
 Built on [Vert.x](https://vertx.io/) · [Google Guice](https://github.com/google/guice) · [Hibernate Reactive](https://hibernate.org/reactive/) · [Angular](https://angular.dev/) · [Mutiny](https://smallrye.io/smallrye-mutiny/) · JPMS-compliant · Java 25+
 
+```powershell
+python deploy-guicednet-family.py activity-master
+```
+
 ## 📦 Installation
 
 For the coordinated Guiced **2.8.0** release, follow the

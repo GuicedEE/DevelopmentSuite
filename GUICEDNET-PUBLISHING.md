@@ -29,6 +29,26 @@ mvn-guicednet -f JWebMP/core/pom.xml -DskipTests
 mvn-guicednet -f EntityAssist/EntityAssist/pom.xml -DskipTests
 ```
 
+### JWebMP, Entity Assist and Activity Master
+
+`deploy-guicednet-family.py` is the equivalent of `deploy-guicednet.py` for the other three families. It publishes one family per run, only to maven.guiced.net, through the same private tunnel. It uses the same SSH key, known-hosts file and DPAPI-protected publisher credential (`~/.ssh/guiced-maven-publisher.credential.xml`) as the GuicedEE launcher and never prompts. Run it from PowerShell.
+
+| Family | Stages | Namespace probe |
+| --- | --- | --- |
+| `jwebmp` | `JWebMP/bom`, `JWebMP/parent`, then the `jwebmp` reactor profile | `com/jwebmp` |
+| `entityassist` | the `entityassist` reactor profile | `com/entityassist` |
+| `activity-master` | the `activity-master` reactor profile (BOM, parent and modules) | `com/activity-master` |
+
+```powershell
+python deploy-guicednet-family.py jwebmp --connection-test    # tunnel + credential check, uploads nothing
+python deploy-guicednet-family.py jwebmp --dry-run            # print the Maven commands
+python deploy-guicednet-family.py jwebmp                      # publish
+python deploy-guicednet-family.py jwebmp -r                   # resume the failed stage
+python deploy-guicednet-family.py jwebmp --skip-install -- '-Dsome.option=1'
+```
+
+The launcher skips tests, uploads serially (`parallelPut=false`) and defers deployment to the end of each reactor, so a failed stage retries completely. Add `--skip-install` when running applications lock jars in `~/.m2`. Pass extra Maven options after `--`, quoting every `-D` argument in PowerShell. It refuses options that change the repositories or deployment routing. The connection test authenticates the token inside the family's own namespace and expects HTTP 413 for an oversized declaration, so a credential the gateway refuses for that family is caught before any upload.
+
 These are publishing commands: run them only for versions intended for the public repository. Use the Maven Central release workflow or downstream GitHub Packages workflow for those destinations. Maven chooses the guiced.net release or snapshot endpoint by the project's version. Released versions are immutable; do not overwrite an existing release.
 
 Verified Maven group prefixes:
